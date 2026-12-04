@@ -1,8 +1,535 @@
-achievers-life-receipt/
-├── index.html
-├── package.json
-├── vercel.json
-└── api/
-    ├── _lib.js
-    ├── initialize-payment.js
-    └── verify-payment.js
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 Life Receipt — Achievers University</title>
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --card: #131a26;
+      --border: #243044;
+      --text: #f3f6fc;
+      --muted: #93a1b8;
+      --accent: #16a34a;
+      --accent-hover: #15803d;
+      --paper: #fdfcf8;
+      --ink: #111827;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 24px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      max-width: 540px;
+      margin-bottom: 24px;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #4ade80;
+      background: rgba(22, 163, 74, 0.14);
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .layout {
+      width: 100%;
+      max-width: 920px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    @media (max-width: 760px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      background: #0d131d;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: #4ade80;
+    }
+
+    .row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .items-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 16px 0 8px;
+    }
+
+    .item-row {
+      display: grid;
+      grid-template-columns: 1fr 90px 32px;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 14px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-secondary {
+      background: #1e293b;
+      color: var(--text);
+      padding: 6px 12px;
+      font-size: 12px;
+    }
+
+    .btn-secondary:hover { background: #293548; }
+
+    .btn-remove {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: var(--accent);
+      color: #fff;
+      padding: 12px;
+      margin-top: 12px;
+      font-size: 15px;
+    }
+
+    .btn-primary:hover { background: var(--accent-hover); }
+
+    .status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      color: #4ade80;
+      text-align: center;
+      min-height: 18px;
+    }
+
+    /* Thermal Receipt Styling */
+    .receipt-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .receipt {
+      width: 100%;
+      max-width: 360px;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: "Courier New", Courier, monospace;
+      padding: 24px 20px;
+      border-radius: 4px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+      position: relative;
+    }
+
+    .receipt-head {
+      text-align: center;
+      border-bottom: 1px dashed #9ca3af;
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-head h2 {
+      font-size: 18px;
+      letter-spacing: 0.08em;
+      font-weight: 800;
+    }
+
+    .receipt-head p {
+      font-size: 11px;
+      color: #4b5563;
+      margin-top: 3px;
+    }
+
+    .meta {
+      font-size: 12px;
+      line-height: 1.55;
+      border-bottom: 1px dashed #9ca3af;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .meta div {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .line-items {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+
+    .line-items th {
+      text-align: left;
+      border-bottom: 1px solid #111827;
+      padding-bottom: 4px;
+      font-size: 11px;
+    }
+
+    .line-items th:last-child,
+    .line-items td:last-child {
+      text-align: right;
+    }
+
+    .line-items td {
+      padding: 6px 0;
+      vertical-align: top;
+    }
+
+    .totals {
+      border-top: 1px dashed #9ca3af;
+      border-bottom: 1px dashed #9ca3af;
+      padding: 10px 0;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .verdict {
+      margin-top: 12px;
+      font-size: 12px;
+      text-align: center;
+      line-height: 1.45;
+    }
+
+    .barcode {
+      margin-top: 14px;
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: #374151;
+    }
+
+    .bars {
+      height: 28px;
+      margin-bottom: 4px;
+      background: repeating-linear-gradient(
+        90deg,
+        #111827 0px,
+        #111827 2px,
+        transparent 2px,
+        transparent 5px,
+        #111827 5px,
+        #111827 6px,
+        transparent 6px,
+        transparent 9px
+      );
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      max-width: 360px;
+      margin-top: 14px;
+    }
+
+    .actions button {
+      flex: 1;
+      padding: 10px;
+    }
+
+    @media print {
+      body { background: #fff; padding: 0; }
+      header, .panel, .actions { display: none !important; }
+      .layout { display: block; }
+      .receipt { box-shadow: none; margin: 0 auto; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <span class="badge" id="modeBadge">Free Launch Edition</span>
+    <h1>2026 Life Receipt</h1>
+    <p>Achievers University, Owo — Itemize your 2026 wins, stress, late-night reads, and campus memories.</p>
+  </header>
+
+  <main class="layout">
+    <section class="panel">
+      <div class="row-2">
+        <div class="field">
+          <label for="studentName">Name / Nickname</label>
+          <input id="studentName" type="text" placeholder="e.g. Kehinde" value="Achiever" />
+        </div>
+        <div class="field">
+          <label for="department">Department & Level</label>
+          <input id="department" type="text" placeholder="e.g. CSC 100L" value="100 Level" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div class="field">
+          <label for="hall">Hostel / Base</label>
+          <input id="hall" type="text" placeholder="e.g. Atiku Hall" value="Owo Campus" />
+        </div>
+        <div class="field">
+          <label for="emailInput">Email (optional)</label>
+          <input id="emailInput" type="email" placeholder="you@example.com" />
+        </div>
+      </div>
+
+      <div class="items-header">
+        <label style="margin:0;">2026 Life Highlights (Item & Score/Hrs)</label>
+        <button type="button" class="btn-secondary" id="addItemBtn">+ Add Line</button>
+      </div>
+
+      <div id="itemsContainer"></div>
+
+      <div class="field" style="margin-top: 12px;">
+        <label for="summaryNote">2026 Final Verdict / Motto</label>
+        <input id="summaryNote" type="text" value="Survived, leveled up, and kept moving." />
+      </div>
+
+      <button type="button" class="btn-primary" id="generateBtn">Generate 2026 Life Receipt</button>
+      <div class="status-msg" id="statusMsg"></div>
+    </section>
+
+    <section class="receipt-wrap">
+      <div class="receipt" id="receiptCard">
+        <div class="receipt-head">
+          <h2>2026 LIFE RECEIPT</h2>
+          <p>ACHIEVERS UNIVERSITY • OWO, NIGERIA</p>
+        </div>
+
+        <div class="meta">
+          <div><span>STUDENT:</span><strong id="rName">ACHIEVER</strong></div>
+          <div><span>DEPT/LVL:</span><span id="rDept">100 LEVEL</span></div>
+          <div><span>BASE:</span><span id="rHall">OWO CAMPUS</span></div>
+          <div><span>REF:</span><span id="rRef">LR-2026-FREE</span></div>
+          <div><span>DATE:</span><span id="rDate"></span></div>
+        </div>
+
+        <table class="line-items">
+          <thead>
+            <tr>
+              <th>DESCRIPTION</th>
+              <th>UNITS</th>
+            </tr>
+          </thead>
+          <tbody id="rItems"></tbody>
+        </table>
+
+        <div class="totals">
+          <span>TOTAL 2026 GRIND</span>
+          <span id="rTotal">0 PTS</span>
+        </div>
+
+        <div class="verdict" id="rVerdict">
+          "Survived, leveled up, and kept moving."
+        </div>
+
+        <div class="barcode">
+          <div class="bars"></div>
+          <span id="rBarcode">AUO-2026-VERIFIED</span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-secondary" onclick="window.print()">Print / Save PDF</button>
+        <button type="button" class="btn-secondary" id="copyTextBtn">Copy Receipt Text</button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Launch configuration: Free Mode enabled, Dev Mode disabled
+    const APP_CONFIG = {
+      freeModeDefault: true,
+      allowDevMode: false
+    };
+
+    const defaultItems = [
+      { label: "Early morning 8 AM lectures", value: 42 },
+      { label: "Night class & exam survival", value: 65 },
+      { label: "New friendships & memories", value: 99 },
+      { label: "Unexplained sapa moments", value: 18 }
+    ];
+
+    const itemsContainer = document.getElementById("itemsContainer");
+    const statusMsg = document.getElementById("statusMsg");
+
+    function createItemRow(label = "", value = 10) {
+      const row = document.createElement("div");
+      row.className = "item-row";
+      row.innerHTML = `
+        <input type="text" class="item-label" placeholder="Highlight or moment" value="${label}" />
+        <input type="number" class="item-val" min="0" max="9999" value="${value}" />
+        <button type="button" class="btn-remove" title="Remove">×</button>
+      `;
+      row.querySelector(".btn-remove").addEventListener("click", () => {
+        row.remove();
+        renderReceipt();
+      });
+      row.querySelectorAll("input").forEach((inp) => inp.addEventListener("input", renderReceipt));
+      itemsContainer.appendChild(row);
+    }
+
+    defaultItems.forEach((item) => createItemRow(item.label, item.value));
+
+    document.getElementById("addItemBtn").addEventListener("click", () => {
+      createItemRow("", 10);
+      renderReceipt();
+    });
+
+    function makeFreeRef() {
+      const rand = Math.random().toString(16).slice(2, 8).toUpperCase();
+      return `LR-FREE-${rand}`;
+    }
+
+    function renderReceipt(customRef) {
+      const name = (document.getElementById("studentName").value || "ACHIEVER").trim();
+      const dept = (document.getElementById("department").value || "100 LEVEL").trim();
+      const hall = (document.getElementById("hall").value || "OWO CAMPUS").trim();
+      const note = (document.getElementById("summaryNote").value || "").trim();
+
+      document.getElementById("rName").textContent = name.toUpperCase();
+      document.getElementById("rDept").textContent = dept.toUpperCase();
+      document.getElementById("rHall").textContent = hall.toUpperCase();
+      document.getElementById("rDate").textContent = new Date().toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      }).toUpperCase();
+
+      if (customRef) {
+        document.getElementById("rRef").textContent = customRef;
+        document.getElementById("rBarcode").textContent = customRef;
+      }
+
+      const tbody = document.getElementById("rItems");
+      tbody.innerHTML = "";
+      let total = 0;
+
+      document.querySelectorAll(".item-row").forEach((row) => {
+        const lbl = row.querySelector(".item-label").value.trim();
+        const val = Number(row.querySelector(".item-val").value) || 0;
+        if (!lbl) return;
+        total += val;
+        const tr = document.createElement("tr");
+        tr.innerHTML = `<td>${lbl.toUpperCase()}</td><td>${val}</td>`;
+        tbody.appendChild(tr);
+      });
+
+      document.getElementById("rTotal").textContent = `${total} PTS`;
+      document.getElementById("rVerdict").textContent = note ? `"${note}"` : "";
+    }
+
+    ["studentName", "department", "hall", "summaryNote"].forEach((id) => {
+      document.getElementById(id).addEventListener("input", () => renderReceipt());
+    });
+
+    async function handleGenerate() {
+      if (APP_CONFIG.freeModeDefault) {
+        const ref = makeFreeRef();
+        renderReceipt(ref);
+        statusMsg.textContent = "Generated in Free Mode — ready to save or share!";
+        return;
+      }
+
+      // Paid flow via /api/initialize-payment when freeModeDefault is set to false
+      statusMsg.textContent = "Initializing payment...";
+      const email = document.getElementById("emailInput").value.trim() || "student@achievers.edu.ng";
+      const res = await fetch("/api/initialize-payment", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email })
+      });
+      const data = await res.json();
+      if (data.authorization_url) {
+        window.location.href = data.authorization_url;
+      } else {
+        statusMsg.textContent = data.error || "Could not initialize payment.";
+      }
+    }
+
+    document.getElementById("generateBtn").addEventListener("click", handleGenerate);
+
+    document.getElementById("copyTextBtn").addEventListener("click", async () => {
+      const name = document.getElementById("rName").textContent;
+      const total = document.getElementById("rTotal").textContent;
+      const ref = document.getElementById("rRef").textContent;
+      const verdict = document.getElementById("rVerdict").textContent;
+      const text = `2026 LIFE RECEIPT — ACHIEVERS UNIVERSITY\nStudent: ${name}\nTotal Grind: ${total}\nRef: ${ref}\n${verdict}`;
+      await navigator.clipboard.writeText(text);
+      statusMsg.textContent = "Receipt summary copied to clipboard!";
+    });
+
+    // Initial render
+    renderReceipt(makeFreeRef());
+  </script>
+</body>
+</html>
