@@ -7,14 +7,20 @@
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
-      --bg: #f6f1e7;
-      --surface: #fffdf8;
-      --ink: #171717;
-      --muted: #5c574f;
-      --line: #171717;
-      --accent: #c83e2b;
-      --accent-soft: #fdebe7;
-      --chip-bg: #efe9dc;
+      --bg: #111411;
+      --surface: #181c18;
+      --surface-2: #202520;
+      --paper: #f5f3ec;
+      --paper-alt: #ebe7dc;
+      --ink: #f5f3ec;
+      --ink-dark: #111411;
+      --muted: #8f968a;
+      --muted-dark: #585e55;
+      --lime: #d5ff43;
+      --lime-ink: #111411;
+      --danger: #ff3b30;
+      --border: #2c332c;
+      --border-dark: #111411;
     }
 
     * {
@@ -30,24 +36,28 @@
       padding: 20px 14px 56px;
     }
 
+    a {
+      color: inherit;
+    }
+
     .app-wrap {
       max-width: 1080px;
       margin: 0 auto;
     }
 
     .topbar {
-      border: 2px solid var(--line);
+      border: 2px solid var(--border);
       background: var(--surface);
-      padding: 18px 20px;
-      margin-bottom: 18px;
+      padding: 20px;
+      margin-bottom: 16px;
     }
 
     .eyebrow {
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      color: var(--accent);
+      color: var(--lime);
       margin-bottom: 6px;
     }
 
@@ -56,12 +66,17 @@
       font-size: clamp(22px, 4vw, 34px);
       line-height: 1.1;
       text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    h1 .accent {
+      color: var(--lime);
     }
 
     .sub {
       margin: 0 0 14px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13px;
     }
 
     .cta-row {
@@ -72,26 +87,26 @@
     }
 
     .btn-primary {
-      background: var(--ink);
-      color: var(--surface);
-      border: 2px solid var(--ink);
+      background: var(--lime);
+      color: var(--lime-ink);
+      border: 2px solid var(--lime);
       padding: 11px 16px;
       font-family: inherit;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 800;
       text-transform: uppercase;
       cursor: pointer;
     }
 
     .btn-primary:hover {
-      background: var(--accent);
-      border-color: var(--accent);
+      background: #e2ff75;
+      border-color: #e2ff75;
     }
 
     .btn-secondary {
-      background: var(--chip-bg);
+      background: var(--surface-2);
       color: var(--ink);
-      border: 2px solid var(--line);
+      border: 2px solid var(--border);
       padding: 10px 14px;
       font-family: inherit;
       font-size: 12px;
@@ -102,6 +117,44 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    .warning-banner {
+      border: 2px solid var(--danger);
+      background: var(--danger);
+      color: #ffffff;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+
+    .warning-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .warning-copy {
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .safety-note {
+      font-size: 11px;
+      color: var(--muted);
+      border-left: 3px solid var(--lime);
+      padding-left: 10px;
+      margin: 0 0 18px;
+    }
+
+    .safety-note strong {
+      color: var(--ink);
     }
 
     .grid {
@@ -119,21 +172,21 @@
 
     .panel {
       background: var(--surface);
-      border: 2px solid var(--line);
+      border: 2px solid var(--border);
       padding: 18px;
     }
 
     .mode-switch {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      border: 2px solid var(--line);
+      border: 2px solid var(--border);
       margin-bottom: 16px;
     }
 
     .mode-btn {
       padding: 10px 12px;
       border: none;
-      background: var(--surface);
+      background: var(--surface-2);
       color: var(--ink);
       font-family: inherit;
       font-size: 12px;
@@ -143,8 +196,8 @@
     }
 
     .mode-btn.active {
-      background: var(--ink);
-      color: var(--surface);
+      background: var(--lime);
+      color: var(--lime-ink);
     }
 
     .field {
@@ -158,6 +211,7 @@
       letter-spacing: 0.06em;
       text-transform: uppercase;
       margin-bottom: 6px;
+      color: var(--ink);
     }
 
     input[type="text"],
@@ -165,11 +219,17 @@
     select {
       width: 100%;
       padding: 10px 12px;
-      border: 2px solid var(--line);
-      background: #fff;
+      border: 2px solid var(--border);
+      background: #111411;
       color: var(--ink);
       font-family: inherit;
       font-size: 13px;
+    }
+
+    input[type="text"]:focus,
+    select:focus {
+      outline: none;
+      border-color: var(--lime);
     }
 
     .chips {
@@ -180,8 +240,8 @@
     }
 
     .chip {
-      border: 1.5px solid var(--line);
-      background: var(--chip-bg);
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
       color: var(--ink);
       padding: 6px 10px;
       font-family: inherit;
@@ -191,15 +251,20 @@
       cursor: pointer;
     }
 
+    .chip:hover {
+      border-color: var(--lime);
+    }
+
     .chip.active {
-      background: var(--ink);
-      color: var(--surface);
+      background: var(--lime);
+      color: var(--lime-ink);
+      border-color: var(--lime);
     }
 
     .id-card-preview {
       margin-top: 10px;
-      border: 2px dashed var(--line);
-      background: #faf6ed;
+      border: 1.5px dashed var(--lime);
+      background: #121612;
       padding: 12px;
     }
 
@@ -209,16 +274,18 @@
       font-size: 10px;
       font-weight: 700;
       text-transform: uppercase;
-      border-bottom: 1px solid var(--line);
+      color: var(--lime);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 6px;
       margin-bottom: 8px;
     }
 
     .id-role {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       text-transform: uppercase;
       margin-bottom: 4px;
+      color: var(--ink);
     }
 
     .id-bio {
@@ -226,43 +293,25 @@
       color: var(--muted);
     }
 
-    .warning-banner {
-      border: 2px solid var(--accent);
-      background: var(--accent-soft);
-      padding: 12px 14px;
-      margin: 14px 0;
-    }
-
-    .warning-title {
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 4px;
-    }
-
-    .warning-copy {
-      margin: 0;
-      font-size: 12px;
-    }
-
-    .safety-note {
-      font-size: 11px;
-      color: var(--muted);
-      border-left: 3px solid var(--line);
-      padding-left: 10px;
-      margin: 12px 0 16px;
-    }
-
     .unlock-panel {
-      border-top: 2px solid var(--line);
+      border-top: 2px solid var(--border);
       margin-top: 16px;
       padding-top: 14px;
     }
 
+    #previewBadge {
+      display: inline-block;
+      background: var(--lime);
+      color: var(--lime-ink);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      margin-left: 6px;
+    }
+
     .unlock-copy {
       font-size: 12px;
+      color: var(--muted);
       margin: 6px 0 10px;
     }
 
@@ -286,20 +335,26 @@
     }
 
     .view-toggle-bar {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
     }
 
+    .view-toggle-bar .mode-btn {
+      border: 2px solid var(--border);
+    }
+
     .receipt {
-      background: #fffefa;
-      border: 2px solid var(--line);
+      background: var(--paper);
+      color: var(--ink-dark);
+      border: 2px solid var(--lime);
       padding: 20px 18px;
-      box-shadow: 6px 6px 0 var(--line);
+      box-shadow: 6px 6px 0 var(--lime);
     }
 
     .receipt-head {
       text-align: center;
-      border-bottom: 2px dashed var(--line);
+      border-bottom: 2px dashed var(--border-dark);
       padding-bottom: 12px;
       margin-bottom: 12px;
     }
@@ -309,17 +364,19 @@
       font-size: 16px;
       font-weight: 800;
       text-transform: uppercase;
+      color: var(--ink-dark);
     }
 
     .receipt-meta {
       font-size: 11px;
-      color: var(--muted);
+      color: var(--muted-dark);
     }
 
     .receipt-sub {
       font-size: 12px;
       margin-top: 8px;
       text-transform: uppercase;
+      color: var(--ink-dark);
     }
 
     .receipt-row {
@@ -327,12 +384,12 @@
       justify-content: space-between;
       gap: 12px;
       padding: 7px 0;
-      border-bottom: 1px dotted #b9b2a5;
+      border-bottom: 1px dotted #9e998e;
       font-size: 12px;
     }
 
     .receipt-row span:first-child {
-      color: var(--muted);
+      color: var(--muted-dark);
       text-transform: uppercase;
       font-size: 11px;
       flex: 0 0 42%;
@@ -341,6 +398,7 @@
     .receipt-row b {
       text-align: right;
       flex: 1;
+      color: var(--ink-dark);
     }
 
     .receipt-total {
@@ -349,13 +407,14 @@
       font-size: 14px;
       font-weight: 800;
       padding: 12px 0;
-      border-bottom: 2px dashed var(--line);
+      border-bottom: 2px dashed var(--border-dark);
       margin-bottom: 12px;
+      color: var(--ink-dark);
     }
 
     .verdict-box {
-      border: 2px solid var(--line);
-      background: #f9f4e8;
+      border: 2px solid var(--border-dark);
+      background: var(--paper-alt);
       padding: 12px;
       margin-bottom: 12px;
     }
@@ -363,7 +422,7 @@
     .verdict-label {
       font-size: 10px;
       font-weight: 800;
-      color: var(--accent);
+      color: #9e1b12;
       text-transform: uppercase;
       letter-spacing: 0.06em;
     }
@@ -372,18 +431,26 @@
       margin: 4px 0 6px;
       font-size: 15px;
       text-transform: uppercase;
+      color: var(--ink-dark);
     }
 
     .verdict-box p {
       margin: 0;
       font-size: 12px;
+      color: var(--ink-dark);
     }
 
     .prompt-box {
-      border: 1.5px solid var(--line);
-      background: var(--chip-bg);
+      border: 1.5px solid var(--border-dark);
+      background: #dfe5cb;
+      color: var(--ink-dark);
       padding: 10px 12px;
       font-size: 12px;
+    }
+
+    .prompt-box a {
+      color: var(--ink-dark);
+      font-weight: 800;
     }
 
     .prompt-box strong {
@@ -394,27 +461,28 @@
     .receipt-foot {
       text-align: center;
       font-size: 11px;
-      color: var(--muted);
+      color: var(--muted-dark);
       margin-top: 12px;
-      border-top: 2px dashed var(--line);
+      border-top: 2px dashed var(--border-dark);
       padding-top: 10px;
     }
 
     .student-id-card {
-      background: #171717;
-      color: #fffdf8;
-      border: 2px solid #171717;
+      background: #141814;
+      color: var(--ink);
+      border: 2px solid var(--lime);
       padding: 20px;
-      box-shadow: 6px 6px 0 var(--accent);
+      box-shadow: 6px 6px 0 var(--lime);
     }
 
     .id-badge-top {
       display: flex;
       justify-content: space-between;
       font-size: 11px;
+      font-weight: 700;
       text-transform: uppercase;
-      color: #f4c95d;
-      border-bottom: 1px solid #444;
+      color: var(--lime);
+      border-bottom: 1px solid var(--border);
       padding-bottom: 8px;
       margin-bottom: 14px;
     }
@@ -424,11 +492,12 @@
       font-weight: 800;
       text-transform: uppercase;
       margin: 0 0 6px;
+      color: var(--ink);
     }
 
     .id-tagline {
       font-size: 12px;
-      color: #ddd6c8;
+      color: var(--muted);
       margin-bottom: 14px;
     }
 
@@ -437,13 +506,13 @@
       grid-template-columns: 1fr 1fr;
       gap: 10px;
       font-size: 11px;
-      border-top: 1px solid #444;
+      border-top: 1px solid var(--border);
       padding-top: 12px;
     }
 
     .id-meta-grid span {
       display: block;
-      color: #a79f91;
+      color: var(--muted);
       font-size: 10px;
       text-transform: uppercase;
     }
@@ -452,15 +521,15 @@
 <body>
   <div class="app-wrap">
     <header class="topbar">
-      <div class="eyebrow">2026 Year-End Audit • No Mercy, Pure Lived Experience</div>
-      <h1>Your 2026 Receipts Just Pulled Up.</h1>
+      <div class="eyebrow">2026 Year-End Audit • After-Class &amp; Campus Underground</div>
+      <h1>Your 2026 Receipts Just Pulled Up. <span class="accent">What Did It Cost You?</span></h1>
       <p class="sub">
-        Less boring forms, more campus identity. Pick your vibe, expose what 2026 really cost you, and drop the PNG straight to your status.
+        Less boring forms, more campus identity. Pick your persona, expose what 2026 really cost you, and drop the PNG straight to your status.
       </p>
       <div class="cta-row">
         <button type="button" class="btn-primary" onclick="focusGenerator()">Expose My 2026 Receipt</button>
-        <a class="btn-secondary" href=https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k target="_blank" rel="noopener noreferrer">
-          Join Secret Campus Channel
+        <a class="btn-secondary" href="https://whatsapp.com/channel/0029VbE14h190x2sZAIVCb3k" target="_blank" rel="noopener noreferrer">
+          Join After-Class Channel
         </a>
       </div>
     </header>
@@ -473,7 +542,7 @@
     </div>
 
     <p class="safety-note">
-      <strong>Keep it fun, keep it kind—no real names or lecturer roasting.</strong> Keep the banter on campus life, vibes, and your own receipts.
+      <strong>Keep it fun, keep it kind—no real names or lecturer roasting.</strong> Keep the banter on campus life, halls, vibes, and your own receipts.
     </p>
 
     <main class="grid">
@@ -531,12 +600,8 @@
 
         <div class="field" id="hallField">
           <label id="hallLabel" for="hall">HOSTEL / HALL OF RESIDENCE (OPTIONAL)</label>
-          <input type="text" id="hall" maxlength="32" placeholder="e.g. 6-Man Room • No Kitchen" oninput="updatePreview()" />
-          <div class="chips" id="hallChips">
-            <button type="button" class="chip" onclick="setHallPreset('6-Man Room • No Kitchen', this)">6-MAN ROOM</button>
-            <button type="button" class="chip" onclick="setHallPreset('70% Attendance Watch', this)">70% ATTENDANCE</button>
-            <button type="button" class="chip" onclick="setHallPreset('Corporate Tuck-In Patrol', this)">DRESS CODE</button>
-          </div>
+          <input type="text" id="hall" maxlength="40" value="Senator Bode Olajumoke Hall" placeholder="Select or type hall of residence..." oninput="updatePreview()" />
+          <div class="chips" id="hallChips"></div>
         </div>
 
         <div class="field">
@@ -604,8 +669,8 @@
 
       <aside class="preview-shell">
         <div class="view-toggle-bar">
-          <button type="button" id="viewReceiptBtn" class="mode-btn active" style="border:2px solid var(--line)" onclick="setCardView('receipt')">RECEIPT CARD</button>
-          <button type="button" id="viewIdBtn" class="mode-btn" style="border:2px solid var(--line)" onclick="setCardView('id')">STUDENT ID CARD</button>
+          <button type="button" id="viewReceiptBtn" class="mode-btn active" onclick="setCardView('receipt')">RECEIPT CARD</button>
+          <button type="button" id="viewIdBtn" class="mode-btn" onclick="setCardView('id')">STUDENT ID CARD</button>
         </div>
 
         <article class="receipt" id="receiptCard">
@@ -636,7 +701,7 @@
           </div>
           <div class="receipt-row">
             <span>HALL / ROUTE</span>
-            <b id="previewHall">6-Man Room • No Kitchen</b>
+            <b id="previewHall">Senator Bode Olajumoke Hall</b>
           </div>
 
           <div class="receipt-total">
@@ -654,7 +719,7 @@
 
           <div class="prompt-box">
             <strong>Will you still repeat this year’s mistakes next semester?</strong>
-            <span>Drop your receipt &amp; vote in the <a href="https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k target="_blank" rel="noopener noreferrer">Secret Campus Channel</a>.</span>
+            <span>Drop your receipt &amp; vote in the <a href="https://whatsapp.com/channel/0029VbE14h190x2sZAIVCb3k" target="_blank" rel="noopener noreferrer">After-Class Channel</a>.</span>
           </div>
 
           <div class="receipt-foot">
@@ -754,6 +819,12 @@
         }
       ]
     };
+
+    const HALL_CHIPS = [
+      "Senator Bode Olajumoke Hall",
+      "Lady Babade Adelami Hall",
+      "Olutoyin Olakunrin Hall"
+    ];
 
     const CAMPUS_PLOT_CHIPS = [
       "Attendance: 69.9% (so close)",
@@ -878,15 +949,30 @@
       document.querySelectorAll("#schoolField .chip").forEach((c) => c.classList.remove("active"));
       if (btn) btn.classList.add("active");
       const inp = document.getElementById("school");
+      inp.value = "";
+      inp.placeholder = "Type custom university / school...";
       inp.focus();
-      inp.select();
+      updatePreview();
     }
 
-    function setHallPreset(val, btn) {
-      document.getElementById("hall").value = val;
-      document.querySelectorAll("#hallChips .chip").forEach((c) => c.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      updatePreview();
+    function renderHallChips() {
+      const container = document.getElementById("hallChips");
+      if (!container) return;
+      const currentVal = document.getElementById("hall").value.trim().toLowerCase();
+      container.innerHTML = "";
+
+      HALL_CHIPS.forEach((hallName) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (currentVal === hallName.toLowerCase() ? " active" : "");
+        btn.textContent = hallName;
+        btn.onclick = () => {
+          document.getElementById("hall").value = hallName;
+          renderHallChips();
+          updatePreview();
+        };
+        container.appendChild(btn);
+      });
     }
 
     function renderPlotChips() {
@@ -943,7 +1029,7 @@
     }
 
     function buildDynamicVerdict(name, vibe, type, college, highlight) {
-      const cleanName = name || "MAIN CHARACTER";
+      const cleanName = name || "CHIEF OF MANAGE AM";
       const cleanCollege = college || "CAMPUS";
 
       if (vibe === "GOD DID") {
@@ -1037,6 +1123,10 @@
       const vibes = ["STILL STANDING", "WE MOVE", "GOD DID", "NEVER AGAIN", "SOFT LIFE LOADING"];
       document.getElementById("vibe").value = vibes[Math.floor(Math.random() * vibes.length)];
 
+      const pickedHall = HALL_CHIPS[Math.floor(Math.random() * HALL_CHIPS.length)];
+      document.getElementById("hall").value = pickedHall;
+      renderHallChips();
+
       const plotPool = currentMode === "home" ? HOME_PLOT_CHIPS : CAMPUS_PLOT_CHIPS;
       document.getElementById("highlight").value = plotPool[Math.floor(Math.random() * plotPool.length)];
       document.getElementById("charge").value = EXPENSE_CHIPS[Math.floor(Math.random() * EXPENSE_CHIPS.length)];
@@ -1052,13 +1142,14 @@
       document.getElementById("nameInput").value = "CHIEF OF MANAGE AM";
       document.getElementById("collegeInput").value = "SCIENCES";
       document.getElementById("school").value = "ACHIEVERS UNIVERSITY • OWO";
-      document.getElementById("hall").value = "6-Man Room • No Kitchen";
+      document.getElementById("hall").value = "Senator Bode Olajumoke Hall";
       document.getElementById("vibe").value = "STILL STANDING";
       document.getElementById("highlight").value = "Attendance hit 69.9% and my heart skipped twice";
       document.getElementById("charge").value = "Paid emotional tax without receiving dividends";
       document.getElementById("situationshipLine").value = "Entered with standards, exited with screenshots.";
       document.getElementById("bailout").value = "Knowledge: loading. Integrity: attendance sheet.";
       renderPersonaChips();
+      renderHallChips();
       updatePreview();
     }
 
@@ -1104,6 +1195,7 @@
     }
 
     renderPersonaChips();
+    renderHallChips();
     renderPlotChips();
     renderStaticChipGroups();
     updatePreview();
