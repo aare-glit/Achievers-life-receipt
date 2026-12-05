@@ -1,572 +1,1112 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#2512a8">
-<meta name="description" content="Achievers University 2026 Life Receipt — campus, hostel, situationship and home holiday year-end receipts."><title>Achievers Life Receipt 2026 — The Year-End Audit</title>
- <meta property="og:type" content="website">
-<meta property="og:url" content="https://achievers-life-receipt.vercel.app/">
-<meta property="og:title" content="Achievers Life Receipt — 2026 Year-End Audit">
-<meta property="og:description" content="Generate your 2026 campus, hostel, sapa & situationship receipt and share it.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Achievers Life Receipt — 2026 Year-End Audit">
-<meta name="twitter:description" content="Generate your 2026 campus, hostel, sapa & situationship receipt and share it."><style>
-@import url('https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Mono:wght@400;500;700&family=DM+Sans:wght@400;500;600;700;800;900&display=swap');
-:root{--ink:#171329;--purple:#2814b8;--blue:#4530ed;--orange:#ff633d;--yellow:#f7f23b;--paper:#fff9e9;--pink:#ff9bc9;--muted:#bdb8d5}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--purple);color:white;font-family:'DM Sans',sans-serif;overflow-x:hidden}
-button,input,select{font:inherit}button{cursor:pointer}
-.topbar{height:66px;display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,5vw,72px);border-bottom:1px solid #ffffff30;background:#2412a8;position:relative;z-index:2}
-.brand{font-family:'Archivo Black';font-size:17px;letter-spacing:-.8px}.brand span{color:var(--yellow)}.top-note{font:11px 'DM Mono';letter-spacing:1.2px;color:#d9d3ff}
-.hero{position:relative;padding:62px clamp(18px,6vw,90px) 78px;min-height:690px;display:grid;grid-template-columns:1.02fr .98fr;gap:34px;align-items:center;background:radial-gradient(circle at 78% 28%,#5e4bff 0,transparent 30%),linear-gradient(130deg,#2712ad 0%,#3018c4 55%,#2411a3 100%);isolation:isolate}
-.hero:before{content:"";position:absolute;inset:0;opacity:.13;z-index:-1;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:17px 17px}
-.hero-copy{max-width:680px}.eyebrow{display:inline-flex;align-items:center;gap:9px;background:var(--yellow);color:var(--ink);padding:9px 13px;font:11px 'DM Mono';font-weight:500;letter-spacing:1px;transform:rotate(-2deg);box-shadow:4px 4px 0 var(--ink)}
-h1{font:clamp(58px,8vw,112px)/.88 'Archivo Black';letter-spacing:-5px;margin:28px 0 22px;text-transform:uppercase}
-h1 .stroke{color:transparent;-webkit-text-stroke:2px var(--yellow)}h1 .orange{color:var(--orange)}
-.hero-copy p{font-size:17px;line-height:1.55;color:#e5e0ff;max-width:470px;margin:0 0 27px}.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.cta{border:0;background:var(--orange);color:var(--ink);font-weight:900;padding:17px 23px;box-shadow:5px 5px 0 var(--yellow);transform:rotate(-1deg);transition:.15s}.cta:hover{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--yellow)}
-.micro{font:10px 'DM Mono';color:#d6d0ff;letter-spacing:.5px}
-.art-wrap{position:relative;display:flex;justify-content:center;align-items:center;min-height:510px}
-.burst{position:absolute;width:440px;height:440px;background:var(--orange);clip-path:polygon(50% 0%,60% 12%,74% 4%,78% 19%,94% 20%,88% 36%,100% 50%,87% 62%,95% 78%,78% 80%,74% 96%,59% 88%,50% 100%,39% 88%,23% 96%,20% 80%,4% 78%,12% 62%,0 50%,12% 37%,4% 21%,21% 19%,25% 4%,40% 12%);transform:rotate(-8deg);opacity:.98}
-.receipt{position:relative;width:min(340px,78vw);background:var(--paper);color:var(--ink);padding:24px 25px 30px;transform:rotate(4deg);box-shadow:13px 16px 0 #150b64;border:1px solid #e8dfc9}
-.receipt:before,.receipt:after{content:"";position:absolute;left:0;width:100%;height:9px;background:linear-gradient(135deg,transparent 6px,var(--paper) 0) 0 0/12px 9px repeat-x}
-.receipt:before{top:-8px;transform:rotate(180deg)}.receipt:after{bottom:-8px}
-.r-top{display:flex;justify-content:space-between;font:9px 'DM Mono';letter-spacing:1px;border-bottom:2px solid var(--ink);padding-bottom:10px}
-.r-title{font:28px/.95 'Archivo Black';margin:17px 0 6px;letter-spacing:-1px}.r-sub{font:10px 'DM Mono';color:#5c5669;margin-bottom:17px}
-.r-line{display:flex;justify-content:space-between;gap:12px;font:10px 'DM Mono';padding:9px 0;border-bottom:1px dashed #b6ad9b}.r-line b{font-weight:500;text-align:right}.r-line .hot{color:#e34b2d;font-weight:700}
-.r-total{display:flex;justify-content:space-between;align-items:center;background:var(--yellow);padding:12px;margin:16px -7px 13px;font:11px 'DM Mono';font-weight:700}
-.r-stamp{border:2px solid #ed5535;color:#ed5535;display:inline-block;padding:6px 10px;font:10px 'DM Mono';font-weight:700;transform:rotate(-8deg);margin:3px 0 10px}
-.r-foot{text-align:center;font:9px 'DM Mono';letter-spacing:1px;border-top:1px solid #aaa18f;padding-top:11px;margin-top:7px}
-.sticker{position:absolute;z-index:1;font:12px 'Archivo Black';padding:12px 15px;box-shadow:4px 4px 0 var(--ink);transform:rotate(9deg)}
-.sticker.one{background:var(--yellow);color:var(--ink);top:48px;right:5%;}.sticker.two{background:var(--pink);color:var(--ink);bottom:58px;left:0;transform:rotate(-9deg)}
-.ticker{background:var(--yellow);color:var(--ink);overflow:hidden;white-space:nowrap;padding:13px 0;font:13px 'DM Mono';font-weight:700;letter-spacing:1.3px}
-.ticker span{display:inline-block;padding-left:30px}
-.section{padding:78px clamp(18px,6vw,90px)}.section.dark{background:var(--ink)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:32px}.kicker{font:11px 'DM Mono';letter-spacing:1.5px;color:var(--orange)}h2{font:clamp(36px,5vw,64px)/.95 'Archivo Black';letter-spacing:-2px;margin:10px 0 0;text-transform:uppercase}.section-head p{max-width:300px;color:#bdb8d5;line-height:1.5;font-size:14px;margin:0}
-.mode-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.mode{min-height:270px;padding:24px;position:relative;overflow:hidden;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;transition:.18s;cursor:pointer;border:0;text-align:left}.mode:hover{transform:translateY(-6px) rotate(-1deg)}.mode:nth-child(1){background:var(--yellow)}.mode:nth-child(2){background:var(--orange)}.mode:nth-child(3){background:var(--pink)}
-.mode-num{font:11px 'DM Mono';letter-spacing:1px}.mode h3{font:clamp(28px,3vw,42px)/.9 'Archivo Black';letter-spacing:-1.5px;margin:25px 0 9px;text-transform:uppercase}.mode p{font-size:13px;line-height:1.45;max-width:230px;margin:0}.mode .arrow{font-size:30px;position:absolute;right:22px;bottom:18px}.mode .scribble{position:absolute;right:-10px;top:50px;font:80px 'Archivo Black';opacity:.12;transform:rotate(12deg)}
-.builder{background:var(--paper);color:var(--ink);padding:clamp(20px,4vw,42px);display:grid;grid-template-columns:.88fr 1.12fr;gap:36px;align-items:start}
-.builder h2{font-size:clamp(34px,4vw,52px)}.builder-intro{color:#625d6b;line-height:1.5;font-size:14px;max-width:420px}
-.zone-switch{display:inline-flex;border:1.5px solid var(--ink);margin-top:14px;background:#fffdf6}
-.zone-btn{border:0;background:transparent;padding:10px 14px;font:10px 'DM Mono';font-weight:700;letter-spacing:.7px;color:var(--ink)}
-.zone-btn.active{background:var(--ink);color:var(--yellow)}
-.field{display:block;margin:16px 0}.field label{display:block;font:10px 'DM Mono';letter-spacing:1px;margin-bottom:7px;color:#514b60}.field input,.field select{width:100%;padding:13px;border:1.5px solid #d6cfbd;background:#fffdf6;color:var(--ink);outline:none;border-radius:0}.field input:focus,.field select:focus{border-color:var(--purple);box-shadow:3px 3px 0 var(--yellow)}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}.field[hidden]{display:none}.chip{border:1px solid #b8af9d;background:#fffdf6;color:var(--ink);font:9px 'DM Mono';padding:5px 8px;transition:.12s}.chip:hover{background:var(--yellow);border-color:var(--ink)}
-.meter-box{background:#fffdf6;border:1.5px solid #d6cfbd;padding:14px;margin:18px 0}
-.meter-title{font:10px 'DM Mono';font-weight:700;letter-spacing:.8px;margin-bottom:10px;color:var(--ink)}
-.check-list{display:grid;grid-template-columns:1fr;gap:8px}.check-item{display:flex;align-items:center;gap:8px;font-size:12px;color:#2b2638;cursor:pointer}.check-item input{width:auto;accent-color:var(--purple)}
-.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.preview-shell{background:#2113a5;padding:24px;display:flex;justify-content:center;align-items:center;min-height:560px;position:relative;overflow:hidden}.preview-shell:before{content:"";position:absolute;width:340px;height:340px;border:1px solid #ffffff25;border-radius:50%;box-shadow:0 0 0 30px #ffffff0a,0 0 0 70px #ffffff08}
-.live-receipt{position:relative;width:min(334px,100%);background:#fff9e9;color:#171329;padding:23px 22px 25px;box-shadow:9px 11px 0 #10085e;font-family:'DM Mono';}
-.live-receipt:after{content:"";position:absolute;bottom:-7px;left:0;width:100%;height:8px;background:linear-gradient(135deg,transparent 5px,#fff9e9 0) 0 0/10px 8px repeat-x}
-.live-head{display:flex;justify-content:space-between;font-size:9px;border-bottom:2px solid #171329;padding-bottom:9px;letter-spacing:1px}.live-receipt h3{font:29px/.92 'Archivo Black';letter-spacing:-1px;margin:16px 0 5px}.live-sub{font-size:9px;color:#6b6572;margin-bottom:15px}.receipt-hall{display:inline-block;margin-top:3px;font-size:8px;color:#8a405e;font-weight:700;letter-spacing:.45px}.live-items{min-height:170px}.live-item{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed #b8af9d;font-size:10px}.live-item b{text-align:right;font-weight:500;overflow-wrap:anywhere}.live-total{display:flex;justify-content:space-between;gap:8px;background:#f7f23b;padding:11px;margin:14px -6px 10px;font-size:11px;font-weight:700}.live-meta-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:8px}.live-stamp{display:inline-block;color:#e64f32;border:2px solid #e64f32;padding:5px 8px;font-size:9px;font-weight:700;transform:rotate(-7deg)}.grade-badge{background:#171329;color:#f7f23b;padding:5px 8px;font-size:9px;font-weight:700}
-.live-bailout{margin-top:11px;padding-top:9px;border-top:1px dashed #b8af9d;font-size:9px;display:flex;justify-content:space-between;gap:10px}.live-foot{text-align:center;border-top:1px solid #aaa18f;padding-top:10px;margin-top:12px;font-size:8px;letter-spacing:1px}
-.verdict{margin-top:14px;background:#fffdf6;border:1.5px solid #d6cfbd;padding:14px}.verdict-label{font:10px 'DM Mono';letter-spacing:1px;color:#e34b2d;font-weight:700}.verdict h4{font:19px/1.05 'Archivo Black';margin:8px 0;color:var(--ink);text-transform:uppercase}.verdict p{font-size:12px;line-height:1.45;color:#625d6b;margin:0}
-.export-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.export{background:var(--orange);border:0;padding:15px 18px;color:var(--ink);font-weight:900;box-shadow:4px 4px 0 var(--ink)}.reset{background:transparent;border:1px solid #8f8998;padding:14px 17px;color:var(--ink);font-weight:700}.export:disabled,.reset:disabled{opacity:.6;cursor:wait}
-.note{font-size:11px;color:#6f6878;line-height:1.45;margin-top:12px}
-.footer{padding:32px clamp(18px,6vw,90px);display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap;background:#180c82;color:#c9c3ef;font:10px 'DM Mono';letter-spacing:.7px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Achievers Life Receipt — 2026 Audit</title>
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <style>
+    :root {
+      --bg: #f6f1e7;
+      --surface: #fffdf8;
+      --ink: #171717;
+      --muted: #5c574f;
+      --line: #171717;
+      --accent: #c83e2b;
+      --accent-soft: #fdebe7;
+      --chip-bg: #efe9dc;
+    }
 
-.receipt-credit{display:inline-block;margin-top:7px;font-size:7px;letter-spacing:.6px;color:#6b6572;font-weight:700}
-.receipt-link{display:inline-block;margin-top:5px;font-size:7px;letter-spacing:.45px;color:#171329;font-weight:700}
-.unlock-panel{margin:16px 0;padding:14px;background:#fffdf6;border:1.5px solid #d6cfbd}
-.unlock-top{display:flex;justify-content:space-between;gap:10px;align-items:center;font:10px 'DM Mono';letter-spacing:.8px}
-#previewBadge{background:#ffe0d7;color:#8b2b18;padding:5px 7px;font-size:9px;font-weight:700}
-#previewBadge.unlocked{background:#e2f4d7;color:#24551c}
-.unlock-copy,.unlock-status{font-size:11px;line-height:1.45;color:#625d6b}
-.unlock-actions{display:flex;gap:15px;flex-wrap:wrap;margin:10px 0}
-.toggle-line{display:flex;align-items:center;gap:6px;font:10px 'DM Mono';color:#302a3b}
-.toggle-line input{accent-color:#2814b8}
-.unlock-button{width:100%;padding:12px;border:0;background:#2814b8;color:white;font:700 11px 'DM Mono';letter-spacing:.6px}
-.unlock-status{margin:9px 0 0}
-.live-receipt.locked:before{content:"PREVIEW ONLY";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) rotate(-32deg);z-index:5;pointer-events:none;white-space:nowrap;font:900 34px 'Archivo Black',sans-serif;letter-spacing:2px;color:rgba(227,75,45,.30);border:4px solid rgba(227,75,45,.30);padding:6px 14px}
-.dev-only[hidden]{display:none}
+    * {
+      box-sizing: border-box;
+    }
 
-@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:50px;gap:5px}.hero-copy{max-width:650px}.art-wrap{min-height:440px}.burst{width:360px;height:360px}.section-head{align-items:start;flex-direction:column}.mode-grid{grid-template-columns:1fr}.mode{min-height:205px}.builder{grid-template-columns:1fr}.preview-shell{min-height:500px}}
-@media(max-width:480px){.topbar{height:58px}.top-note{font-size:9px}.hero{padding-top:42px;padding-bottom:48px;min-height:0}h1{font-size:59px;letter-spacing:-3px}.hero-copy p{font-size:15px}.art-wrap{min-height:390px}.burst{width:300px;height:300px}.receipt{width:285px;padding:20px}.sticker.one{right:0;top:18px}.sticker.two{left:-2px;bottom:22px}.section{padding-top:58px;padding-bottom:58px}.builder{padding:20px 15px}.preview-shell{padding:15px;min-height:470px}.form-row{grid-template-columns:1fr}.footer{font-size:9px}.zone-btn{padding:10px 9px;font-size:9px}}
-</style>
-<script src="https://js.paystack.co/v2/inline.js"></script>
+    body {
+      margin: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.45;
+      padding: 20px 14px 56px;
+    }
+
+    .app-wrap {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      border: 2px solid var(--line);
+      background: var(--surface);
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: clamp(22px, 4vw, 34px);
+      line-height: 1.1;
+      text-transform: uppercase;
+    }
+
+    .sub {
+      margin: 0 0 14px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--surface);
+      border: 2px solid var(--ink);
+      padding: 11px 16px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+
+    .btn-secondary {
+      background: var(--chip-bg);
+      color: var(--ink);
+      border: 2px solid var(--line);
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 2px solid var(--line);
+      padding: 18px;
+    }
+
+    .mode-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      border: 2px solid var(--line);
+      margin-bottom: 16px;
+    }
+
+    .mode-btn {
+      padding: 10px 12px;
+      border: none;
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 2px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 13px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--line);
+      background: var(--chip-bg);
+      color: var(--ink);
+      padding: 6px 10px;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--ink);
+      color: var(--surface);
+    }
+
+    .id-card-preview {
+      margin-top: 10px;
+      border: 2px dashed var(--line);
+      background: #faf6ed;
+      padding: 12px;
+    }
+
+    .id-card-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+
+    .id-role {
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    .id-bio {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .warning-banner {
+      border: 2px solid var(--accent);
+      background: var(--accent-soft);
+      padding: 12px 14px;
+      margin: 14px 0;
+    }
+
+    .warning-title {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 4px;
+    }
+
+    .warning-copy {
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .safety-note {
+      font-size: 11px;
+      color: var(--muted);
+      border-left: 3px solid var(--line);
+      padding-left: 10px;
+      margin: 12px 0 16px;
+    }
+
+    .unlock-panel {
+      border-top: 2px solid var(--line);
+      margin-top: 16px;
+      padding-top: 14px;
+    }
+
+    .unlock-copy {
+      font-size: 12px;
+      margin: 6px 0 10px;
+    }
+
+    .export-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .note {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 10px;
+    }
+
+    .preview-shell {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .view-toggle-bar {
+      display: flex;
+      gap: 8px;
+    }
+
+    .receipt {
+      background: #fffefa;
+      border: 2px solid var(--line);
+      padding: 20px 18px;
+      box-shadow: 6px 6px 0 var(--line);
+    }
+
+    .receipt-head {
+      text-align: center;
+      border-bottom: 2px dashed var(--line);
+      padding-bottom: 12px;
+      margin-bottom: 12px;
+    }
+
+    .receipt-store {
+      display: block;
+      font-size: 16px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .receipt-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .receipt-sub {
+      font-size: 12px;
+      margin-top: 8px;
+      text-transform: uppercase;
+    }
+
+    .receipt-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 7px 0;
+      border-bottom: 1px dotted #b9b2a5;
+      font-size: 12px;
+    }
+
+    .receipt-row span:first-child {
+      color: var(--muted);
+      text-transform: uppercase;
+      font-size: 11px;
+      flex: 0 0 42%;
+    }
+
+    .receipt-row b {
+      text-align: right;
+      flex: 1;
+    }
+
+    .receipt-total {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      font-weight: 800;
+      padding: 12px 0;
+      border-bottom: 2px dashed var(--line);
+      margin-bottom: 12px;
+    }
+
+    .verdict-box {
+      border: 2px solid var(--line);
+      background: #f9f4e8;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+
+    .verdict-label {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .verdict-box h4 {
+      margin: 4px 0 6px;
+      font-size: 15px;
+      text-transform: uppercase;
+    }
+
+    .verdict-box p {
+      margin: 0;
+      font-size: 12px;
+    }
+
+    .prompt-box {
+      border: 1.5px solid var(--line);
+      background: var(--chip-bg);
+      padding: 10px 12px;
+      font-size: 12px;
+    }
+
+    .prompt-box strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .receipt-foot {
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 12px;
+      border-top: 2px dashed var(--line);
+      padding-top: 10px;
+    }
+
+    .student-id-card {
+      background: #171717;
+      color: #fffdf8;
+      border: 2px solid #171717;
+      padding: 20px;
+      box-shadow: 6px 6px 0 var(--accent);
+    }
+
+    .id-badge-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      text-transform: uppercase;
+      color: #f4c95d;
+      border-bottom: 1px solid #444;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+    }
+
+    .id-main-title {
+      font-size: 20px;
+      font-weight: 800;
+      text-transform: uppercase;
+      margin: 0 0 6px;
+    }
+
+    .id-tagline {
+      font-size: 12px;
+      color: #ddd6c8;
+      margin-bottom: 14px;
+    }
+
+    .id-meta-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      font-size: 11px;
+      border-top: 1px solid #444;
+      padding-top: 12px;
+    }
+
+    .id-meta-grid span {
+      display: block;
+      color: #a79f91;
+      font-size: 10px;
+      text-transform: uppercase;
+    }
+  </style>
 </head>
 <body>
-<header class="topbar"><div class="brand">LIFE<span>RECEIPT</span>®</div><div class="top-note">THE 2026 YEAR-END AUDIT / VOL. 01</div></header>
-<main>
-<section class="hero">
- <div class="hero-copy">
-  <div class="eyebrow">✳ ACHIEVERS UNIVERSITY • OWO • STUDENT YEAR-END AUDIT</div>
-  <h1>2026<br><span class="stroke">COST</span><br>YOU <span class="orange">WHAT?</span></h1>
-  <p>Achievers lectures, hostel gist, sapa, situationships and siblings asking for data at home. Put the whole year on paper and issue yourself an official receipt.</p>
-  <div class="hero-actions"><button class="cta" onclick="document.getElementById('make').scrollIntoView({behavior:'smooth'})">MAKE MY RECEIPT ↗</button><span class="micro">ACHIEVERS UNI FIRST • OTHER CAMPUSES CAN JOIN.</span></div>
- </div>
- <div class="art-wrap" aria-label="Sample 2026 life receipt">
-  <div class="burst"></div><div class="sticker one">NOT A SMALL YEAR.</div><div class="sticker two">₦0 REGRETS? BE HONEST.</div>
-  <div class="receipt">
-   <div class="r-top"><span>ACHIEVERS STUDENT MART</span><span>OWO • 2026 / 001</span></div>
-   <div class="r-title">YOUR YEAR.<br>YOUR RECEIPT.</div><div class="r-sub">CUSTOMER: MAIN CHARACTER<br>ACHIEVERS UNIVERSITY • OWO</div>
-   <div class="r-line"><span>Academic pressure</span><b class="hot">EXTREME</b></div><div class="r-line"><span>Sapa encounters</span><b>TOO MANY</b></div><div class="r-line"><span>Situationships</span><b class="hot">UNDER REVIEW</b></div><div class="r-line"><span>Lecturer's mercy</span><b>OUT OF STOCK</b></div><div class="r-line"><span>Small wins</span><b>WE MOVE</b></div>
-   <div class="r-total"><span>FINAL BALANCE</span><span>STILL STANDING.</span></div><div class="r-stamp">PAYMENT: GRACE + GUTS</div><div class="r-foot">THANK YOU FOR NOT GIVING UP ✳</div>
-  </div>
- </div>
-</section>
-<div class="ticker"><span>✳ ACHIEVERS UNIVERSITY ✳ OWO CAMPUS LIFE ✳ SAPA WAS PRESENT ✳ HOSTEL GIST ✳ SOFT LIFE PENDING ✳ GRACE CARRIED THE ACCOUNT ✳</span><span>✳ ACHIEVERS UNIVERSITY ✳ OWO CAMPUS LIFE ✳ SAPA WAS PRESENT ✳ HOSTEL GIST ✳ SOFT LIFE PENDING ✳ GRACE CARRIED THE ACCOUNT ✳</span></div>
-<section class="section dark">
- <div class="section-head"><div><div class="kicker">PICK YOUR CATEGORY / 01—03</div><h2>WHO ARE WE<br>ACCOUNTING FOR?</h2></div><p>Make one for yourself, put your friends on blast (with love), or document the madness you survived together.</p></div>
- <div class="mode-grid">
-  <button class="mode" onclick="chooseMode('solo')"><span class="mode-num">01 / PERSONAL FILE</span><div><div class="scribble">ME</div><h3>MY OWN<br>RECEIPT</h3><p>Your personal year-end audit. The wins, the wahala, the plot twists.</p></div><span class="arrow">↗</span></button>
-  <button class="mode" onclick="chooseMode('squad')"><span class="mode-num">02 / GROUP EVIDENCE</span><div><div class="scribble">US</div><h3>THE SQUAD<br>RECEIPT</h3><p>Your friendship group’s official record. Nobody is escaping the allegations.</p></div><span class="arrow">↗</span></button>
-  <button class="mode" onclick="chooseMode('roast')"><span class="mode-num">03 / FRIENDLY FIRE</span><div><div class="scribble">LOL</div><h3>ROAST<br>RECEIPT</h3><p>Give your friend their performance review. Keep it funny, keep it kind.</p></div><span class="arrow">↗</span></button>
- </div>
-</section>
-<section class="section" id="make" style="background:#f7f0df;color:#171329">
- <div class="builder">
-  <div>
-   <div class="kicker">THE RECEIPT GENERATOR / LIVE PREVIEW</div><h2>LET'S SEE<br>THE DAMAGE.</h2>
-   <p class="builder-intro">Made for Achievers University first. Add your hall if you want, switch to Home Holiday for siblings, then export or share your receipt.</p>
-   <div class="zone-switch" role="group" aria-label="Campus or Home Holiday mode">
-    <button type="button" class="zone-btn active" id="btnCampus" onclick="setZone('campus')">CAMPUS VIBE</button>
-    <button type="button" class="zone-btn" id="btnHome" onclick="setZone('home')">HOME HOLIDAY / SIBLINGS</button>
-   </div>
-   <div class="field"><label for="mode">RECEIPT TYPE</label><select id="mode" onchange="updateMode()"><option value="solo">My own receipt</option><option value="squad">The squad receipt</option><option value="roast">Roast receipt</option></select></div>
-   <div class="field"><label id="nameLabel" for="person">YOUR NAME / NICKNAME</label><input id="person" maxlength="24" placeholder="e.g. Tobi" value="MAIN CHARACTER" oninput="updatePreview()"><div class="chips" id="nameChips"></div></div>
-   <div class="form-row">
-    <div class="field"><label id="schoolLabel" for="school">SCHOOL / CAMPUS</label><input id="school" maxlength="32" placeholder="e.g. ACHIEVERS UNIVERSITY" value="ACHIEVERS UNIVERSITY" oninput="updatePreview()"><div class="chips" id="schoolChips"></div></div>
-    <div class="field"><label for="vibe">YEAR VIBE</label><select id="vibe" onchange="updatePreview()"><option>STILL STANDING</option><option>WE MOVE</option><option>GOD DID</option><option>NEVER AGAIN</option><option>SOFT LIFE LOADING</option></select></div>
-   </div>
-   <div class="field" id="hallField"><label for="hall">HOSTEL / HALL OF RESIDENCE (OPTIONAL)</label><input id="hall" maxlength="28" placeholder="e.g. Atiku Hall, or leave blank" oninput="updatePreview()"><div class="chips" id="hallChips"></div></div>
-   <div class="field"><label id="highlightLabel" for="highlight">BIGGEST 2026 PLOT TWIST</label><input id="highlight" maxlength="34" placeholder="e.g. I passed that course" value="MADE IT THROUGH" oninput="updatePreview()"><div class="chips" id="highlightChips"></div></div>
-   <div class="field"><label id="chargeLabel" for="charge">YOUR MOST EXPENSIVE EXPERIENCE</label><input id="charge" maxlength="34" placeholder="e.g. Transport and data" value="TRANSPORT + DATA" oninput="updatePreview()"><div class="chips" id="chargeChips"></div></div>
-   <div class="field"><label for="heartbreakLine">HEARTBREAK / SITUATIONSHIP RECEIPT</label><input id="heartbreakLine" maxlength="54" placeholder="e.g. “we're not rushing anything” became nothing" value="EMOTIONAL TAX: PAID IN FULL" oninput="updateHeartbreakPreview()"><div class="chips" id="heartbreakChips"></div></div>
-   <div class="field"><label for="bailout">2027 BAILOUT / PREDICTION CLAUSE</label><input id="bailout" maxlength="32" placeholder="e.g. Locking in & saving early" value="LOCKING IN BY JAN" oninput="updatePreview()"><div class="chips" id="bailoutChips"></div></div>
-   <div class="field" id="challengeField" hidden><label>CHALLENGE THEM BACK / QUICK COMEBACKS</label><div class="chips" id="challengeChips"></div></div>
+  <div class="app-wrap">
+    <header class="topbar">
+      <div class="eyebrow">2026 Year-End Audit • No Mercy, Pure Lived Experience</div>
+      <h1>Your 2026 Receipts Just Pulled Up.</h1>
+      <p class="sub">
+        Less boring forms, more campus identity. Pick your vibe, expose what 2026 really cost you, and drop the PNG straight to your status.
+      </p>
+      <div class="cta-row">
+        <button type="button" class="btn-primary" onclick="focusGenerator()">Expose My 2026 Receipt</button>
+        <a class="btn-secondary" href=https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k target="_blank" rel="noopener noreferrer">
+          Join Secret Campus Channel
+        </a>
+      </div>
+    </header>
 
-   <div class="unlock-panel">
-    <div class="unlock-top"><strong>RECEIPT ACCESS</strong><span id="previewBadge">PREVIEW MODE</span></div>
-    <p class="unlock-copy">Free mode is on-generate your receipt,download the PNG, and share your link right away.</p>
-    <div class="field" style="margin:10px 0" hidden><label for="paymentEmail">EMAIL FOR PAYSTACK CHECKOUT</label><input id="paymentEmail" type="email" placeholder="you@example.com"></div>
-    <div class="unlock-actions">
-     <label class="toggle-line"><input type="checkbox" id="freeModeToggle" checked onchange="setFreeMode(this.checked)"> Free mode</label>
-     <label class="toggle-line dev-only" id="devModeLine" hidden><input type="checkbox" id="devModeToggle" onchange="setDevMode(this.checked)"> TESTING ONLY: Dev Mode unlock</label>
+    <div class="warning-banner" role="alert">
+      <div class="warning-title">Warning: Financial, Academic &amp; Situationship Receipts May Be Exposed</div>
+      <p class="warning-copy">
+        Your 70% attendance luck, smuggled indomie, park fare negotiations, and mixed-signal archives are about to be audited. Okay, let’s go now.
+      </p>
     </div>
-    <button type="button" hidden class="unlock-button" id="unlockButton" onclick="payToUnlock()">UNLOCK FULL EXPORT — ₦500</button>
-    <p class="unlock-status" id="unlockStatus">Free mode is on: exports and sharing are available.</p>
-   </div>
-   <div class="meter-box"><div class="meter-title">SAPA &amp; SURVIVAL METER (YOUR CHOICES CHANGE THE VERDICT)</div><div class="check-list" id="meterChecks"></div></div>
-   <div class="verdict" aria-live="polite"><div class="verdict-label">✳ THE AUDIT COMMITTEE HAS SPOKEN</div><h4 id="verdictTitle">THE SURVIVOR WITH FINANCIAL ISSUES.</h4><p id="verdictText">You made it through the year. Your account balance is still processing the experience.</p></div>
-   <div class="export-row"><button class="export" onclick="downloadReceipt()">DOWNLOAD PNG ↓</button><button class="reset" onclick="shareReceipt()">SHARE RECEIPT ↗</button><button class="reset" onclick="surpriseMe()">SURPRISE ME 🎲</button><button class="reset" onclick="resetForm()">RESET</button></div>
-   <p class="note">Sharing includes the link https://Achievers-life-receipt.VERCEL.APP so friends can make their own.Sharing includes the link https://Achievers-life-receipt.VERCEL.APP so friends can make their own. Free mode is active—exports and sharing are open with no payment required.</p>
+
+    <p class="safety-note">
+      <strong>Keep it fun, keep it kind—no real names or lecturer roasting.</strong> Keep the banter on campus life, vibes, and your own receipts.
+    </p>
+
+    <main class="grid">
+      <section class="panel" id="generatorPanel">
+        <div class="mode-switch" role="tablist">
+          <button type="button" id="modeCampusBtn" class="mode-btn active" onclick="setMode('campus')">CAMPUS VIBE</button>
+          <button type="button" id="modeHomeBtn" class="mode-btn" onclick="setMode('home')">HOME HOLIDAY / SIBLINGS</button>
+        </div>
+
+        <div class="field" id="receiptTypeField">
+          <label for="receiptType">RECEIPT TYPE</label>
+          <select id="receiptType" onchange="handleReceiptTypeChange()">
+            <option value="personal">My own receipt</option>
+            <option value="squad">Squad receipt</option>
+            <option value="situationship">Heartbreak / Situationship receipt</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="identityPromptLabel" for="nameInput">WHAT SHOULD WE CALL YOU?</label>
+          <input type="text" id="nameInput" maxlength="32" value="CHIEF OF MANAGE AM" oninput="updatePreview()" />
+          <div class="chips" id="personaChips"></div>
+
+          <div class="id-card-preview">
+            <div class="id-card-top">
+              <span id="idPreviewModeTag">DIGITAL STATUS ID</span>
+              <span id="idPreviewCollegeTag">SCIENCES • OWO</span>
+            </div>
+            <div class="id-role" id="idPreviewRole">CHIEF OF MANAGE AM</div>
+            <div class="id-bio" id="idPreviewBio">Somehow survived everything life and school threw at them.</div>
+          </div>
+        </div>
+
+        <div class="field" id="collegeField">
+          <label for="collegeInput">COLLEGE / TRACK</label>
+          <input type="text" id="collegeInput" maxlength="32" value="SCIENCES" oninput="updatePreview()" />
+          <div class="chips" id="collegeChips">
+            <button type="button" class="chip active" onclick="setCollege('SCIENCES', this)">SCIENCES</button>
+            <button type="button" class="chip" onclick="setCollege('ENGINEERING', this)">ENGINEERING</button>
+            <button type="button" class="chip" onclick="setCollege('LAW', this)">LAW (MOOT COURT)</button>
+            <button type="button" class="chip" onclick="setCollege('SOCIAL SCIENCES', this)">SOCIAL SCIENCES</button>
+            <button type="button" class="chip" onclick="setCollege('MEDICAL SCIENCES', this)">MEDICAL SCIENCES</button>
+          </div>
+        </div>
+
+        <div class="field" id="schoolField">
+          <label id="schoolLabel" for="school">SCHOOL / CAMPUS</label>
+          <input type="text" id="school" maxlength="36" value="ACHIEVERS UNIVERSITY • OWO" oninput="updatePreview()" />
+          <div class="chips">
+            <button type="button" class="chip active" onclick="setSchoolPreset('ACHIEVERS UNIVERSITY • OWO', this)">ACHIEVERS UNI</button>
+            <button type="button" class="chip" onclick="setSchoolPreset('OWO CAMPUS • ONDO', this)">OWO</button>
+            <button type="button" class="chip" onclick="focusSchoolInput(this)">CUSTOM SCHOOL</button>
+          </div>
+        </div>
+
+        <div class="field" id="hallField">
+          <label id="hallLabel" for="hall">HOSTEL / HALL OF RESIDENCE (OPTIONAL)</label>
+          <input type="text" id="hall" maxlength="32" placeholder="e.g. 6-Man Room • No Kitchen" oninput="updatePreview()" />
+          <div class="chips" id="hallChips">
+            <button type="button" class="chip" onclick="setHallPreset('6-Man Room • No Kitchen', this)">6-MAN ROOM</button>
+            <button type="button" class="chip" onclick="setHallPreset('70% Attendance Watch', this)">70% ATTENDANCE</button>
+            <button type="button" class="chip" onclick="setHallPreset('Corporate Tuck-In Patrol', this)">DRESS CODE</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label id="vibeLabel" for="vibe">YEAR VIBE</label>
+          <select id="vibe" onchange="updatePreview()">
+            <option value="STILL STANDING">STILL STANDING</option>
+            <option value="WE MOVE">WE MOVE</option>
+            <option value="GOD DID">GOD DID</option>
+            <option value="NEVER AGAIN">NEVER AGAIN</option>
+            <option value="SOFT LIFE LOADING">SOFT LIFE LOADING</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label id="highlightLabel" for="highlight">BIGGEST 2026 PLOT TWIST</label>
+          <input type="text" id="highlight" maxlength="64" value="Attendance hit 69.9% and my heart skipped twice" oninput="updatePreview()" />
+          <div class="chips" id="plotChips"></div>
+        </div>
+
+        <div class="field">
+          <label id="chargeLabel" for="charge">YOUR MOST EXPENSIVE EXPERIENCE</label>
+          <input type="text" id="charge" maxlength="64" value="Paid emotional tax without receiving dividends" oninput="updatePreview()" />
+          <div class="chips" id="expenseChips"></div>
+        </div>
+
+        <div class="field" id="situationshipField">
+          <label id="situationshipLabel" for="situationshipLine">HEARTBREAK / SITUATIONSHIP / CAMPUS REALITY</label>
+          <input type="text" id="situationshipLine" maxlength="64" value="Entered with standards, exited with screenshots." oninput="updatePreview()" />
+          <div class="chips" id="situationChips"></div>
+        </div>
+
+        <div class="field" id="bailoutField">
+          <label id="bailoutLabel" for="bailout">2026 BAILOUT / MOTTO REMIX</label>
+          <input type="text" id="bailout" maxlength="54" value="Knowledge: loading. Integrity: attendance sheet." oninput="updatePreview()" />
+        </div>
+
+        <div class="unlock-panel">
+          <strong>RECEIPT ACCESS</strong> <span id="previewBadge">FREE MODE</span>
+          <p class="unlock-copy">Free mode is on—generate your receipt, download the PNG, and share your link right away.</p>
+
+          <!-- Hidden / legacy monetization controls preserved cleanly -->
+          <div style="margin:18px 0" hidden>
+            <label for="paymentEmail">EMAIL FOR PAYSTACK CHECKOUT</label>
+            <input id="paymentEmail" type="email" />
+          </div>
+          <div id="devModeLine" hidden>
+            <input type="checkbox" id="devModeToggle" onchange="setDevMode(this.checked)" />
+          </div>
+          <input type="checkbox" id="freeModeToggle" checked onchange="setFreeMode(this.checked)" hidden />
+          <button type="button" hidden class="unlock-button" id="unlockButton" onclick="payToUnlock()">UNLOCK FULL EXPORT - N500</button>
+          <span id="unlockStatus" hidden>Free mode is on: exports and sharing are available.</span>
+
+          <div class="export-row">
+            <button type="button" class="btn-primary" onclick="downloadReceipt()">DOWNLOAD PNG ↓</button>
+            <button type="button" class="btn-secondary" onclick="surpriseMe()">SURPRISE ME</button>
+            <button type="button" class="btn-secondary" onclick="shareReceipt()">SHARE LINK</button>
+            <button type="button" class="btn-secondary" onclick="resetForm()">RESET</button>
+          </div>
+
+          <p class="note">
+            Sharing includes the link https://Achievers-life-receipt.VERCEL.APP so friends can make their own. Free mode is active—exports and sharing are open with no payment required.
+          </p>
+        </div>
+      </section>
+
+      <aside class="preview-shell">
+        <div class="view-toggle-bar">
+          <button type="button" id="viewReceiptBtn" class="mode-btn active" style="border:2px solid var(--line)" onclick="setCardView('receipt')">RECEIPT CARD</button>
+          <button type="button" id="viewIdBtn" class="mode-btn" style="border:2px solid var(--line)" onclick="setCardView('id')">STUDENT ID CARD</button>
+        </div>
+
+        <article class="receipt" id="receiptCard">
+          <div class="receipt-head">
+            <span class="receipt-store" id="receiptStore">ACHIEVERS STUDENT MART OWO</span>
+            <span class="receipt-meta" id="receiptMeta">2026 / 001 • FREE EDITION</span>
+            <div class="receipt-sub">
+              IDENTITY: <b id="previewName">CHIEF OF MANAGE AM</b><br />
+              <span id="previewSchool">ACHIEVERS UNIVERSITY • OWO</span>
+            </div>
+          </div>
+
+          <div class="receipt-row">
+            <span id="row1Label">2026 PLOT TWIST</span>
+            <b id="previewHighlight">Attendance hit 69.9% and my heart skipped twice</b>
+          </div>
+          <div class="receipt-row">
+            <span id="row2Label">EXPENSIVE EXPERIENCE</span>
+            <b id="previewCharge">Paid emotional tax without receiving dividends</b>
+          </div>
+          <div class="receipt-row">
+            <span id="row3Label">REALITY CHECK</span>
+            <b id="previewSituation">Entered with standards, exited with screenshots.</b>
+          </div>
+          <div class="receipt-row">
+            <span id="row4Label">MOTTO / BAILOUT</span>
+            <b id="previewBailout">Knowledge: loading. Integrity: attendance sheet.</b>
+          </div>
+          <div class="receipt-row">
+            <span>HALL / ROUTE</span>
+            <b id="previewHall">6-Man Room • No Kitchen</b>
+          </div>
+
+          <div class="receipt-total">
+            <span>FINAL VIBE</span>
+            <span id="previewVibe">STILL STANDING</span>
+          </div>
+
+          <div class="verdict-box">
+            <div class="verdict-label">* THE AUDIT COMMITTEE HAS SPOKEN</div>
+            <h4 id="verdictTitle">THE SURVIVOR WITH RECEIPTS.</h4>
+            <p id="verdictBody">
+              CHIEF OF MANAGE AM took a few hits, but still managed to make it through. The committee approves cautious celebration and a serious look at that spending.
+            </p>
+          </div>
+
+          <div class="prompt-box">
+            <strong>Will you still repeat this year’s mistakes next semester?</strong>
+            <span>Drop your receipt &amp; vote in the <a href="https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k target="_blank" rel="noopener noreferrer">Secret Campus Channel</a>.</span>
+          </div>
+
+          <div class="receipt-foot">
+            Ignorance is not an excuse—keep your receipts anyway.<br />
+            ACHIEVERS LIFE RECEIPT • NO LECTURER ROASTING
+          </div>
+        </article>
+
+        <article class="student-id-card" id="studentIdCard" hidden>
+          <div class="id-badge-top">
+            <span>CAMPUS IDENTITY PASS • 2026</span>
+            <span id="idCardVibe">STILL STANDING</span>
+          </div>
+          <h3 class="id-main-title" id="idCardName">CHIEF OF MANAGE AM</h3>
+          <p class="id-tagline" id="idCardBio">Somehow survived everything life and school threw at them.</p>
+          <div class="id-meta-grid">
+            <div>
+              <span>CAMPUS</span>
+              <strong id="idCardSchool">ACHIEVERS UNIVERSITY • OWO</strong>
+            </div>
+            <div>
+              <span>COLLEGE / TRACK</span>
+              <strong id="idCardCollege">SCIENCES</strong>
+            </div>
+            <div>
+              <span>PLOT TWIST</span>
+              <strong id="idCardPlot">Attendance hit 69.9% and my heart skipped twice</strong>
+            </div>
+            <div>
+              <span>RECEIPT VERDICT</span>
+              <strong id="idCardVerdict">THE SURVIVOR WITH RECEIPTS.</strong>
+            </div>
+          </div>
+        </article>
+      </aside>
+    </main>
   </div>
-  <div class="preview-shell">
-   <div class="live-receipt" id="receiptCard">
-    <div class="live-head"><span id="receiptStore"> ACHIEVERS STUDENT MART OWO</span><span>2026 / 001</span></div>
-    <h3 id="previewTitle">YOUR YEAR.<br>YOUR RECEIPT.</h3>
-    <div class="live-sub">CUSTOMER: <span id="previewName">MAIN CHARACTER</span><br><span id="previewSchool">ACHIEVERS UNIVERSITY OWO </span><br><span id="previewHall" class="receipt-hall"></span></div>
-    <div class="live-items">
-     <div class="live-item"><span id="row1Label">Academic pressure</span><b id="row1Val">EXTREME</b></div>
-     <div class="live-item"><span id="row2Label">Sapa encounters</span><b id="row2Val">TOO MANY</b></div>
-     <div class="live-item"><span id="chargeRowLabel">Biggest expense</span><b id="previewCharge">TRANSPORT + DATA</b></div>
-     <div class="live-item"><span id="highlightRowLabel">Plot twist</span><b id="previewHighlight">MADE IT THROUGH</b></div>
-     <div class="live-item"><span>Heartbreak / character development</span><b id="previewHeartbreak">EMOTIONAL TAX: PAID IN FULL</b></div>
-     <div class="live-item"><span>Calculated sapa tax</span><b id="previewSapaTax">₦15,500</b></div>
-    </div>
-    <div class="live-total"><span>FINAL BALANCE</span><span id="previewVibe">STILL STANDING</span></div>
-    <div class="live-meta-row"><div class="live-stamp" id="previewStamp">PAID IN GRACE + GUTS</div><div class="grade-badge" id="previewGrade">GRADE: B+</div></div>
-    <div class="live-bailout"><span>2027 BAILOUT:</span><b id="previewBailout">LOCKING IN BY JAN</b></div>
-    <div class="live-foot">THANK YOU FOR NOT GIVING UP ✳<br>KEEP YOUR COPY. THEY'LL DENY IT.<br><span class="receipt-credit">BUILT BY Aare · ACHIEVERS-LIFE-RECEIPT.VERCEL.APP</span><br><span class="receipt-link">MAKE YOURS AT ACHIEVERS-LIFE-RECEIPT.VERCEL.APP</span></div>
-   </div>
-  </div>
- </div>
-</section>
-</main>
-<footer class="footer"><span>ACHIEVERS LIFE RECEIPT® / THE 2026 YEAR-END AUDIT</span><span>Made for Achievers University students. Built by Aare.</span><span>BUILT BY AARE · ACHIEVERS-LIFE-RECEIPT.VERCEL.APP</span></footer>
-<script>
-const BRANDING={
- campusName:'ACHIEVERS UNIVERSITY',
- campusShort:'ACHIEVERS UNI',
- campusLocation:'OWO',
- creator:'Aare',
- siteUrl:'https://achievers-life-receipt.vercel.app',
- campusStore:'ACHIEVERS STUDENT MART',
- campusBadge:'BUILT FOR ACHIEVERS UNIVERSITY'
-};
-// OWNER SETTINGS (build-time). Change these before deploying.
-const APP_CONFIG={
- freeModeDefault:true,   // true = everyone starts in Free Mode
- allowDevMode:false      // keep FALSE in production; true only on your own test copy
-};
-let currentZone='campus';
-const zoneConfig={
- campus:{store:BRANDING.campusStore,schoolLabel:'SCHOOL / CAMPUS',schoolDefault:BRANDING.campusName,row1Label:'Academic pressure',row1Val:'EXTREME',row2Label:'Sapa encounters',row2Val:'TOO MANY',
- highlightChips:['SURVIVED THAT EXAM','GROUP PROJECT ESCAPE','ZERO CARRYOVER','FOUND MY PEOPLE','CHARACTER DEVELOPMENT UNLOCKED','STOPPED REPLYING TO DRY TEXTS','ACHIEVERS MADE ME STRONGER','HOSTEL VIBE: SURVIVED'],
- chargeChips:['TRANSPORT + DATA','NIGHT CLASS COFFEE','PRINTED HANDOUTS','EMERGENCY AJO','EMOTIONAL TAX + EXAM STRESS','CATCHING FEELINGS OFF “HEY”','HOSTEL LIFE + DEADLINES'],
- checks:[
-  {id:'c1',label:'Submitted 1 min before portal closed',tax:4500,pen:1},
-  {id:'c2',label:'Bought data instead of real food',tax:6000,pen:1},
-  {id:'c3',label:'Slept through an 8am lecture',tax:3500,pen:1},
-  {id:'c4',label:'Helped a friend / roommate out',tax:5000,pen:-1},
-  {id:'c5',label:'Crammed the whole syllabus the night before',tax:6500,pen:1},
-  {id:'c6',label:'Said “I’ll read tomorrow” for three weeks',tax:3000,pen:1},
-  {id:'c7',label:'Caught feelings from a dry “wyd” text during exams',tax:5500,pen:1}
- ]},
- home:{store:'HOLIDAY HOME MART',schoolLabel:'HOME BASE / CITY',schoolDefault:'HOME FOR BREAK',row1Label:'“How is school?” count',row1Val:'DAILY ASKED',row2Label:'Sibling data/snack requests',row2Val:'UNLIMITED',
- highlightChips:['MADE IT HOME SAFE','SURVIVED FAMILY GIST','NO ONE ASKED FOR MONEY','PEACE & QUIET','WE ARE NOT RUSHING… INTO NOTHING','CHARACTER DEVELOPMENT COMPLETE'],
- chargeChips:['SIBLING SNACKS + DATA','CHRISTMAS / NEW YEAR FIT','HOME TRANSPORT','UNPLANNED ERRANDS','EMOTIONAL TAX + HOLIDAY EXPENSES','SITUATIONSHIP SUBSCRIPTION FEE'],
- checks:[
-  {id:'c1',label:'Younger sibling asked for “just 1k”',tax:5000,pen:1},
-  {id:'c2',label:'Asked “when are you finishing school?”',tax:4000,pen:1},
-  {id:'c3',label:'Shared holiday gist with cousins',tax:3500,pen:-1},
-  {id:'c4',label:'Broke before Dec 25 hit',tax:7500,pen:1},
-  {id:'c5',label:'Became unpaid tech support for the whole house',tax:4500,pen:1},
-  {id:'c6',label:'Became the family Wi-Fi / data plug',tax:6000,pen:1},
-  {id:'c7',label:'Paid emotional tax while surviving exams / holidays',tax:6500,pen:1}
- ]}
-};
-const schoolChipsList=[BRANDING.campusShort,BRANDING.campusLocation,'CUSTOM SCHOOL'];
-const hallChipsList=['ATIKU HALL','OFF-CAMPUS','CUSTOM HALL'];
-const nameChipsList=['MAIN CHARACTER','CHIEF SURVIVOR','THE QUIET ONE','BIGGEST GIST PLUG'];
-const bailoutChipsList=['LOCKING IN BY JAN','NO MORE RUSHING','EMERGENCY FUND ON','SOFT LIFE WITH SENSE'];
-const challengePresets={
- squad:[
-  {charge:'REFUSING TO PAY BACK THAT ₦1K',highlight:'STILL ASKING “WHO DEY BUY FOOD?”'},
-  {charge:'EATING YOUR FOOD WITHOUT ASKING',highlight:'ASKING FOR FOOD 5 MINUTES AFTER EATING'},
-  {charge:'ALWAYS SAYING “I’M ON MY WAY”',highlight:'ARRIVING WHEN EVERYONE HAS LEFT'}
- ],
- roast:[
-  {charge:'REFUSING TO PAY BACK THAT ₦1K',highlight:'STILL ASKING FOR ANOTHER TRANSFER'},
-  {charge:'ASKING FOR FOOD RIGHT AFTER EATING',highlight:'CALLING IT “JUST A SMALL TASTE”'},
-  {charge:'BORROWING CHARGER AND VANISHING',highlight:'RETURNING IT WHEN THE PHONE IS 2%'}
- ]
-};
-function renderChips(containerId,items,inputId){
- const box=document.getElementById(containerId);box.innerHTML='';
- items.forEach(text=>{const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=text;b.onclick=()=>{document.getElementById(inputId).value=text;updatePreview();};box.appendChild(b);});
-}
-function renderSchoolChips(items){
- const box=document.getElementById('schoolChips');if(!box)return;box.innerHTML='';
- items.forEach(label=>{
-  const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label;
-  b.onclick=()=>{
-   const input=document.getElementById('school');
-   if(label==='CUSTOM SCHOOL'||label==='CUSTOM LOCATION'){input.value='';input.placeholder='Type your school / campus';input.focus();}
-   else input.value=label;
-   updatePreview();
-  };
-  box.appendChild(b);
- });
-}
-function renderHallChips(){
- const box=document.getElementById('hallChips');if(!box)return;box.innerHTML='';
- hallChipsList.forEach(label=>{
-  const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=label;
-  b.onclick=()=>{
-   const input=document.getElementById('hall');
-   if(label==='CUSTOM HALL'){input.value='';input.placeholder='Type your hall / residence';input.focus();}
-   else input.value=label==='ATIKU HALL'?'Atiku Hall':(label==='OFF-CAMPUS'?'Off-campus':'');
-   updatePreview();
-  };
-  box.appendChild(b);
- });
-}
-function renderChallengeChips(){
- const mode=document.getElementById('mode').value;
- const field=document.getElementById('challengeField');
- const box=document.getElementById('challengeChips');
- const visible=mode==='squad'||mode==='roast';
- field.hidden=!visible;
- box.innerHTML='';
- if(!visible)return;
- challengePresets[mode].forEach(item=>{
-  const b=document.createElement('button');
-  b.type='button';b.className='chip';b.textContent=item.charge+' →';
-  b.onclick=()=>{document.getElementById('charge').value=item.charge;document.getElementById('highlight').value=item.highlight;updatePreview();};
-  box.appendChild(b);
- });
-}
-function renderChecks(){
- const list=document.getElementById('meterChecks');list.innerHTML='';
- zoneConfig[currentZone].checks.forEach((item,idx)=>{
-  const lbl=document.createElement('label');lbl.className='check-item';
-  const cb=document.createElement('input');cb.type='checkbox';cb.id=item.id;cb.checked=idx<2;cb.onchange=updatePreview;
-  lbl.appendChild(cb);lbl.appendChild(document.createTextNode(item.label));list.appendChild(lbl);
- });
-}
-function setZone(zone){
- currentZone=zone;document.getElementById('btnCampus').classList.toggle('active',zone==='campus');document.getElementById('btnHome').classList.toggle('active',zone==='home');
- const cfg=zoneConfig[zone];document.getElementById('receiptStore').textContent=cfg.store;document.getElementById('schoolLabel').textContent=cfg.schoolLabel;document.getElementById('school').value=cfg.schoolDefault;
- document.getElementById('hallField').hidden=zone!=='campus';
- if(zone==='home')document.getElementById('hall').value='';
- renderSchoolChips(zone==='campus'?schoolChipsList:['HOME BASE','OWO','CUSTOM LOCATION']);
- renderHallChips();
- document.getElementById('row1Label').textContent=cfg.row1Label;document.getElementById('row1Val').textContent=cfg.row1Val;document.getElementById('row2Label').textContent=cfg.row2Label;document.getElementById('row2Val').textContent=cfg.row2Val;
- renderChips('highlightChips',cfg.highlightChips,'highlight');renderChips('chargeChips',cfg.chargeChips,'charge');renderChecks();updatePreview();
-}
-function chooseMode(mode){document.getElementById('mode').value=mode;updateMode();document.getElementById('make').scrollIntoView({behavior:'smooth'});}
-function updateMode(){
- const mode=document.getElementById('mode').value;
- const nameLabel=document.getElementById('nameLabel');
- const chargeLabel=document.getElementById('chargeLabel');
- const chargeRow=document.getElementById('chargeRowLabel');
- const highlightLabel=document.getElementById('highlightLabel');
- if(mode==='squad'){
-  nameLabel.textContent='SQUAD / GROUP NAME';chargeLabel.textContent='YOUR GROUP’S MOST EXPENSIVE EXPERIENCE';chargeRow.textContent='Squad top expense';highlightLabel.textContent='BIGGEST GROUP PLOT TWIST';
- }else if(mode==='roast'){
-  nameLabel.textContent='FRIEND / SIBLING BEING ROASTED';chargeLabel.textContent='THEIR MOST REPEATED OFFENCE';chargeRow.textContent='Most repeated offence';highlightLabel.textContent='THEIR BIGGEST PLOT TWIST';
- }else{
-  nameLabel.textContent='YOUR NAME / NICKNAME';chargeLabel.textContent='YOUR MOST EXPENSIVE EXPERIENCE';chargeRow.textContent='Biggest expense';highlightLabel.textContent='BIGGEST 2026 PLOT TWIST';
- }
- renderChallengeChips();
- updatePreview();
-}
-function computeMeter(){
- const checks=zoneConfig[currentZone].checks;let tax=2500;let score=85;
- checks.forEach(c=>{const el=document.getElementById(c.id);if(el&&el.checked){if(c.pen>0){tax+=c.tax;score-=c.pen*9;}else{tax=Math.max(0,tax-c.tax);score=Math.min(100,score+9);}}});
- let grade='A-';if(score<55)grade='F9 / PROBATION';else if(score<65)grade='C- / SAPA';else if(score<75)grade='B- / SURVIVOR';
- return {tax:'₦'+tax.toLocaleString('en-NG'),grade:'GRADE: '+grade,score};
-}
-function makeVerdict(mode,meter){
- const title=document.getElementById('verdictTitle');const body=document.getElementById('verdictText');
- const name=(document.getElementById('person').value.trim()||'This person');
- const charge=(document.getElementById('charge').value.trim()||'expenses').toLowerCase();
- const highlight=(document.getElementById('highlight').value.trim()||'made it through').toLowerCase();
- const vibe=document.getElementById('vibe').value;
- let headline,copy;
- if(meter.score<55){headline='THE YEAR COLLECTED ITS DEBT.';copy=`${name} faced premium-level wahala. Between ${charge} and everything else, the committee recommends rest, budgeting and zero new drama.`;}
- else if(meter.score<75){headline='THE SURVIVOR WITH RECEIPTS.';copy=`${name} took a few hits, but still managed to ${highlight}. The committee approves cautious celebration and a serious look at that spending.`;}
- else if(mode==='squad'){headline='THE GROUP CHAT IS EVIDENCE.';copy=`This squad made it through ${charge}, created memories and somehow stayed together. The committee advises: keep the screenshots, forgive the debts.`;}
- else if(mode==='roast'){headline='A LOVABLE PUBLIC MENACE.';copy=`The allegations include ${charge}. Somehow, ${name} still managed to ${highlight}. Annoying? Yes. Iconic? Unfortunately.`;}
- else if(currentZone==='home'){headline='HOME FOR BREAK, NOT FOR PEACE.';copy=`${name} returned home and immediately became customer care, ATM and errand department. Still, ${highlight}. Respect.`;}
- else{headline='THE SURVIVOR WITH FINANCIAL ISSUES.';copy=`${name} made it through the year. Your account balance is still processing ${charge}. Final status: ${vibe.toLowerCase()}.`;}
- title.textContent=headline;body.textContent=copy;
-}
-function updatePreview(){
- const val=id=>document.getElementById(id).value.trim();const mode=val('mode');
- document.getElementById('previewName').textContent=(val('person')||'MAIN CHARACTER').toUpperCase();
- document.getElementById('previewSchool').textContent=(val('school')||zoneConfig[currentZone].schoolDefault).toUpperCase();
- const hallText=currentZone==='campus'?val('hall'):'';document.getElementById('previewHall').textContent=hallText?('HALL: '+hallText.toUpperCase()):'';
- document.getElementById('previewCharge').textContent=(val('charge')||'TRANSPORT + DATA').toUpperCase();
- document.getElementById('previewHighlight').textContent=(val('highlight')||'MADE IT THROUGH').toUpperCase();
- updateHeartbreakPreview();
- document.getElementById('previewVibe').textContent=val('vibe');
- document.getElementById('previewBailout').textContent=(val('bailout')||'LOCKING IN BY JAN').toUpperCase();
- document.getElementById('previewTitle').innerHTML=mode==='squad'?'THE SQUAD.<br>THE RECEIPT.':mode==='roast'?'THE CASE.<br>THE RECEIPT.':'YOUR YEAR.<br>YOUR RECEIPT.';
- document.getElementById('previewStamp').textContent=mode==='squad'?'PAID IN GROUP EFFORT':mode==='roast'?'ALLEGATIONS: CONFIRMED':'PAID IN GRACE + GUTS';
- const meter=computeMeter();document.getElementById('previewSapaTax').textContent=meter.tax;document.getElementById('previewGrade').textContent=meter.grade;
- makeVerdict(mode,meter);
-}
-function surpriseMe(){
- const pick=arr=>arr[Math.floor(Math.random()*arr.length)];
- const mode=pick(['solo','squad','roast']);
- document.getElementById('mode').value=mode;
- updateMode();
 
- const zone=pick(['campus','home']);
- setZone(zone);
- const cfg=zoneConfig[currentZone];
+  <script>
+    const PERSONAS = {
+      personal: [
+        {
+          name: "CHIEF OF MANAGE AM",
+          bio: "Somehow survived everything life and school threw at them."
+        },
+        {
+          name: "CAMPUS CRUISE MINISTER",
+          bio: "Gist plug, social butterfly, and unofficial campus celebrity."
+        },
+        {
+          name: "PROFESSOR OF SOMEHOW",
+          bio: "Doesn't even know how things are working anymore, yet somehow keeps moving."
+        },
+        {
+          name: "GOD ABEG",
+          bio: "Carried strictly by vibes, grace, and last-minute miracles."
+        },
+        {
+          name: "LEARNED FRIEND OF NOBODY",
+          bio: "Objection overruled by 70% attendance and zero sleep."
+        }
+      ],
+      squad: [
+        {
+          name: "6-MAN ROOM SURVIVORS",
+          bio: "Shared bed space, shared indomie, zero personal privacy."
+        },
+        {
+          name: "MENACE COMMITTEE",
+          bio: "High entertainment value, questionable financial decisions."
+        },
+        {
+          name: "NO SLEEP SYNDICATE",
+          bio: "Running on caffeine, vibes, and 2am group chat emergencies."
+        },
+        {
+          name: "GROUP PROJECT GHOSTS",
+          bio: "Appeared right before submission to ask 'how far?'"
+        }
+      ],
+      situationship: [
+        {
+          name: "UNPAID DETECTIVE",
+          bio: "Investigating online activity with zero salary and full stress."
+        },
+        {
+          name: "HD MIXED SIGNALS",
+          bio: "Crystal clear confusion from January to December."
+        },
+        {
+          name: "EMOTIONAL TAXPAYER",
+          bio: "Paid in full with zero dividends returned."
+        },
+        {
+          name: "SOFT LIFE IN PROGRESS",
+          bio: "Retired from stress—accepting peace only."
+        }
+      ]
+    };
 
- document.getElementById('person').value=pick(nameChipsList.concat(['THE FAMILY ATM','CHIEF VIBES OFFICER','PROFESSIONAL LAST-MINUTER']));
- document.getElementById('school').value=cfg.schoolDefault;
- document.getElementById('highlight').value=pick(cfg.highlightChips);
- document.getElementById('charge').value=pick(cfg.chargeChips);
- document.getElementById('bailout').value=pick(bailoutChipsList);
- document.getElementById('heartbreakLine').value=pick(heartbreakPresets);
- document.getElementById('hall').value=currentZone==='campus'&&Math.random()<0.45?'Atiku Hall':'';
- document.getElementById('vibe').value=pick(['STILL STANDING','WE MOVE','GOD DID','NEVER AGAIN','SOFT LIFE LOADING']);
+    const CAMPUS_PLOT_CHIPS = [
+      "Attendance: 69.9% (so close)",
+      "Tuck-ins survived, slippers smuggled",
+      "Indomie smuggled • Kitchen access: myth",
+      "Roommates: 6 • Bed space: shared emotionally"
+    ];
 
- cfg.checks.forEach(item=>{
-  const checkbox=document.getElementById(item.id);
-  if(checkbox)checkbox.checked=Math.random()<0.5;
- });
+    const HOME_PLOT_CHIPS = [
+      "Owo park fare negotiations at dawn",
+      "Bag weight: lies • Zip almost burst",
+      "Aunty interrogation started at the gate",
+      "Arrived home: tired but spiritually glowing"
+    ];
 
- if(mode==='squad'||mode==='roast'){
-  const preset=pick(challengePresets[mode]);
-  document.getElementById('charge').value=preset.charge;
-  document.getElementById('highlight').value=preset.highlight;
- }
- renderChallengeChips();
- updatePreview();
-}
-function resetForm(){
- document.getElementById('mode').value='solo';document.getElementById('person').value='MAIN CHARACTER';document.getElementById('vibe').selectedIndex=0;
- document.getElementById('highlight').value='MADE IT THROUGH';document.getElementById('charge').value='TRANSPORT + DATA';document.getElementById('bailout').value='LOCKING IN BY JAN';document.getElementById('heartbreakLine').value='EMOTIONAL TAX: PAID IN FULL';document.getElementById('hall').value='';
- setZone('campus');updateMode();
-}
+    const EXPENSE_CHIPS = [
+      "Paid emotional tax without receiving dividends",
+      "Cafeteria & data swallowing my budget whole",
+      "Detty December plans vs. account balance",
+      "Exam clearance stress & last-minute printing"
+    ];
 
-const heartbreakPresets=[
- 'CAUGHT FEELINGS OFF A DRY TEXT',
- '“WE ARE NOT RUSHING” BECAME NOTHING',
- 'EMOTIONAL TAX DURING EXAMS',
- 'SITUATIONSHIP: NO LABEL, FULL EXPENSE',
- 'LEFT ON READ, STILL PAID THE DATA BILL',
- 'CHARACTER DEVELOPMENT WAS NOT IN MY BUDGET',
- 'THEY WISHED ME LUCK FOR EXAMS THEN GHOSTED',
- 'ENTERED THE TALKING STAGE, LEFT WITH CHARACTER DEVELOPMENT',
- 'SURVIVED EXAMS, NOT MIXED SIGNALS',
- 'THEIR REPLY WAS SHORTER THAN MY BALANCE',
- 'STUDYING FOR EXAMS, INTERPRETING PUNCTUATION',
- 'NO RELATIONSHIP, JUST UNPAID EMOTIONAL INVOICES',
- 'PAID EMOTIONAL TAX, GOT ZERO BENEFITS'
-];
-function renderHeartbreakChips(){
- const box=document.getElementById('heartbreakChips');if(!box)return;box.innerHTML='';
- heartbreakPresets.forEach(line=>{
-  const b=document.createElement('button');b.type='button';b.className='chip';b.textContent=line;
-  b.onclick=()=>{document.getElementById('heartbreakLine').value=line;updateHeartbreakPreview();};
-  box.appendChild(b);
- });
-}
-function updateHeartbreakPreview(){
- const el=document.getElementById('heartbreakLine');
- const row=document.getElementById('previewHeartbreak');
- if(row)row.textContent=(el.value.trim()||'EMOTIONAL TAX: PAID IN FULL').toUpperCase();
-}
-let isUnlocked=false;
-let freeMode=APP_CONFIG.freeModeDefault;
-let payBusy=false;
-let paidVerified=false; // true only after the server confirmed a real payment
-const PAY_KEY='lr_paid_ref';      // verified reference, kept for this browser session only
-const PENDING_KEY='lr_pending_ref'; // reference waiting for verification (survives refresh)
-let payMessage='';
-function syncUnlockUI(){
- const badge=document.getElementById('previewBadge');
- const status=document.getElementById('unlockStatus');
- const btn=document.getElementById('unlockButton');
- const card=document.getElementById('receiptCard');
- const allowed=freeMode||isUnlocked;
- badge.textContent=allowed?(isUnlocked?'UNLOCKED':'FREE MODE'):'PREVIEW MODE';
- badge.classList.toggle('unlocked',allowed);
- // Preview Only watermark: ONLY when freeMode === false && isUnlocked === false
- card.classList.toggle('locked',freeMode===false&&isUnlocked===false);
- status.textContent=payMessage||(freeMode?'Free mode is on: exports and sharing are available.':
-  (isUnlocked?'Unlocked for this browser session. Full export and sharing are available.':'Preview mode: export and sharing are locked until you unlock.'));
- btn.disabled=payBusy||freeMode||isUnlocked;
- btn.textContent=payBusy?'WORKING…':(isUnlocked?'UNLOCKED ✓':(freeMode?'FREE MODE ACTIVE':'UNLOCK FULL EXPORT — ₦500'));
-}
-function setFreeMode(enabled){
- freeMode=enabled;payMessage='';
- if(enabled){const d=document.getElementById('devModeToggle');if(d)d.checked=false;isUnlocked=paidVerified;}
- syncUnlockUI();
-}
-function setDevMode(enabled){
- if(!APP_CONFIG.allowDevMode){const d=document.getElementById('devModeToggle');if(d)d.checked=false;return;}
- payMessage='';
- if(enabled){freeMode=false;document.getElementById('freeModeToggle').checked=false;isUnlocked=true;}
- else{isUnlocked=paidVerified;}
- syncUnlockUI();
-}
-async function apiFetch(url,opts){
- const ctrl=new AbortController();const t=setTimeout(()=>ctrl.abort(),15000);
- try{
-  const r=await fetch(url,Object.assign({signal:ctrl.signal},opts||{}));
-  let data=null;try{data=await r.json();}catch(e){}
-  return {ok:r.ok,status:r.status,data:data||{}};
- }finally{clearTimeout(t);}
-}
-// Ask the server to confirm payment with Paystack. Only here can isUnlocked become true.
-async function verifyPayment(reference){
- payBusy=true;payMessage='Verifying your payment…';syncUnlockUI();
- try{
-  const r=await apiFetch('/api/verify-payment?reference='+encodeURIComponent(reference));
-  if(r.ok&&r.data.verified===true){
-   isUnlocked=true;paidVerified=true;sessionStorage.setItem(PAY_KEY,reference);sessionStorage.removeItem(PENDING_KEY);
-   payMessage='Payment verified. Receipt unlocked ✓';
-  }else{
-   isUnlocked=false;paidVerified=false;sessionStorage.removeItem(PAY_KEY);
-   if(r.data&&r.data.final)sessionStorage.removeItem(PENDING_KEY);
-   payMessage=(r.data&&r.data.message)||'We could not verify your payment. You are still in Preview Mode.';
-  }
- }catch(e){
-  isUnlocked=false;
-  payMessage='Verification timed out or failed. You are still in Preview Mode. If you were charged, refresh this page to re-check.';
- }finally{payBusy=false;syncUnlockUI();}
-}
-async function payToUnlock(){
- if(payBusy)return;
- if(document.getElementById('devModeToggle')&&document.getElementById('devModeToggle').checked&&APP_CONFIG.allowDevMode){isUnlocked=true;syncUnlockUI();return;}
- const email=document.getElementById('paymentEmail').value.trim();
- if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){alert('Enter a valid email address for the Paystack checkout.');return;}
- if(!window.PaystackPop){alert('Paystack could not load. Check your internet connection.');return;}
- payBusy=true;payMessage='Starting secure checkout…';syncUnlockUI();
- let init;
- try{
-  init=await apiFetch('/api/initialize-payment',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
- }catch(e){payBusy=false;payMessage='Could not reach the payment server. Try again.';syncUnlockUI();return;}
- if(!init.ok||!init.data.access_code||!init.data.reference){
-  payBusy=false;payMessage=(init.data&&init.data.message)||'Could not start checkout. Try again.';syncUnlockUI();return;
- }
- const reference=init.data.reference;
- sessionStorage.setItem(PENDING_KEY,reference);
- payBusy=false;payMessage='Complete the payment in the checkout window…';syncUnlockUI();
- try{
-  const popup=new PaystackPop();
-  popup.resumeTransaction(init.data.access_code,{
-   // The browser callback is NOT proof of payment. It only tells us to ask the server.
-   onSuccess:()=>{verifyPayment(reference);},
-   onCancel:()=>{sessionStorage.removeItem(PENDING_KEY);payMessage='Checkout cancelled. You are still in Preview Mode.';syncUnlockUI();},
-   onError:()=>{payMessage='Checkout error. You are still in Preview Mode.';syncUnlockUI();}
-  });
- }catch(e){payMessage='Could not open checkout. Try again.';syncUnlockUI();}
-}
-// On page load: if the user refreshed mid-payment or already paid this session, re-verify with the server.
-function resumePayment(){
- const ref=sessionStorage.getItem(PAY_KEY)||sessionStorage.getItem(PENDING_KEY);
- if(ref)verifyPayment(ref);
-}
-function canExport(){
- if(freeMode||isUnlocked)return true;
- alert('You are viewing a free preview. Switch on Free mode or unlock for ₦500 to export/share.');
- return false;
-}
+    const SITUATION_CHIPS = [
+      "Became a detective without a salary",
+      "Received mixed signals in HD",
+      "Paid emotional tax without receiving dividends",
+      "Entered with standards, exited with screenshots.",
+      "Was someone's temporary happiness."
+    ];
 
-let html2canvasPromise=null;
-async function ensureHtml2Canvas(){
- if(window.html2canvas)return;
- if(!html2canvasPromise){
-  html2canvasPromise=new Promise((resolve,reject)=>{
-   const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
-   s.onload=resolve;s.onerror=()=>reject(new Error('Could not load image exporter'));document.head.appendChild(s);
-  });
- }
- await html2canvasPromise;
-}
-async function createReceiptImage(){
- await ensureHtml2Canvas();
- return await html2canvas(document.getElementById('receiptCard'),{scale:3,backgroundColor:null,useCORS:true,logging:false});
-}
-async function downloadReceipt(){
- if(!canExport())return;
- const btn=document.querySelector('.export');const old=btn.textContent;btn.textContent='PREPARING…';btn.disabled=true;
- try{
-  const canvas=await createReceiptImage();
-  const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
-  if(!blob)throw new Error('Image creation failed');
-  const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='my-2026-life-receipt.png';document.body.appendChild(link);link.click();link.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),10000);btn.textContent='DOWNLOADED ✓';
- }catch(e){alert('Could not export the image. Check your internet connection and try again.');btn.textContent=old;}
- finally{setTimeout(()=>{btn.textContent=old;btn.disabled=false;},1800);}
-}
-async function shareReceipt(){
- if(!canExport())return;
- const btn=document.querySelector('.export-row .reset');const old=btn.textContent;btn.textContent='PREPARING…';btn.disabled=true;
- try{
-  const canvas=await createReceiptImage();const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));if(!blob)throw new Error('Image creation failed');
-  const file=new File([blob],'my-2026-life-receipt.png',{type:'image/png'});
-  const liveUrl=BRANDING.siteUrl;
-  const who=(document.getElementById('person').value.trim()||'Me').toUpperCase();
-  const message=`I just generated my Achievers Life Receipt 2026 😂\n\n${who} — my year needs a full audit.\n\nMake yours here:\n${liveUrl}`;
-  if(navigator.share&&navigator.canShare&&navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],title:'My 2026 Life Receipt',text:message});
-  }else{
-   const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='my-2026-life-receipt.png';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),10000);
-   window.open('https://wa.me/?text='+encodeURIComponent(message),'_blank','noopener');
-   alert('Your receipt image has been downloaded. Attach it to the WhatsApp message that just opened.');
-  }
- }catch(e){if(e.name!=='AbortError')alert('Sharing could not be completed. Try downloading your receipt instead.');}
- finally{btn.textContent=old;btn.disabled=false;}
-}
-document.title='Achievers Life Receipt 2026 — The Year-End Audit';
-document.querySelector('.brand').innerHTML='ACHIEVERS <span>LIFE RECEIPT</span>';
-document.querySelector('.top-note').textContent='OWO • 2026 YEAR-END AUDIT';
-document.querySelector('.eyebrow').textContent='✳ '+BRANDING.campusBadge+' • OWO • 2026';
-document.querySelector('.r-top span').textContent=BRANDING.campusStore;
-renderChips('nameChips',nameChipsList,'person');renderChips('bailoutChips',bailoutChipsList,'bailout');renderHeartbreakChips();setZone('campus');updateMode();
-document.getElementById('freeModeToggle').checked=freeMode;
-if(APP_CONFIG.allowDevMode)document.getElementById('devModeLine').hidden=false;
-syncUnlockUI();resumePayment();
-</script>
+    let currentMode = "campus";
+    let currentCardView = "receipt";
+    let freeModeEnabled = true;
+
+    function focusGenerator() {
+      document.getElementById("generatorPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.getElementById("modeCampusBtn").classList.toggle("active", mode === "campus");
+      document.getElementById("modeHomeBtn").classList.toggle("active", mode === "home");
+
+      const schoolLabel = document.getElementById("schoolLabel");
+      const hallLabel = document.getElementById("hallLabel");
+      const bailoutInput = document.getElementById("bailout");
+
+      if (mode === "home") {
+        schoolLabel.textContent = "ROUTE / HOMETOWN (E.G. OWO TO LAGOS / ABUJA / IBADAN)";
+        hallLabel.textContent = "HOME / SIBLING / AUNTY WATCH (OPTIONAL)";
+        if (document.getElementById("school").value.includes("ACHIEVERS")) {
+          document.getElementById("school").value = "OWO → LAGOS / IBADAN / ABUJA";
+        }
+        bailoutInput.value = "Arrived home: tired but spiritually glowing.";
+      } else {
+        schoolLabel.textContent = "SCHOOL / CAMPUS";
+        hallLabel.textContent = "HOSTEL / HALL OF RESIDENCE (OPTIONAL)";
+        if (document.getElementById("school").value.includes("OWO →")) {
+          document.getElementById("school").value = "ACHIEVERS UNIVERSITY • OWO";
+        }
+        bailoutInput.value = "Knowledge: loading. Integrity: attendance sheet.";
+      }
+
+      renderPlotChips();
+      updatePreview();
+    }
+
+    function handleReceiptTypeChange() {
+      const type = document.getElementById("receiptType").value;
+      const label = document.getElementById("identityPromptLabel");
+      if (type === "squad") {
+        label.textContent = "WHAT SHOULD WE CALL YOUR SQUAD?";
+      } else if (type === "situationship") {
+        label.textContent = "WHAT SHOULD WE CALL THIS CHAPTER?";
+      } else {
+        label.textContent = "WHAT SHOULD WE CALL YOU?";
+      }
+      renderPersonaChips();
+      updatePreview();
+    }
+
+    function renderPersonaChips() {
+      const type = document.getElementById("receiptType").value;
+      const list = PERSONAS[type] || PERSONAS.personal;
+      const container = document.getElementById("personaChips");
+      const currentVal = document.getElementById("nameInput").value.trim().toUpperCase();
+      container.innerHTML = "";
+
+      list.forEach((item, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (currentVal === item.name || (idx === 0 && !currentVal) ? " active" : "");
+        btn.textContent = item.name;
+        btn.onclick = () => {
+          document.getElementById("nameInput").value = item.name;
+          renderPersonaChips();
+          updatePreview();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function setCollege(college, btn) {
+      document.getElementById("collegeInput").value = college;
+      document.querySelectorAll("#collegeChips .chip").forEach((c) => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      if (college === "LAW") {
+        document.getElementById("nameInput").value = "LEARNED FRIEND OF NOBODY";
+        renderPersonaChips();
+      }
+      updatePreview();
+    }
+
+    function setSchoolPreset(val, btn) {
+      document.getElementById("school").value = val;
+      document.querySelectorAll("#schoolField .chip").forEach((c) => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      updatePreview();
+    }
+
+    function focusSchoolInput(btn) {
+      document.querySelectorAll("#schoolField .chip").forEach((c) => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const inp = document.getElementById("school");
+      inp.focus();
+      inp.select();
+    }
+
+    function setHallPreset(val, btn) {
+      document.getElementById("hall").value = val;
+      document.querySelectorAll("#hallChips .chip").forEach((c) => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      updatePreview();
+    }
+
+    function renderPlotChips() {
+      const container = document.getElementById("plotChips");
+      const items = currentMode === "home" ? HOME_PLOT_CHIPS : CAMPUS_PLOT_CHIPS;
+      container.innerHTML = "";
+      items.forEach((txt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = txt;
+        btn.onclick = () => {
+          document.getElementById("highlight").value = txt;
+          updatePreview();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderStaticChipGroups() {
+      const expContainer = document.getElementById("expenseChips");
+      expContainer.innerHTML = "";
+      EXPENSE_CHIPS.forEach((txt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = txt;
+        btn.onclick = () => {
+          document.getElementById("charge").value = txt;
+          updatePreview();
+        };
+        expContainer.appendChild(btn);
+      });
+
+      const sitContainer = document.getElementById("situationChips");
+      sitContainer.innerHTML = "";
+      SITUATION_CHIPS.forEach((txt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip";
+        btn.textContent = txt;
+        btn.onclick = () => {
+          document.getElementById("situationshipLine").value = txt;
+          updatePreview();
+        };
+        sitContainer.appendChild(btn);
+      });
+    }
+
+    function getPersonaBio(name) {
+      const all = [...PERSONAS.personal, ...PERSONAS.squad, ...PERSONAS.situationship];
+      const match = all.find((p) => p.name.toLowerCase() === name.toLowerCase());
+      return match ? match.bio : "Writing their own 2026 syllabus—no notes shared.";
+    }
+
+    function buildDynamicVerdict(name, vibe, type, college, highlight) {
+      const cleanName = name || "MAIN CHARACTER";
+      const cleanCollege = college || "CAMPUS";
+
+      if (vibe === "GOD DID") {
+        return {
+          title: "GRACE OVER GRAVITY.",
+          body: `${cleanName} (${cleanCollege}) leaned hard on vibes and divine timing after "${highlight}"—and still managed to make it through the year intact.`
+        };
+      }
+      if (vibe === "NEVER AGAIN") {
+        return {
+          title: "BOUNDARIES ACTIVATED.",
+          body: `${cleanName} signed off on "${highlight}" and officially retired from stress. The audit committee advises locking the door before next semester.`
+        };
+      }
+      if (vibe === "SOFT LIFE LOADING") {
+        return {
+          title: "SOFT LIFE IN BUFFERING.",
+          body: `${cleanName} managed to make it through ${cleanCollege} with "${highlight}" on the record. Peace is loading—please do not interrupt the download.`
+        };
+      }
+      if (vibe === "WE MOVE") {
+        return {
+          title: "UNBOTHERED & FORWARD.",
+          body: `${cleanName} took the hits from "${highlight}", shook off the dust, and managed to make it through without waiting for an apology.`
+        };
+      }
+      return {
+        title: "THE SURVIVOR WITH RECEIPTS.",
+        body: `${cleanName} took a few hits, but still managed to make it through. The committee approves cautious celebration and a serious look at that spending.`
+      };
+    }
+
+    function updatePreview() {
+      const name = (document.getElementById("nameInput").value.trim() || "CHIEF OF MANAGE AM").toUpperCase();
+      const college = (document.getElementById("collegeInput").value.trim() || "SCIENCES").toUpperCase();
+      const school = (document.getElementById("school").value.trim() || "ACHIEVERS UNIVERSITY • OWO").toUpperCase();
+      const hall = (document.getElementById("hall").value.trim() || (currentMode === "home" ? "Home Front" : "Hostel / Campus")).toUpperCase();
+      const vibe = document.getElementById("vibe").value;
+      const highlight = document.getElementById("highlight").value.trim() || "Attendance hit 69.9%";
+      const charge = document.getElementById("charge").value.trim() || "Paid emotional tax";
+      const situation = document.getElementById("situationshipLine").value.trim() || "Entered with standards, exited with screenshots.";
+      const bailout = document.getElementById("bailout").value.trim() || "Knowledge: loading.";
+      const type = document.getElementById("receiptType").value;
+      const bio = getPersonaBio(name);
+
+      document.getElementById("previewName").textContent = name;
+      document.getElementById("previewSchool").textContent = school;
+      document.getElementById("previewHighlight").textContent = highlight;
+      document.getElementById("previewCharge").textContent = charge;
+      document.getElementById("previewSituation").textContent = situation;
+      document.getElementById("previewBailout").textContent = bailout;
+      document.getElementById("previewHall").textContent = hall;
+      document.getElementById("previewVibe").textContent = vibe;
+
+      const verdict = buildDynamicVerdict(name, vibe, type, college, highlight);
+      document.getElementById("verdictTitle").textContent = verdict.title;
+      document.getElementById("verdictBody").textContent = verdict.body;
+
+      document.getElementById("idPreviewRole").textContent = name;
+      document.getElementById("idPreviewBio").textContent = bio;
+      document.getElementById("idPreviewCollegeTag").textContent = `${college} • ${currentMode === "home" ? "HOME" : "OWO"}`;
+
+      document.getElementById("idCardName").textContent = name;
+      document.getElementById("idCardBio").textContent = bio;
+      document.getElementById("idCardSchool").textContent = school;
+      document.getElementById("idCardCollege").textContent = college;
+      document.getElementById("idCardPlot").textContent = highlight;
+      document.getElementById("idCardVibe").textContent = vibe;
+      document.getElementById("idCardVerdict").textContent = verdict.title;
+    }
+
+    function setCardView(view) {
+      currentCardView = view;
+      document.getElementById("viewReceiptBtn").classList.toggle("active", view === "receipt");
+      document.getElementById("viewIdBtn").classList.toggle("active", view === "id");
+      document.getElementById("receiptCard").hidden = view !== "receipt";
+      document.getElementById("studentIdCard").hidden = view !== "id";
+      document.getElementById("idPreviewModeTag").textContent = view === "id" ? "STUDENT ID PASS" : "DIGITAL STATUS ID";
+    }
+
+    function surpriseMe() {
+      const types = ["personal", "squad", "situationship"];
+      const pickedType = types[Math.floor(Math.random() * types.length)];
+      document.getElementById("receiptType").value = pickedType;
+      renderPersonaChips();
+
+      const pool = PERSONAS[pickedType];
+      const pickedPersona = pool[Math.floor(Math.random() * pool.length)];
+      document.getElementById("nameInput").value = pickedPersona.name;
+
+      const vibes = ["STILL STANDING", "WE MOVE", "GOD DID", "NEVER AGAIN", "SOFT LIFE LOADING"];
+      document.getElementById("vibe").value = vibes[Math.floor(Math.random() * vibes.length)];
+
+      const plotPool = currentMode === "home" ? HOME_PLOT_CHIPS : CAMPUS_PLOT_CHIPS;
+      document.getElementById("highlight").value = plotPool[Math.floor(Math.random() * plotPool.length)];
+      document.getElementById("charge").value = EXPENSE_CHIPS[Math.floor(Math.random() * EXPENSE_CHIPS.length)];
+      document.getElementById("situationshipLine").value = SITUATION_CHIPS[Math.floor(Math.random() * SITUATION_CHIPS.length)];
+
+      updatePreview();
+    }
+
+    function resetForm() {
+      setMode("campus");
+      document.getElementById("receiptType").value = "personal";
+      document.getElementById("identityPromptLabel").textContent = "WHAT SHOULD WE CALL YOU?";
+      document.getElementById("nameInput").value = "CHIEF OF MANAGE AM";
+      document.getElementById("collegeInput").value = "SCIENCES";
+      document.getElementById("school").value = "ACHIEVERS UNIVERSITY • OWO";
+      document.getElementById("hall").value = "6-Man Room • No Kitchen";
+      document.getElementById("vibe").value = "STILL STANDING";
+      document.getElementById("highlight").value = "Attendance hit 69.9% and my heart skipped twice";
+      document.getElementById("charge").value = "Paid emotional tax without receiving dividends";
+      document.getElementById("situationshipLine").value = "Entered with standards, exited with screenshots.";
+      document.getElementById("bailout").value = "Knowledge: loading. Integrity: attendance sheet.";
+      renderPersonaChips();
+      updatePreview();
+    }
+
+    function setFreeMode(checked) {
+      freeModeEnabled = checked !== false;
+    }
+
+    function setDevMode(checked) {
+      if (checked) {
+        freeModeEnabled = true;
+      }
+    }
+
+    function payToUnlock() {
+      freeModeEnabled = true;
+    }
+
+    async function downloadReceipt() {
+      const target = currentCardView === "id"
+        ? document.getElementById("studentIdCard")
+        : document.getElementById("receiptCard");
+      if (!target || typeof html2canvas !== "function") return;
+      const canvas = await html2canvas(target, { scale: 2, backgroundColor: null });
+      const link = document.createElement("a");
+      link.download = `achievers-life-receipt-${currentCardView}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    async function shareReceipt() {
+      const url = "https://Achievers-life-receipt.VERCEL.APP";
+      const text = `Check out my 2026 Achievers Life Receipt (${document.getElementById("previewName").textContent}): ${url}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Achievers Life Receipt", text, url });
+          return;
+        } catch (_) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        alert("Link and caption copied!");
+      }
+    }
+
+    renderPersonaChips();
+    renderPlotChips();
+    renderStaticChipGroups();
+    updatePreview();
+  </script>
 </body>
 </html>
