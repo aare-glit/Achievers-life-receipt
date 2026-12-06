@@ -824,10 +824,9 @@
     const HALL_CHIPS = [
       "Senator Bode Olajumoke Hall",
       "Lady Babade Adelami Hall",
-      "Olutoyin Olakunrin Hall"
-      "Atiku Abubakar Hall"
+      "Olutoyin Olakunrin Hall",
+      "Atiku Hall"
     ];
-
     const CAMPUS_PLOT_CHIPS = [
       "Attendance: 69.9% (so close)",
       "Tuck-ins survived, slippers smuggled",
@@ -964,15 +963,28 @@
     }
 
     function renderHallChips() {
+    function focusHallInput(btn) {
+      document.querySelectorAll("#hallChips .chip").forEach((c) => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const inp = document.getElementById("hall");
+      inp.value = "";
+      inp.placeholder = "Type your school hostel / hall...";
+      inp.focus();
+      updatePreview();
+    }
+
+    function renderHallChips() {
       const container = document.getElementById("hallChips");
       if (!container) return;
       const currentVal = document.getElementById("hall").value.trim().toLowerCase();
+      const customBtn = container.querySelector(".custom-hall-chip");
+      const isCustomActive = customBtn ? customBtn.classList.contains("active") : false;
       container.innerHTML = "";
 
       HALL_CHIPS.forEach((hallName) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "chip" + (currentVal === hallName.toLowerCase() ? " active" : "");
+        btn.className = "chip" + (!isCustomActive && currentVal === hallName.toLowerCase() ? " active" : "");
         btn.textContent = hallName;
         btn.onclick = () => {
           document.getElementById("hall").value = hallName;
@@ -980,6 +992,14 @@
           updatePreview();
         };
         container.appendChild(btn);
+      });
+
+      const customChip = document.createElement("button");
+      customChip.type = "button";
+      customChip.className = "chip custom-hall-chip" + (isCustomActive ? " active" : "");
+      customChip.textContent = "CUSTOM HALL";
+      customChip.onclick = () => focusHallInput(customChip);
+      container.appendChild(customChip);
       });
     }
 
