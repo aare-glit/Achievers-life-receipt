@@ -528,8 +528,8 @@
       </p>
       <div class="cta-row">
         <button type="button" class="btn-primary" onclick="focusGenerator()">Expose My 2026 Receipt</button>
-        <a class="btn-secondary" href=‎https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3ktarget="_blank" rel="noopener noreferrer">
-          Join After-Class Channel
+        <a class="btn-secondary" href="https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k" target="_blank" rel="noopener noreferrer">
+          Join COMMON ROOM
         </a>
       </div>
     </header>
@@ -569,7 +569,7 @@
           <div class="id-card-preview">
             <div class="id-card-top">
               <span id="idPreviewModeTag">DIGITAL STATUS ID</span>
-              <span id="idPreviewCollegeTag">SCIENCES • OWO</span>
+              <span id="idPreviewCollegeTag">COMPUTER SCIENCES • OWO</span>
             </div>
             <div class="id-role" id="idPreviewRole">CHIEF OF MANAGE AM</div>
             <div class="id-bio" id="idPreviewBio">Somehow survived everything life and school threw at them.</div>
@@ -577,14 +577,15 @@
         </div>
 
         <div class="field" id="collegeField">
-          <label for="collegeInput">COLLEGE / TRACK</label>
-          <input type="text" id="collegeInput" maxlength="32" value="SCIENCES" oninput="updatePreview()" />
+          <label for="collegeInput">COLLEGE / COURSE</label>
+          <input type="text" id="collegeInput" maxlength="32" value="COMPUTER SCIENCES" placeholder="Select or type your course..." oninput="updatePreview()" />
           <div class="chips" id="collegeChips">
-            <button type="button" class="chip active" onclick="setCollege('COMPUTER SCIENCE', this)">COMPUTER SCIENCE</button>
+            <button type="button" class="chip active" onclick="setCollege('COMPUTER SCIENCES', this)">COMPUTER SCIENCES</button>
             <button type="button" class="chip" onclick="setCollege('ENGINEERING', this)">ENGINEERING</button>
             <button type="button" class="chip" onclick="setCollege('MBBS', this)">MBBS (WHITE COAT)</button>
+            <button type="button" class="chip" onclick="setCollege('NURSING SCIENCE', this)">NURSING SCIENCE</button>
             <button type="button" class="chip" onclick="setCollege('SOCIAL SCIENCES', this)">SOCIAL SCIENCES</button>
-            <button type="button" class="chip" onclick="setCollege('MEDICAL SCIENCES', this)">NURSING SCIENCE</button>
+            <button type="button" class="chip" onclick="focusCollegeInput(this)">CUSTOM COURSE</button>
           </div>
         </div>
 
@@ -593,7 +594,7 @@
           <input type="text" id="school" maxlength="36" value="ACHIEVERS UNIVERSITY • OWO" oninput="updatePreview()" />
           <div class="chips">
             <button type="button" class="chip active" onclick="setSchoolPreset('ACHIEVERS UNIVERSITY • OWO', this)">ACHIEVERS UNI</button>
-            <button type="button" class="chip" onclick="setSchoolPreset(' AAUA ', this)">AAUA</button>
+            <button type="button" class="chip" onclick="setSchoolPreset('OWO CAMPUS • ONDO', this)">OWO</button>
             <button type="button" class="chip" onclick="focusSchoolInput(this)">CUSTOM SCHOOL</button>
           </div>
         </div>
@@ -719,7 +720,7 @@
 
           <div class="prompt-box">
             <strong>Will you still repeat this year’s mistakes next semester?</strong>
-            <span>Drop your receipt &amp; vote in the <a href="‎Follow the COMMON ROOM channel on WhatsApp: https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k target="_blank" rel="noopener noreferrer">After-Class Channel</a>.</span>
+            <span>Drop your receipt &amp; vote in <a href="https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k" target="_blank" rel="noopener noreferrer">COMMON ROOM</a>.</span>
           </div>
 
           <div class="receipt-foot">
@@ -741,8 +742,8 @@
               <strong id="idCardSchool">ACHIEVERS UNIVERSITY • OWO</strong>
             </div>
             <div>
-              <span>COLLEGE / TRACK</span>
-              <strong id="idCardCollege">SCIENCES</strong>
+              <span>COLLEGE / COURSE</span>
+              <strong id="idCardCollege">COMPUTER SCIENCES</strong>
             </div>
             <div>
               <span>PLOT TWIST</span>
@@ -778,8 +779,8 @@
           bio: "Carried strictly by vibes, grace, and last-minute miracles."
         },
         {
-          name: "LEARNED FRIEND OF NOBODY",
-          bio: "Objection overruled by 70% attendance and zero sleep."
+          name: "WHITE COAT SURVIVOR",
+          bio: "Powered by midnight reading, practicals, and pure resilience."
         }
       ],
       squad: [
@@ -931,10 +932,16 @@
       document.getElementById("collegeInput").value = college;
       document.querySelectorAll("#collegeChips .chip").forEach((c) => c.classList.remove("active"));
       if (btn) btn.classList.add("active");
-      if (college === "LAW") {
-        document.getElementById("nameInput").value = "LEARNED FRIEND OF NOBODY";
-        renderPersonaChips();
-      }
+      updatePreview();
+    }
+
+    function focusCollegeInput(btn) {
+      document.querySelectorAll("#collegeChips .chip").forEach((c) => c.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const inp = document.getElementById("collegeInput");
+      inp.value = "";
+      inp.placeholder = "Type your course / department...";
+      inp.focus();
       updatePreview();
     }
 
@@ -1064,7 +1071,7 @@
 
     function updatePreview() {
       const name = (document.getElementById("nameInput").value.trim() || "CHIEF OF MANAGE AM").toUpperCase();
-      const college = (document.getElementById("collegeInput").value.trim() || "SCIENCES").toUpperCase();
+      const college = (document.getElementById("collegeInput").value.trim() || "COMPUTER SCIENCES").toUpperCase();
       const school = (document.getElementById("school").value.trim() || "ACHIEVERS UNIVERSITY • OWO").toUpperCase();
       const hall = (document.getElementById("hall").value.trim() || (currentMode === "home" ? "Home Front" : "Hostel / Campus")).toUpperCase();
       const vibe = document.getElementById("vibe").value;
@@ -1140,7 +1147,7 @@
       document.getElementById("receiptType").value = "personal";
       document.getElementById("identityPromptLabel").textContent = "WHAT SHOULD WE CALL YOU?";
       document.getElementById("nameInput").value = "CHIEF OF MANAGE AM";
-      document.getElementById("collegeInput").value = "SCIENCES";
+      document.getElementById("collegeInput").value = "COMPUTER SCIENCES";
       document.getElementById("school").value = "ACHIEVERS UNIVERSITY • OWO";
       document.getElementById("hall").value = "Senator Bode Olajumoke Hall";
       document.getElementById("vibe").value = "STILL STANDING";
