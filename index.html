@@ -569,7 +569,7 @@
           <div class="id-card-preview">
             <div class="id-card-top">
               <span id="idPreviewModeTag">DIGITAL STATUS ID</span>
-              <span id="idPreviewCollegeTag">COMPUTER SCIENCES • OWO</span>
+              <span id="idPreviewCollegeTag">COMPUTER SCIENCE • OWO</span>
             </div>
             <div class="id-role" id="idPreviewRole">CHIEF OF MANAGE AM</div>
             <div class="id-bio" id="idPreviewBio">Somehow survived everything life and school threw at them.</div>
@@ -578,9 +578,9 @@
 
         <div class="field" id="collegeField">
           <label for="collegeInput">COLLEGE / COURSE</label>
-          <input type="text" id="collegeInput" maxlength="32" value="COMPUTER SCIENCES" placeholder="Select or type your course..." oninput="updatePreview()" />
+          <input type="text" id="collegeInput" maxlength="32" value="COMPUTER SCIENCE" placeholder="Select or type your course..." oninput="updatePreview()" />
           <div class="chips" id="collegeChips">
-            <button type="button" class="chip active" onclick="setCollege('COMPUTER SCIENCES', this)">COMPUTER SCIENCES</button>
+            <button type="button" class="chip active" onclick="setCollege('COMPUTER SCIENCE', this)">COMPUTER SCIENCE</button>
             <button type="button" class="chip" onclick="setCollege('ENGINEERING', this)">ENGINEERING</button>
             <button type="button" class="chip" onclick="setCollege('MBBS', this)">MBBS (WHITE COAT)</button>
             <button type="button" class="chip" onclick="setCollege('NURSING SCIENCE', this)">NURSING SCIENCE</button>
@@ -594,7 +594,7 @@
           <input type="text" id="school" maxlength="36" value="ACHIEVERS UNIVERSITY • OWO" oninput="updatePreview()" />
           <div class="chips">
             <button type="button" class="chip active" onclick="setSchoolPreset('ACHIEVERS UNIVERSITY • OWO', this)">ACHIEVERS UNI</button>
-            <button type="button" class="chip" onclick="setSchoolPreset('OWO CAMPUS • ONDO', this)">OWO</button>
+            <button type="button" class="chip" onclick="setSchoolPreset('ACHIEVERS CAMPUS • ONDO', this)">ACHIEVERS</button>
             <button type="button" class="chip" onclick="focusSchoolInput(this)">CUSTOM SCHOOL</button>
           </div>
         </div>
@@ -743,7 +743,7 @@
             </div>
             <div>
               <span>COLLEGE / COURSE</span>
-              <strong id="idCardCollege">COMPUTER SCIENCES</strong>
+              <strong id="idCardCollege">COMPUTER SCIENCE</strong>
             </div>
             <div>
               <span>PLOT TWIST</span>
@@ -1071,7 +1071,7 @@
 
     function updatePreview() {
       const name = (document.getElementById("nameInput").value.trim() || "CHIEF OF MANAGE AM").toUpperCase();
-      const college = (document.getElementById("collegeInput").value.trim() || "COMPUTER SCIENCES").toUpperCase();
+      const college = (document.getElementById("collegeInput").value.trim() || "COMPUTER SCIENCE").toUpperCase();
       const school = (document.getElementById("school").value.trim() || "ACHIEVERS UNIVERSITY • OWO").toUpperCase();
       const hall = (document.getElementById("hall").value.trim() || (currentMode === "home" ? "Home Front" : "Hostel / Campus")).toUpperCase();
       const vibe = document.getElementById("vibe").value;
@@ -1147,7 +1147,7 @@
       document.getElementById("receiptType").value = "personal";
       document.getElementById("identityPromptLabel").textContent = "WHAT SHOULD WE CALL YOU?";
       document.getElementById("nameInput").value = "CHIEF OF MANAGE AM";
-      document.getElementById("collegeInput").value = "COMPUTER SCIENCES";
+      document.getElementById("collegeInput").value = "COMPUTER SCIENCE";
       document.getElementById("school").value = "ACHIEVERS UNIVERSITY • OWO";
       document.getElementById("hall").value = "Senator Bode Olajumoke Hall";
       document.getElementById("vibe").value = "STILL STANDING";
