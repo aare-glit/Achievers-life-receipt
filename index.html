@@ -3,7 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Achievers Life Receipt — 2026 Audit</title>
+  <title>Achievers Life Receipt — 2026 Campus Audit</title>
+  <meta name="description" content="Expose what 2026 really cost you. Generate your 2026 Campus Life Receipt or Student ID Pass and drop the PNG straight to your status." />
+  <meta name="theme-color" content="#111411" />
+  <meta property="og:title" content="Your 2026 Receipts Just Pulled Up. What Did It Cost You?" />
+  <meta property="og:description" content="Pick your campus persona, expose your 2026 plot twists and spending, challenge a friend, and download your Receipt or Student ID Pass." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://achievers-life-receipt.vercel.app" />
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
   <style>
     :root {
@@ -45,11 +51,33 @@
       margin: 0 auto;
     }
 
+    .roast-banner {
+      border: 2px solid var(--lime);
+      background: #1a2114;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .roast-banner-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--lime);
+      margin-bottom: 4px;
+    }
+
+    .roast-banner p {
+      margin: 0;
+      font-size: 12px;
+      color: var(--ink);
+    }
+
     .topbar {
       border: 2px solid var(--border);
       background: var(--surface);
       padding: 20px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .eyebrow {
@@ -216,6 +244,7 @@
 
     input[type="text"],
     input[type="email"],
+    textarea,
     select {
       width: 100%;
       padding: 10px 12px;
@@ -224,9 +253,12 @@
       color: var(--ink);
       font-family: inherit;
       font-size: 13px;
+      line-height: 1.4;
+      resize: vertical;
     }
 
     input[type="text"]:focus,
+    textarea:focus,
     select:focus {
       outline: none;
       border-color: var(--lime);
@@ -249,6 +281,7 @@
       font-weight: 700;
       text-transform: uppercase;
       cursor: pointer;
+      text-align: left;
     }
 
     .chip:hover {
@@ -293,45 +326,18 @@
       color: var(--muted);
     }
 
-    .unlock-panel {
-      border-top: 2px solid var(--border);
-      margin-top: 16px;
-      padding-top: 14px;
-    }
-
-    #previewBadge {
-      display: inline-block;
-      background: var(--lime);
-      color: var(--lime-ink);
-      font-size: 10px;
-      font-weight: 800;
-      padding: 2px 6px;
-      margin-left: 6px;
-    }
-
-    .unlock-copy {
-      font-size: 12px;
-      color: var(--muted);
-      margin: 6px 0 10px;
-    }
-
-    .export-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .note {
-      font-size: 11px;
-      color: var(--muted);
-      margin-top: 10px;
-    }
-
     .preview-shell {
       display: flex;
       flex-direction: column;
       gap: 14px;
+      position: sticky;
+      top: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .preview-shell {
+        position: static;
+      }
     }
 
     .view-toggle-bar {
@@ -392,13 +398,30 @@
       color: var(--muted-dark);
       text-transform: uppercase;
       font-size: 11px;
-      flex: 0 0 42%;
+      flex: 0 0 38%;
     }
 
     .receipt-row b {
       text-align: right;
       flex: 1;
       color: var(--ink-dark);
+      word-break: break-word;
+    }
+
+    .collab-box {
+      margin-top: 10px;
+      margin-bottom: 10px;
+      border: 1.5px dashed var(--border-dark);
+      background: #ece8dc;
+      padding: 10px 12px;
+      font-size: 11px;
+      color: var(--ink-dark);
+    }
+
+    .collab-box strong {
+      display: block;
+      text-transform: uppercase;
+      margin-bottom: 3px;
     }
 
     .receipt-total {
@@ -467,6 +490,14 @@
       padding-top: 10px;
     }
 
+    .card-domain-stamp {
+      display: block;
+      margin-top: 6px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--ink-dark);
+    }
+
     .student-id-card {
       background: #141814;
       color: var(--ink);
@@ -487,18 +518,40 @@
       margin-bottom: 14px;
     }
 
-    .id-main-title {
+    .id-header-flex {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .id-avatar-box {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border: 2px solid var(--lime);
+      background: #1e2618;
+      color: var(--lime);
+      display: flex;
+      align-items: center;
+      justify-content: center;
       font-size: 20px;
       font-weight: 800;
+      letter-spacing: 0.04em;
+    }
+
+    .id-main-title {
+      font-size: 19px;
+      font-weight: 800;
       text-transform: uppercase;
-      margin: 0 0 6px;
+      margin: 0 0 4px;
       color: var(--ink);
     }
 
     .id-tagline {
       font-size: 12px;
       color: var(--muted);
-      margin-bottom: 14px;
+      margin: 0;
     }
 
     .id-meta-grid {
@@ -516,10 +569,67 @@
       font-size: 10px;
       text-transform: uppercase;
     }
+
+    .id-barcode-strip {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    .barcode-bars {
+      height: 22px;
+      width: 120px;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--lime) 0px,
+        var(--lime) 2px,
+        transparent 2px,
+        transparent 5px,
+        var(--lime) 5px,
+        var(--lime) 6px,
+        transparent 6px,
+        transparent 9px
+      );
+    }
+
+    .id-domain-stamp {
+      color: var(--lime);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .export-panel {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 14px;
+    }
+
+    .export-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .note {
+      font-size: 11px;
+      color: var(--muted);
+      margin: 10px 0 0;
+    }
   </style>
 </head>
 <body>
   <div class="app-wrap">
+    <div class="roast-banner" id="roastBanner" hidden>
+      <div class="roast-banner-title">FRIEND CHALLENGE UNLOCKED • FILL YOUR SIDE BELOW</div>
+      <p id="roastBannerCopy"></p>
+    </div>
+
     <header class="topbar">
       <div class="eyebrow">2026 Year-End Audit • After-Class &amp; Campus Underground</div>
       <h1>Your 2026 Receipts Just Pulled Up. <span class="accent">What Did It Cost You?</span></h1>
@@ -528,6 +638,7 @@
       </p>
       <div class="cta-row">
         <button type="button" class="btn-primary" onclick="focusGenerator()">Expose My 2026 Receipt</button>
+        <button type="button" class="btn-secondary" onclick="scrollToCard()">See My Card ↓</button>
         <a class="btn-secondary" href="https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k" target="_blank" rel="noopener noreferrer">
           Join COMMON ROOM
         </a>
@@ -563,13 +674,13 @@
 
         <div class="field">
           <label id="identityPromptLabel" for="nameInput">WHAT SHOULD WE CALL YOU?</label>
-          <input type="text" id="nameInput" maxlength="32" value="CHIEF OF MANAGE AM" oninput="updatePreview()" />
+          <input type="text" id="nameInput" maxlength="32" value="CHIEF OF MANAGE AM" oninput="handleNameInput()" />
           <div class="chips" id="personaChips"></div>
 
           <div class="id-card-preview">
             <div class="id-card-top">
               <span id="idPreviewModeTag">DIGITAL STATUS ID</span>
-              <span id="idPreviewCollegeTag">COMPUTER SCIENCE • OWO</span>
+              <span id="idPreviewCollegeTag">COMPUTER SCIENCES • CAMPUS</span>
             </div>
             <div class="id-role" id="idPreviewRole">CHIEF OF MANAGE AM</div>
             <div class="id-bio" id="idPreviewBio">Somehow survived everything life and school threw at them.</div>
@@ -578,30 +689,30 @@
 
         <div class="field" id="collegeField">
           <label for="collegeInput">COLLEGE / COURSE</label>
-          <input type="text" id="collegeInput" maxlength="32" value="COMPUTER SCIENCE" placeholder="Select or type your course..." oninput="updatePreview()" />
+          <input type="text" id="collegeInput" maxlength="36" value="COMPUTER SCIENCES" placeholder="Type your course or department..." oninput="handleCollegeInput()" />
           <div class="chips" id="collegeChips">
-            <button type="button" class="chip active" onclick="setCollege('COMPUTER SCIENCE', this)">COMPUTER SCIENCE</button>
-            <button type="button" class="chip" onclick="setCollege('ENGINEERING', this)">ENGINEERING</button>
-            <button type="button" class="chip" onclick="setCollege('MBBS', this)">MBBS (WHITE COAT)</button>
-            <button type="button" class="chip" onclick="setCollege('NURSING SCIENCE', this)">NURSING SCIENCE</button>
-            <button type="button" class="chip" onclick="setCollege('SOCIAL SCIENCES', this)">SOCIAL SCIENCES</button>
-            <button type="button" class="chip" onclick="focusCollegeInput(this)">CUSTOM COURSE</button>
+            <button type="button" class="chip active" data-val="COMPUTER SCIENCES" onclick="setCollege('COMPUTER SCIENCES', this)">COMPUTER SCIENCES</button>
+            <button type="button" class="chip" data-val="ENGINEERING" onclick="setCollege('ENGINEERING', this)">ENGINEERING</button>
+            <button type="button" class="chip" data-val="MBBS" onclick="setCollege('MBBS', this)">MBBS (WHITE COAT)</button>
+            <button type="button" class="chip" data-val="NURSING SCIENCE" onclick="setCollege('NURSING SCIENCE', this)">NURSING SCIENCE</button>
+            <button type="button" class="chip" data-val="SOCIAL SCIENCES" onclick="setCollege('SOCIAL SCIENCES', this)">SOCIAL SCIENCES</button>
+            <button type="button" class="chip" data-custom="true" onclick="focusCollegeInput(this)">CUSTOM COURSE</button>
           </div>
         </div>
 
         <div class="field" id="schoolField">
           <label id="schoolLabel" for="school">SCHOOL / CAMPUS</label>
-          <input type="text" id="school" maxlength="36" value="ACHIEVERS UNIVERSITY • OWO" oninput="updatePreview()" />
-          <div class="chips">
-            <button type="button" class="chip active" onclick="setSchoolPreset('ACHIEVERS UNIVERSITY • OWO', this)">ACHIEVERS UNI</button>
-            <button type="button" class="chip" onclick="setSchoolPreset('ADEKUNLE AJASIN UNIVERSITY• AKUNGBA AKOKO', this)">AAUA</button>
-            <button type="button" class="chip" onclick="focusSchoolInput(this)">CUSTOM SCHOOL</button>
+          <input type="text" id="school" maxlength="40" value="ACHIEVERS UNIVERSITY • OWO" placeholder="Type custom university / school..." oninput="handleSchoolInput()" />
+          <div class="chips" id="schoolChips">
+            <button type="button" class="chip active" data-val="ACHIEVERS UNIVERSITY • OWO" onclick="setSchoolPreset('ACHIEVERS UNIVERSITY • OWO', this)">ACHIEVERS UNI</button>
+            <button type="button" class="chip" data-val="AAUA • AKUNGBA" onclick="setSchoolPreset('AAUA • AKUNGBA', this)">AAUA</button>
+            <button type="button" class="chip" data-custom="true" onclick="focusSchoolInput(this)">CUSTOM SCHOOL</button>
           </div>
         </div>
 
         <div class="field" id="hallField">
           <label id="hallLabel" for="hall">HOSTEL / HALL OF RESIDENCE (OPTIONAL)</label>
-          <input type="text" id="hall" maxlength="40" value="Senator Bode Olajumoke Hall" placeholder="Select or type hall of residence..." oninput="updatePreview()" />
+          <input type="text" id="hall" maxlength="40" value="Senator Bode Olajumoke Hall" placeholder="Type your school hostel / hall..." oninput="handleHallInput()" />
           <div class="chips" id="hallChips"></div>
         </div>
 
@@ -618,57 +729,34 @@
 
         <div class="field">
           <label id="highlightLabel" for="highlight">BIGGEST 2026 PLOT TWIST</label>
-          <input type="text" id="highlight" maxlength="64" value="Attendance hit 69.9% and my heart skipped twice" oninput="updatePreview()" />
+          <textarea id="highlight" rows="2" maxlength="90" oninput="updatePreview()">Passed the course I'd already mourned</textarea>
           <div class="chips" id="plotChips"></div>
         </div>
 
         <div class="field">
           <label id="chargeLabel" for="charge">YOUR MOST EXPENSIVE EXPERIENCE</label>
-          <input type="text" id="charge" maxlength="64" value="Paid emotional tax without receiving dividends" oninput="updatePreview()" />
+          <textarea id="charge" rows="2" maxlength="90" oninput="updatePreview()">Cafeteria &amp; late-night data swallowing my allowance whole</textarea>
           <div class="chips" id="expenseChips"></div>
         </div>
 
         <div class="field" id="situationshipField">
           <label id="situationshipLabel" for="situationshipLine">HEARTBREAK / SITUATIONSHIP / CAMPUS REALITY</label>
-          <input type="text" id="situationshipLine" maxlength="64" value="Entered with standards, exited with screenshots." oninput="updatePreview()" />
+          <textarea id="situationshipLine" rows="2" maxlength="90" oninput="updatePreview()">Entered with standards, exited with screenshots.</textarea>
           <div class="chips" id="situationChips"></div>
         </div>
 
         <div class="field" id="bailoutField">
           <label id="bailoutLabel" for="bailout">2026 BAILOUT / MOTTO REMIX</label>
-          <input type="text" id="bailout" maxlength="54" value="Knowledge: loading. Integrity: attendance sheet." oninput="updatePreview()" />
+          <textarea id="bailout" rows="2" maxlength="80" oninput="updatePreview()">Knowledge: loading. Integrity: attendance sheet.</textarea>
         </div>
 
-        <div class="unlock-panel">
-          <strong>RECEIPT ACCESS</strong> <span id="previewBadge">FREE MODE</span>
-          <p class="unlock-copy">Free mode is on—generate your receipt, download the PNG, and share your link right away.</p>
-
-          <!-- Hidden / legacy monetization controls preserved cleanly -->
-          <div style="margin:18px 0" hidden>
-            <label for="paymentEmail">EMAIL FOR PAYSTACK CHECKOUT</label>
-            <input id="paymentEmail" type="email" />
-          </div>
-          <div id="devModeLine" hidden>
-            <input type="checkbox" id="devModeToggle" onchange="setDevMode(this.checked)" />
-          </div>
-          <input type="checkbox" id="freeModeToggle" checked onchange="setFreeMode(this.checked)" hidden />
-          <button type="button" hidden class="unlock-button" id="unlockButton" onclick="payToUnlock()">UNLOCK FULL EXPORT - N500</button>
-          <span id="unlockStatus" hidden>Free mode is on: exports and sharing are available.</span>
-
-          <div class="export-row">
-            <button type="button" class="btn-primary" onclick="downloadReceipt()">DOWNLOAD PNG ↓</button>
-            <button type="button" class="btn-secondary" onclick="surpriseMe()">SURPRISE ME</button>
-            <button type="button" class="btn-secondary" onclick="shareReceipt()">SHARE LINK</button>
-            <button type="button" class="btn-secondary" onclick="resetForm()">RESET</button>
-          </div>
-
-          <p class="note">
-            Sharing includes the link https://Achievers-life-receipt.VERCEL.APP so friends can make their own. Free mode is active—exports and sharing are open with no payment required.
-          </p>
+        <div class="field" id="friendSideField">
+          <label for="friendSideInput">FRIEND / COLLAB SIDE (OPTIONAL FOR SQUAD OR ROAST)</label>
+          <textarea id="friendSideInput" rows="2" maxlength="90" placeholder="Add a friend's reply or fill in your side of a challenge..." oninput="updatePreview()"></textarea>
         </div>
       </section>
 
-      <aside class="preview-shell">
+      <aside class="preview-shell" id="cardPreviewSection">
         <div class="view-toggle-bar">
           <button type="button" id="viewReceiptBtn" class="mode-btn active" onclick="setCardView('receipt')">RECEIPT CARD</button>
           <button type="button" id="viewIdBtn" class="mode-btn" onclick="setCardView('id')">STUDENT ID CARD</button>
@@ -677,7 +765,7 @@
         <article class="receipt" id="receiptCard">
           <div class="receipt-head">
             <span class="receipt-store" id="receiptStore">ACHIEVERS STUDENT MART OWO</span>
-            <span class="receipt-meta" id="receiptMeta">2026 / 001 • FREE EDITION</span>
+            <span class="receipt-meta" id="receiptMeta">ID: 2026/001 • FREE EDITION</span>
             <div class="receipt-sub">
               IDENTITY: <b id="previewName">CHIEF OF MANAGE AM</b><br />
               <span id="previewSchool">ACHIEVERS UNIVERSITY • OWO</span>
@@ -686,11 +774,11 @@
 
           <div class="receipt-row">
             <span id="row1Label">2026 PLOT TWIST</span>
-            <b id="previewHighlight">Attendance hit 69.9% and my heart skipped twice</b>
+            <b id="previewHighlight">Passed the course I'd already mourned</b>
           </div>
           <div class="receipt-row">
             <span id="row2Label">EXPENSIVE EXPERIENCE</span>
-            <b id="previewCharge">Paid emotional tax without receiving dividends</b>
+            <b id="previewCharge">Cafeteria &amp; late-night data swallowing my allowance whole</b>
           </div>
           <div class="receipt-row">
             <span id="row3Label">REALITY CHECK</span>
@@ -702,7 +790,12 @@
           </div>
           <div class="receipt-row">
             <span>HALL / ROUTE</span>
-            <b id="previewHall">Senator Bode Olajumoke Hall</b>
+            <b id="previewHall">SENATOR BODE OLAJUMOKE HALL</b>
+          </div>
+
+          <div class="collab-box" id="receiptCollabBox" hidden>
+            <strong>SIDE-BY-SIDE / FRIEND ENTRY</strong>
+            <span id="receiptCollabText"></span>
           </div>
 
           <div class="receipt-total">
@@ -720,22 +813,30 @@
 
           <div class="prompt-box">
             <strong>Will you still repeat this year’s mistakes next semester?</strong>
-            <span>Drop your receipt &amp; vote in <a href="https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k" target="_blank" rel="noopener noreferrer">COMMON ROOM</a>.</span>
+            <span>React &amp; vote in <a href="https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k" target="_blank" rel="noopener noreferrer">COMMON ROOM</a>.</span>
           </div>
 
           <div class="receipt-foot">
             Ignorance is not an excuse—keep your receipts anyway.<br />
             ACHIEVERS LIFE RECEIPT • NO LECTURER ROASTING
+            <span class="card-domain-stamp">make yours: achievers-life-receipt.vercel.app</span>
           </div>
         </article>
 
         <article class="student-id-card" id="studentIdCard" hidden>
           <div class="id-badge-top">
-            <span>CAMPUS IDENTITY PASS • 2026</span>
+            <span>ID NO: 2026/001 • <span id="idAuditTier">AUDIT LVL: SURVIVOR</span></span>
             <span id="idCardVibe">STILL STANDING</span>
           </div>
-          <h3 class="id-main-title" id="idCardName">CHIEF OF MANAGE AM</h3>
-          <p class="id-tagline" id="idCardBio">Somehow survived everything life and school threw at them.</p>
+
+          <div class="id-header-flex">
+            <div class="id-avatar-box" id="idAvatarInitials">CM</div>
+            <div>
+              <h3 class="id-main-title" id="idCardName">CHIEF OF MANAGE AM</h3>
+              <p class="id-tagline" id="idCardBio">Somehow survived everything life and school threw at them.</p>
+            </div>
+          </div>
+
           <div class="id-meta-grid">
             <div>
               <span>CAMPUS</span>
@@ -743,23 +844,43 @@
             </div>
             <div>
               <span>COLLEGE / COURSE</span>
-              <strong id="idCardCollege">COMPUTER SCIENCE</strong>
+              <strong id="idCardCollege">COMPUTER SCIENCES</strong>
             </div>
             <div>
               <span>PLOT TWIST</span>
-              <strong id="idCardPlot">Attendance hit 69.9% and my heart skipped twice</strong>
+              <strong id="idCardPlot">Passed the course I'd already mourned</strong>
             </div>
             <div>
-              <span>RECEIPT VERDICT</span>
-              <strong id="idCardVerdict">THE SURVIVOR WITH RECEIPTS.</strong>
+              <span>VALID UNTIL</span>
+              <strong>NEXT SEMESTER</strong>
             </div>
           </div>
+
+          <div class="id-barcode-strip">
+            <div class="barcode-bars" aria-hidden="true"></div>
+            <span class="id-domain-stamp">make yours: achievers-life-receipt.vercel.app</span>
+          </div>
         </article>
+
+        <div class="export-panel">
+          <div class="export-row">
+            <button type="button" class="btn-primary" onclick="downloadReceipt()">DOWNLOAD PNG ↓</button>
+            <button type="button" class="btn-secondary" onclick="shareRoastInvite()">INVITE FRIEND TO FILL THEIRS</button>
+            <button type="button" class="btn-secondary" onclick="surpriseMe()">SURPRISE ME</button>
+            <button type="button" class="btn-secondary" onclick="shareReceipt()">SHARE LINK</button>
+            <button type="button" class="btn-secondary" onclick="resetForm()">RESET</button>
+          </div>
+          <p class="note">
+            Free mode is active—download your PNG or send an invite link so a friend can fill in their side of 2026.
+          </p>
+        </div>
       </aside>
     </main>
   </div>
 
   <script>
+    const BASE_URL = "https://achievers-life-receipt.vercel.app";
+
     const PERSONAS = {
       personal: [
         {
@@ -829,10 +950,11 @@
     ];
 
     const CAMPUS_PLOT_CHIPS = [
-      "Attendance: 69.9% (so close)",
-      "Tuck-ins survived, slippers smuggled",
-      "Indomie smuggled • Kitchen access: myth",
-      "Roommates: 6 • Bed space: shared emotionally"
+      "Passed the course I'd already mourned",
+      "Became class rep by pure accident",
+      "Fell for someone in the cafeteria queue",
+      "Survived a surprise test with zero warning",
+      "Switched hostels mid-semester for peace"
     ];
 
     const HOME_PLOT_CHIPS = [
@@ -843,26 +965,31 @@
     ];
 
     const EXPENSE_CHIPS = [
-      "Paid emotional tax without receiving dividends",
-      "Cafeteria & data swallowing my budget whole",
-      "Detty December plans vs. account balance",
-      "Exam clearance stress & last-minute printing"
+      "Cafeteria & late-night data swallowing my allowance whole",
+      "Detty December plans vs. actual account balance",
+      "Exam clearance stress & last-minute printing",
+      "Emergency transport & sudden handout fees"
     ];
 
     const SITUATION_CHIPS = [
-      "Became a detective without a salary",
-      "Received mixed signals in HD",
+      "Became an unpaid detective with zero salary",
+      "Received mixed signals in 4K HD",
       "Paid emotional tax without receiving dividends",
-      "Entered with standards, exited with screenshots.",
-      "Was someone's temporary happiness."
+      "Was someone's temporary peace of mind"
     ];
 
     let currentMode = "campus";
     let currentCardView = "receipt";
-    let freeModeEnabled = true;
+    let customCollegeMode = false;
+    let customSchoolMode = false;
+    let customHallMode = false;
 
     function focusGenerator() {
       document.getElementById("generatorPanel").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function scrollToCard() {
+      document.getElementById("cardPreviewSection").scrollIntoView({ behavior: "smooth" });
     }
 
     function setMode(mode) {
@@ -879,6 +1006,7 @@
         hallLabel.textContent = "HOME / SIBLING / AUNTY WATCH (OPTIONAL)";
         if (document.getElementById("school").value.includes("ACHIEVERS")) {
           document.getElementById("school").value = "OWO → LAGOS / IBADAN / ABUJA";
+          syncSchoolChipHighlight();
         }
         bailoutInput.value = "Arrived home: tired but spiritually glowing.";
       } else {
@@ -886,6 +1014,7 @@
         hallLabel.textContent = "HOSTEL / HALL OF RESIDENCE (OPTIONAL)";
         if (document.getElementById("school").value.includes("OWO →")) {
           document.getElementById("school").value = "ACHIEVERS UNIVERSITY • OWO";
+          syncSchoolChipHighlight();
         }
         bailoutInput.value = "Knowledge: loading. Integrity: attendance sheet.";
       }
@@ -908,6 +1037,11 @@
       updatePreview();
     }
 
+    function handleNameInput() {
+      renderPersonaChips();
+      updatePreview();
+    }
+
     function renderPersonaChips() {
       const type = document.getElementById("receiptType").value;
       const list = PERSONAS[type] || PERSONAS.personal;
@@ -915,10 +1049,10 @@
       const currentVal = document.getElementById("nameInput").value.trim().toUpperCase();
       container.innerHTML = "";
 
-      list.forEach((item, idx) => {
+      list.forEach((item) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "chip" + (currentVal === item.name || (idx === 0 && !currentVal) ? " active" : "");
+        btn.className = "chip" + (currentVal === item.name ? " active" : "");
         btn.textContent = item.name;
         btn.onclick = () => {
           document.getElementById("nameInput").value = item.name;
@@ -929,14 +1063,33 @@
       });
     }
 
+    function syncCollegeChipHighlight() {
+      const val = document.getElementById("collegeInput").value.trim().toUpperCase();
+      let matchedPreset = false;
+      document.querySelectorAll("#collegeChips .chip").forEach((c) => {
+        if (c.dataset.custom === "true") {
+          c.classList.remove("active");
+          return;
+        }
+        const isMatch = c.dataset.val === val;
+        c.classList.toggle("active", isMatch);
+        if (isMatch) matchedPreset = true;
+      });
+      if (!matchedPreset && customCollegeMode) {
+        const customBtn = document.querySelector('#collegeChips .chip[data-custom="true"]');
+        if (customBtn) customBtn.classList.add("active");
+      }
+    }
+
     function setCollege(college, btn) {
+      customCollegeMode = false;
       document.getElementById("collegeInput").value = college;
-      document.querySelectorAll("#collegeChips .chip").forEach((c) => c.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      syncCollegeChipHighlight();
       updatePreview();
     }
 
     function focusCollegeInput(btn) {
+      customCollegeMode = true;
       document.querySelectorAll("#collegeChips .chip").forEach((c) => c.classList.remove("active"));
       if (btn) btn.classList.add("active");
       const inp = document.getElementById("collegeInput");
@@ -946,15 +1099,42 @@
       updatePreview();
     }
 
+    function handleCollegeInput() {
+      const val = document.getElementById("collegeInput").value.trim().toUpperCase();
+      const presets = ["COMPUTER SCIENCES", "ENGINEERING", "MBBS", "NURSING SCIENCE", "SOCIAL SCIENCES"];
+      customCollegeMode = !presets.includes(val);
+      syncCollegeChipHighlight();
+      updatePreview();
+    }
+
+    function syncSchoolChipHighlight() {
+      const val = document.getElementById("school").value.trim().toUpperCase();
+      let matchedPreset = false;
+      document.querySelectorAll("#schoolChips .chip").forEach((c) => {
+        if (c.dataset.custom === "true") {
+          c.classList.remove("active");
+          return;
+        }
+        const isMatch = c.dataset.val === val;
+        c.classList.toggle("active", isMatch);
+        if (isMatch) matchedPreset = true;
+      });
+      if (!matchedPreset && customSchoolMode) {
+        const customBtn = document.querySelector('#schoolChips .chip[data-custom="true"]');
+        if (customBtn) customBtn.classList.add("active");
+      }
+    }
+
     function setSchoolPreset(val, btn) {
+      customSchoolMode = false;
       document.getElementById("school").value = val;
-      document.querySelectorAll("#schoolField .chip").forEach((c) => c.classList.remove("active"));
-      if (btn) btn.classList.add("active");
+      syncSchoolChipHighlight();
       updatePreview();
     }
 
     function focusSchoolInput(btn) {
-      document.querySelectorAll("#schoolField .chip").forEach((c) => c.classList.remove("active"));
+      customSchoolMode = true;
+      document.querySelectorAll("#schoolChips .chip").forEach((c) => c.classList.remove("active"));
       if (btn) btn.classList.add("active");
       const inp = document.getElementById("school");
       inp.value = "";
@@ -963,7 +1143,16 @@
       updatePreview();
     }
 
+    function handleSchoolInput() {
+      const val = document.getElementById("school").value.trim().toUpperCase();
+      const presets = ["ACHIEVERS UNIVERSITY • OWO", "AAUA • AKUNGBA"];
+      customSchoolMode = !presets.includes(val);
+      syncSchoolChipHighlight();
+      updatePreview();
+    }
+
     function focusHallInput(btn) {
+      customHallMode = true;
       document.querySelectorAll("#hallChips .chip").forEach((c) => c.classList.remove("active"));
       if (btn) btn.classList.add("active");
       const inp = document.getElementById("hall");
@@ -973,20 +1162,27 @@
       updatePreview();
     }
 
+    function handleHallInput() {
+      const val = document.getElementById("hall").value.trim().toLowerCase();
+      const matched = HALL_CHIPS.some((h) => h.toLowerCase() === val);
+      customHallMode = !matched;
+      renderHallChips();
+      updatePreview();
+    }
+
     function renderHallChips() {
       const container = document.getElementById("hallChips");
       if (!container) return;
       const currentVal = document.getElementById("hall").value.trim().toLowerCase();
-      const customBtn = container.querySelector(".custom-hall-chip");
-      const isCustomActive = customBtn ? customBtn.classList.contains("active") : false;
       container.innerHTML = "";
 
       HALL_CHIPS.forEach((hallName) => {
         const btn = document.createElement("button");
         btn.type = "button";
-        btn.className = "chip" + (!isCustomActive && currentVal === hallName.toLowerCase() ? " active" : "");
+        btn.className = "chip" + (!customHallMode && currentVal === hallName.toLowerCase() ? " active" : "");
         btn.textContent = hallName;
         btn.onclick = () => {
+          customHallMode = false;
           document.getElementById("hall").value = hallName;
           renderHallChips();
           updatePreview();
@@ -996,7 +1192,7 @@
 
       const customChip = document.createElement("button");
       customChip.type = "button";
-      customChip.className = "chip custom-hall-chip" + (isCustomActive ? " active" : "");
+      customChip.className = "chip custom-hall-chip" + (customHallMode ? " active" : "");
       customChip.textContent = "CUSTOM HALL";
       customChip.onclick = () => focusHallInput(customChip);
       container.appendChild(customChip);
@@ -1055,9 +1251,23 @@
       return match ? match.bio : "Writing their own 2026 syllabus—no notes shared.";
     }
 
+    function getInitials(name) {
+      const words = (name || "CM").trim().split(/\s+/).filter(Boolean);
+      if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+      return (words[0][0] + words[1][0]).toUpperCase();
+    }
+
+    function getAuditTier(vibe, type) {
+      if (vibe === "GOD DID") return "AUDIT LVL: BLESSED";
+      if (vibe === "NEVER AGAIN") return "AUDIT LVL: BOUNDARY";
+      if (vibe === "SOFT LIFE LOADING") return "AUDIT LVL: BUFFERING";
+      if (type === "squad") return "AUDIT LVL: SQUAD";
+      return "AUDIT LVL: SURVIVOR";
+    }
+
     function buildDynamicVerdict(name, vibe, type, college, highlight) {
       const cleanName = name || "CHIEF OF MANAGE AM";
-      const cleanCollege = college || "CAMPUS";
+      const cleanCollege = college || "YOUR DEPARTMENT";
 
       if (vibe === "GOD DID") {
         return {
@@ -1090,15 +1300,21 @@
     }
 
     function updatePreview() {
-      const name = (document.getElementById("nameInput").value.trim() || "CHIEF OF MANAGE AM").toUpperCase();
-      const college = (document.getElementById("collegeInput").value.trim() || "COMPUTER SCIENCE").toUpperCase();
-      const school = (document.getElementById("school").value.trim() || "ACHIEVERS UNIVERSITY • OWO").toUpperCase();
-      const hall = (document.getElementById("hall").value.trim() || (currentMode === "home" ? "Home Front" : "Hostel / Campus")).toUpperCase();
+      const rawName = document.getElementById("nameInput").value.trim();
+      const rawCollege = document.getElementById("collegeInput").value.trim();
+      const rawSchool = document.getElementById("school").value.trim();
+      const rawHall = document.getElementById("hall").value.trim();
+
+      const name = (rawName || "CHIEF OF MANAGE AM").toUpperCase();
+      const college = (rawCollege || (customCollegeMode ? "CUSTOM COURSE" : "COMPUTER SCIENCES")).toUpperCase();
+      const school = (rawSchool || (customSchoolMode ? "YOUR CAMPUS" : "ACHIEVERS UNIVERSITY • OWO")).toUpperCase();
+      const hall = (rawHall || (currentMode === "home" ? "HOME FRONT" : "CAMPUS / OFF-CAMPUS")).toUpperCase();
       const vibe = document.getElementById("vibe").value;
-      const highlight = document.getElementById("highlight").value.trim() || "Attendance hit 69.9%";
-      const charge = document.getElementById("charge").value.trim() || "Paid emotional tax";
+      const highlight = document.getElementById("highlight").value.trim() || "Passed the course I'd already mourned";
+      const charge = document.getElementById("charge").value.trim() || "Cafeteria & late-night data swallowing my allowance whole";
       const situation = document.getElementById("situationshipLine").value.trim() || "Entered with standards, exited with screenshots.";
-      const bailout = document.getElementById("bailout").value.trim() || "Knowledge: loading.";
+      const bailout = document.getElementById("bailout").value.trim() || "Knowledge: loading. Integrity: attendance sheet.";
+      const friendSide = document.getElementById("friendSideInput").value.trim();
       const type = document.getElementById("receiptType").value;
       const bio = getPersonaBio(name);
 
@@ -1111,21 +1327,31 @@
       document.getElementById("previewHall").textContent = hall;
       document.getElementById("previewVibe").textContent = vibe;
 
+      const collabBox = document.getElementById("receiptCollabBox");
+      const collabText = document.getElementById("receiptCollabText");
+      if (friendSide) {
+        collabText.textContent = friendSide;
+        collabBox.hidden = false;
+      } else {
+        collabBox.hidden = true;
+      }
+
       const verdict = buildDynamicVerdict(name, vibe, type, college, highlight);
       document.getElementById("verdictTitle").textContent = verdict.title;
       document.getElementById("verdictBody").textContent = verdict.body;
 
       document.getElementById("idPreviewRole").textContent = name;
       document.getElementById("idPreviewBio").textContent = bio;
-      document.getElementById("idPreviewCollegeTag").textContent = `${college} • ${currentMode === "home" ? "HOME" : "OWO"}`;
+      document.getElementById("idPreviewCollegeTag").textContent = `${college} • ${currentMode === "home" ? "HOME" : "CAMPUS"}`;
 
+      document.getElementById("idAvatarInitials").textContent = getInitials(name);
+      document.getElementById("idAuditTier").textContent = getAuditTier(vibe, type);
       document.getElementById("idCardName").textContent = name;
       document.getElementById("idCardBio").textContent = bio;
       document.getElementById("idCardSchool").textContent = school;
       document.getElementById("idCardCollege").textContent = college;
       document.getElementById("idCardPlot").textContent = highlight;
       document.getElementById("idCardVibe").textContent = vibe;
-      document.getElementById("idCardVerdict").textContent = verdict.title;
     }
 
     function setCardView(view) {
@@ -1141,15 +1367,17 @@
       const types = ["personal", "squad", "situationship"];
       const pickedType = types[Math.floor(Math.random() * types.length)];
       document.getElementById("receiptType").value = pickedType;
-      renderPersonaChips();
+      handleReceiptTypeChange();
 
       const pool = PERSONAS[pickedType];
       const pickedPersona = pool[Math.floor(Math.random() * pool.length)];
       document.getElementById("nameInput").value = pickedPersona.name;
+      renderPersonaChips();
 
       const vibes = ["STILL STANDING", "WE MOVE", "GOD DID", "NEVER AGAIN", "SOFT LIFE LOADING"];
       document.getElementById("vibe").value = vibes[Math.floor(Math.random() * vibes.length)];
 
+      customHallMode = false;
       const pickedHall = HALL_CHIPS[Math.floor(Math.random() * HALL_CHIPS.length)];
       document.getElementById("hall").value = pickedHall;
       renderHallChips();
@@ -1163,35 +1391,27 @@
     }
 
     function resetForm() {
+      customCollegeMode = false;
+      customSchoolMode = false;
+      customHallMode = false;
       setMode("campus");
       document.getElementById("receiptType").value = "personal";
       document.getElementById("identityPromptLabel").textContent = "WHAT SHOULD WE CALL YOU?";
       document.getElementById("nameInput").value = "CHIEF OF MANAGE AM";
-      document.getElementById("collegeInput").value = "COMPUTER SCIENCE";
+      document.getElementById("collegeInput").value = "COMPUTER SCIENCES";
       document.getElementById("school").value = "ACHIEVERS UNIVERSITY • OWO";
       document.getElementById("hall").value = "Senator Bode Olajumoke Hall";
       document.getElementById("vibe").value = "STILL STANDING";
-      document.getElementById("highlight").value = "Attendance hit 69.9% and my heart skipped twice";
-      document.getElementById("charge").value = "Paid emotional tax without receiving dividends";
+      document.getElementById("highlight").value = "Passed the course I'd already mourned";
+      document.getElementById("charge").value = "Cafeteria & late-night data swallowing my allowance whole";
       document.getElementById("situationshipLine").value = "Entered with standards, exited with screenshots.";
       document.getElementById("bailout").value = "Knowledge: loading. Integrity: attendance sheet.";
+      document.getElementById("friendSideInput").value = "";
       renderPersonaChips();
+      syncCollegeChipHighlight();
+      syncSchoolChipHighlight();
       renderHallChips();
       updatePreview();
-    }
-
-    function setFreeMode(checked) {
-      freeModeEnabled = checked !== false;
-    }
-
-    function setDevMode(checked) {
-      if (checked) {
-        freeModeEnabled = true;
-      }
-    }
-
-    function payToUnlock() {
-      freeModeEnabled = true;
     }
 
     async function downloadReceipt() {
@@ -1207,11 +1427,10 @@
     }
 
     async function shareReceipt() {
-      const url = "https://Achievers-life-receipt.VERCEL.APP";
-      const text = `Check out my 2026 Achievers Life Receipt (${document.getElementById("previewName").textContent}): ${url}`;
+      const text = `My 2026 Life Receipt (${document.getElementById("previewName").textContent}) just pulled up. Make yours: ${BASE_URL}`;
       if (navigator.share) {
         try {
-          await navigator.share({ title: "Achievers Life Receipt", text, url });
+          await navigator.share({ title: "Achievers Life Receipt — 2026 Audit", text, url: BASE_URL });
           return;
         } catch (_) {}
       }
@@ -1221,7 +1440,47 @@
       }
     }
 
+    async function shareRoastInvite() {
+      const params = new URLSearchParams({
+        from: document.getElementById("previewName").textContent,
+        vibe: document.getElementById("previewVibe").textContent,
+        twist: document.getElementById("previewHighlight").textContent
+      });
+      const inviteUrl = `${BASE_URL}/?${params.toString()}`;
+      const text = `${document.getElementById("previewName").textContent} dropped their 2026 Life Receipt ("${document.getElementById("previewHighlight").textContent}") and challenged you to expose yours: ${inviteUrl}`;
+      if (navigator.share) {
+        try {
+          await navigator.share({ title: "Expose Your 2026 Receipt", text, url: inviteUrl });
+          return;
+        } catch (_) {}
+      }
+      if (navigator.clipboard) {
+        await navigator.clipboard.writeText(text);
+        alert("Friend challenge link copied! Paste it in your DM or group chat.");
+      }
+    }
+
+    function checkIncomingRoast() {
+      const params = new URLSearchParams(window.location.search);
+      const from = params.get("from");
+      const twist = params.get("twist");
+      const vibe = params.get("vibe");
+      if (from && twist) {
+        const banner = document.getElementById("roastBanner");
+        const copy = document.getElementById("roastBannerCopy");
+        copy.textContent = `${from.toUpperCase()} (${(vibe || "STILL STANDING").toUpperCase()}) already exposed their 2026 receipt: "${twist}" — fill in your side below and send yours back.`;
+        banner.hidden = false;
+        const friendInp = document.getElementById("friendSideInput");
+        if (friendInp && !friendInp.value) {
+          friendInp.value = `Replying to ${from.toUpperCase()}: my twist was...`;
+        }
+      }
+    }
+
+    checkIncomingRoast();
     renderPersonaChips();
+    syncCollegeChipHighlight();
+    syncSchoolChipHighlight();
     renderHallChips();
     renderPlotChips();
     renderStaticChipGroups();
