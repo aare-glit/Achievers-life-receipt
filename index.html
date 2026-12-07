@@ -20,7 +20,7 @@
       --paper-alt: #ECE5D8;
       --ink: #F6F1E7;
       --ink-dark: #0E0E10;
-      --muted: #9A9A9E;
+      --muted: #B4B4BA;
       --muted-dark: #585550;
       --lime: #C6FF3D;
       --lime-ink: #0E0E10;
@@ -154,6 +154,36 @@
       color: var(--lime);
     }
 
+    .btn-common-room {
+      border-color: var(--lime);
+      color: var(--lime);
+      background: #171D0E;
+    }
+
+    .btn-common-room:hover {
+      background: var(--lime);
+      color: var(--lime-ink);
+    }
+
+    .social-pulse-bar {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border: 1.5px dashed var(--border);
+      background: var(--bg);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .social-pulse-bar b {
+      color: var(--lime);
+      text-transform: uppercase;
+    }
+
     .warning-banner {
       border: 2px solid var(--danger);
       background: var(--danger);
@@ -256,6 +286,12 @@
       font-size: 16px;
       line-height: 1.4;
       resize: vertical;
+    }
+
+    input[type="text"]::placeholder,
+    textarea::placeholder {
+      color: var(--muted);
+      opacity: 0.85;
     }
 
     input[type="text"]:focus,
@@ -424,7 +460,7 @@
       color: var(--muted-dark);
       text-transform: uppercase;
       font-size: 12px;
-      flex: 0 0 36%;
+      flex: 0 0 38%;
     }
 
     .receipt-row b {
@@ -665,6 +701,15 @@
       margin: 10px 0 0;
     }
 
+    .social-toast {
+      margin-top: 10px;
+      padding: 8px 10px;
+      border-left: 3px solid var(--lime);
+      background: #171B10;
+      color: var(--lime);
+      font-size: 13px;
+    }
+
     /* HALL WARS BOARD */
     .hall-wars-section {
       margin-top: 24px;
@@ -760,7 +805,6 @@
       }
     }
 
-    /* Hidden export card for "Share My Hall's Rank" PNG */
     .hall-share-card {
       position: fixed;
       left: -9999px;
@@ -821,16 +865,21 @@
         <button type="button" class="btn-primary" onclick="focusGenerator()">Expose My 2026 Receipt</button>
         <button type="button" class="btn-secondary" onclick="scrollToCard()">See My Card ↓</button>
         <button type="button" class="btn-secondary" onclick="scrollToHallWars()">See Hall Wars ↓</button>
-        <a class="btn-secondary" href="https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k" target="_blank" rel="noopener noreferrer">
+        <a class="btn-secondary btn-common-room" href="https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k" target="_blank" rel="noopener noreferrer">
           Join COMMON ROOM
         </a>
+      </div>
+
+      <div class="social-pulse-bar" id="socialPulseBar">
+        <span><b>LIVE BUZZ:</b> <span id="socialPulseText">Halls are tied at 0 — first hall to drop receipts sets the pace.</span></span>
+        <button type="button" class="chip" onclick="copyHallCallout()">COPY HALL CALLOUT</button>
       </div>
     </header>
 
     <div class="warning-banner" role="alert">
       <div class="warning-title">Warning: Financial, Academic &amp; Situationship Receipts May Be Exposed</div>
       <p class="warning-copy">
-        Your 70% attendance luck, smuggled indomie, park fare negotiations, and mixed-signal archives are about to be audited. Okay, let’s go now.
+        Your 70% attendance luck, smuggled indomie, park fare negotiations, and mixed-signal archives are about to be audited.
       </p>
     </div>
 
@@ -870,7 +919,7 @@
         </div>
 
         <div class="field" id="collegeField">
-          <label for="collegeInput">COLLEGE / COURSE</label>
+          <label id="collegeLabel" for="collegeInput">COLLEGE / COURSE</label>
           <input type="text" id="collegeInput" maxlength="36" value="COMPUTER SCIENCES" placeholder="Type your course or department..." oninput="handleCollegeInput()" />
           <div class="chips" id="collegeChips">
             <button type="button" class="chip active" data-val="COMPUTER SCIENCES" onclick="setCollege('COMPUTER SCIENCES', this)">COMPUTER SCIENCES</button>
@@ -923,7 +972,7 @@
 
         <div class="field" id="situationshipField">
           <label id="situationshipLabel" for="situationshipLine">HEARTBREAK / SITUATIONSHIP / CAMPUS REALITY</label>
-          <textarea id="situationshipLine" rows="2" maxlength="90" oninput="handleSituationshipInput()"></textarea>
+          <textarea id="situationshipLine" rows="2" maxlength="90" placeholder="Pick a line below or type your 2026 reality..." oninput="handleSituationshipInput()">Received mixed signals in 4K HD</textarea>
           <div class="chips" id="situationChips"></div>
         </div>
 
@@ -933,8 +982,8 @@
         </div>
 
         <div class="field" id="friendSideField">
-          <label for="friendSideInput">FRIEND / COLLAB SIDE (OPTIONAL FOR SQUAD OR ROAST)</label>
-          <textarea id="friendSideInput" rows="2" maxlength="90" placeholder="Add a friend's reply or fill in your side of a challenge..." oninput="updatePreview()"></textarea>
+          <label for="friendSideInput">FRIEND / SIBLING / COLLAB SIDE (OPTIONAL FOR SQUAD OR ROAST)</label>
+          <textarea id="friendSideInput" rows="2" maxlength="90" placeholder="Add a friend's reply, sibling clapback, or your side of a challenge..." oninput="updatePreview()"></textarea>
         </div>
       </section>
 
@@ -945,14 +994,14 @@
         </div>
 
         <div class="status-strip" id="statusStrip">
-          <div class="status-rank-line" id="earlySquadLine">Claim your numbered ID when you download or share.</div>
+          <div class="status-rank-line" id="earlySquadLine">Viewing your card claims your numbered ID when connected.</div>
           <div class="status-rarity-line" id="personaRarityLine">Be one of the first</div>
         </div>
 
         <article class="receipt" id="receiptCard">
           <div class="receipt-head">
             <span class="receipt-store" id="receiptStore">ACHIEVERS STUDENT MART • OWO</span>
-            <span class="receipt-meta" id="receiptMeta">ID NO: 2026/001 • FREE EDITION</span>
+            <span class="receipt-meta" id="receiptMeta">ID NO: PENDING • FREE EDITION</span>
             <div class="receipt-sub">
               IDENTITY: <b id="previewName">CHIEF OF MANAGE AM</b><br />
               CAMPUS: <span id="previewSchool">ACHIEVERS UNIVERSITY • OWO</span>
@@ -969,14 +1018,14 @@
           </div>
           <div class="receipt-row">
             <span id="row3Label">REALITY CHECK</span>
-            <b id="previewSituation">—</b>
+            <b id="previewSituation">Received mixed signals in 4K HD</b>
           </div>
           <div class="receipt-row">
             <span id="row4Label">MOTTO / BAILOUT</span>
             <b id="previewBailout">Knowledge: loading. Integrity: attendance sheet.</b>
           </div>
           <div class="receipt-row">
-            <span>HALL / ROUTE</span>
+            <span id="row5Label">HALL / ROUTE</span>
             <b id="previewHall">SENATOR BODE OLAJUMOKE HALL</b>
           </div>
 
@@ -1013,7 +1062,7 @@
 
         <article class="student-id-card" id="studentIdCard" hidden>
           <div class="id-badge-top">
-            <span id="idCardNumberTop">ID NO: 2026/001</span>
+            <span id="idCardNumberTop">ID NO: PENDING</span>
             <div class="id-badge-subrow">
               <span id="idAuditTier">AUDIT LVL: SURVIVOR</span>
               <span id="idCardVibe">STILL STANDING</span>
@@ -1030,15 +1079,15 @@
 
           <div class="id-meta-grid">
             <div>
-              <span>CAMPUS</span>
+              <span id="idMetaCampusLabel">CAMPUS</span>
               <strong id="idCardSchool">ACHIEVERS UNIVERSITY • OWO</strong>
             </div>
             <div>
-              <span>COLLEGE / COURSE</span>
+              <span id="idMetaCollegeLabel">COLLEGE / COURSE</span>
               <strong id="idCardCollege">COMPUTER SCIENCES</strong>
             </div>
             <div>
-              <span>PLOT TWIST</span>
+              <span id="idMetaPlotLabel">PLOT TWIST</span>
               <strong id="idCardPlot">Passed the course I'd already mourned</strong>
             </div>
             <div>
@@ -1056,14 +1105,16 @@
         <div class="export-panel">
           <div class="export-row">
             <button type="button" class="btn-primary" onclick="downloadReceipt()">DOWNLOAD PNG ↓</button>
+            <button type="button" class="btn-secondary" onclick="dropToStatus()">DROP TO STATUS + CAPTION</button>
             <button type="button" class="btn-secondary" onclick="shareRoastInvite()">INVITE FRIEND TO FILL THEIRS</button>
             <button type="button" class="btn-secondary" onclick="surpriseMe()">SURPRISE ME</button>
             <button type="button" class="btn-secondary" onclick="shareReceipt()">SHARE LINK</button>
             <button type="button" class="btn-secondary" onclick="resetForm()">RESET</button>
           </div>
           <p class="note">
-            Free mode is active—download your PNG or send an invite link so a friend can fill in their side of 2026.
+            Your numbered ID claims automatically when you view or export your card. Screenshotters and downloaders both get counted.
           </p>
+          <div class="social-toast" id="socialToast" hidden></div>
         </div>
       </aside>
     </main>
@@ -1073,7 +1124,7 @@
       <div class="hw-header">
         <div>
           <h2 class="hw-title">HALL WARS • LIVE STANDINGS</h2>
-          <p class="hw-sub" id="hwSubtitle">Hall Wars is warming up — share with your hostel to push your hall to #1.</p>
+          <p class="hw-sub" id="hwSubtitle">0 receipts: nobody's claimed this yet — push your hall up first.</p>
         </div>
         <button type="button" class="btn-primary" id="shareHallRankBtn" onclick="downloadHallRankCard()">SHARE MY HALL'S RANK ↓</button>
       </div>
@@ -1102,64 +1153,45 @@
     const STORAGE_KEY_PREFIX = "alr_numbered_id_v1_";
 
     const PERSONAS = {
-      personal: [
-        {
-          name: "CHIEF OF MANAGE AM",
-          bio: "Somehow survived everything life and school threw at them."
-        },
-        {
-          name: "CAMPUS CRUISE MINISTER",
-          bio: "Gist plug, social butterfly, and unofficial campus celebrity."
-        },
-        {
-          name: "PROFESSOR OF SOMEHOW",
-          bio: "Doesn't even know how things are working anymore, yet somehow keeps moving."
-        },
-        {
-          name: "GOD ABEG",
-          bio: "Carried strictly by vibes, grace, and last-minute miracles."
-        },
-        {
-          name: "WHITE COAT SURVIVOR",
-          bio: "Powered by midnight reading, practicals, and pure resilience."
-        }
-      ],
-      squad: [
-        {
-          name: "6-MAN ROOM SURVIVORS",
-          bio: "Shared bed space, shared indomie, zero personal privacy."
-        },
-        {
-          name: "MENACE COMMITTEE",
-          bio: "High entertainment value, questionable financial decisions."
-        },
-        {
-          name: "NO SLEEP SYNDICATE",
-          bio: "Running on caffeine, vibes, and 2am group chat emergencies."
-        },
-        {
-          name: "GROUP PROJECT GHOSTS",
-          bio: "Appeared right before submission to ask 'how far?'"
-        }
-      ],
-      situationship: [
-        {
-          name: "UNPAID DETECTIVE",
-          bio: "Investigating online activity with zero salary and full stress."
-        },
-        {
-          name: "HD MIXED SIGNALS",
-          bio: "Crystal clear confusion from January to December."
-        },
-        {
-          name: "EMOTIONAL TAXPAYER",
-          bio: "Paid in full with zero dividends returned."
-        },
-        {
-          name: "SOFT LIFE IN PROGRESS",
-          bio: "Retired from stress—accepting peace only."
-        }
-      ]
+      campus: {
+        personal: [
+          { name: "CHIEF OF MANAGE AM", bio: "Somehow survived everything life and school threw at them." },
+          { name: "CAMPUS CRUISE MINISTER", bio: "Gist plug, social butterfly, and unofficial campus celebrity." },
+          { name: "PROFESSOR OF SOMEHOW", bio: "Doesn't even know how things are working anymore, yet somehow keeps moving." },
+          { name: "GOD ABEG", bio: "Carried strictly by vibes, grace, and last-minute miracles." },
+          { name: "WHITE COAT SURVIVOR", bio: "Powered by midnight reading, practicals, and pure resilience." }
+        ],
+        squad: [
+          { name: "6-MAN ROOM SURVIVORS", bio: "Shared bed space, shared indomie, zero personal privacy." },
+          { name: "MENACE COMMITTEE", bio: "High entertainment value, questionable financial decisions." },
+          { name: "NO SLEEP SYNDICATE", bio: "Running on caffeine, vibes, and 2am group chat emergencies." },
+          { name: "GROUP PROJECT GHOSTS", bio: "Appeared right before submission to ask 'how far?'" }
+        ],
+        situationship: [
+          { name: "UNPAID DETECTIVE", bio: "Investigating online activity with zero salary and full stress." },
+          { name: "HD MIXED SIGNALS", bio: "Crystal clear confusion from January to December." },
+          { name: "EMOTIONAL TAXPAYER", bio: "Paid in full with zero dividends returned." },
+          { name: "SOFT LIFE IN PROGRESS", bio: "Retired from stress—accepting peace only." }
+        ]
+      },
+      home: {
+        personal: [
+          { name: "CHIEF OF HOME ERRANDS", bio: "Dispatched to buy three things before even dropping the travel bag." },
+          { name: "OLDER SIBLING ON DUTY", bio: "Default babysitter, peacekeeper, and blamed for everything." },
+          { name: "PARCEL & GIST COURIER", bio: "Arrived with half a suitcase of snacks and full gist." },
+          { name: "HOLIDAY SURVIVOR", bio: "Trading lecture halls for home chores and loud living rooms." }
+        ],
+        squad: [
+          { name: "SIBLING WAR COUNCIL", bio: "Negotiating remote control rights and kitchen duty daily." },
+          { name: "COUSIN REUNION CREW", bio: "Zero serious plans, maximum noise until midnight." },
+          { name: "PARCEL DELIVERY SQUAD", bio: "Every relative asked 'did you bring anything for me?'" }
+        ],
+        situationship: [
+          { name: "AUNTY INTERROGATION VICTIM", bio: "Answering 'when are you coming back?' from every angle." },
+          { name: "CHORE TAXPAYER", bio: "Paying rent in dishes, sweeping, and errands." },
+          { name: "WIFI & FOOD NEGOTIATOR", bio: "Surviving strictly on leftovers and hotspot begging." }
+        ]
+      }
     };
 
     const HALL_CHIPS = [
@@ -1167,6 +1199,13 @@
       "Lady Babade Adelami Hall",
       "Olutoyin Olakunrin Hall",
       "Atiku Hall"
+    ];
+
+    const HOME_ROUTE_CHIPS = [
+      "Owo → Lagos",
+      "Owo → Abuja",
+      "Owo → Ibadan",
+      "Family House / Home Front"
     ];
 
     const CAMPUS_PLOT_CHIPS = [
@@ -1179,23 +1218,37 @@
 
     const HOME_PLOT_CHIPS = [
       "Owo park fare negotiations at dawn",
-      "Bag weight: lies • Zip almost burst",
-      "Aunty interrogation started at the gate",
-      "Arrived home: tired but spiritually glowing"
+      "Sent on three errands before unpacking",
+      "Sibling opened my bag before I sat down",
+      "Survived family gist without catching strays"
     ];
 
-    const EXPENSE_CHIPS = [
+    const CAMPUS_EXPENSE_CHIPS = [
       "Cafeteria & late-night data swallowing my allowance whole",
       "Detty December plans vs. actual account balance",
       "Exam clearance stress & last-minute printing",
       "Emergency transport & sudden handout fees"
     ];
 
-    const SITUATION_CHIPS = [
-      "Became an unpaid detective with zero salary",
+    const HOME_EXPENSE_CHIPS = [
+      "Travel fare + snacks disappearing before arrival",
+      "Buying treats for siblings who still complain",
+      "Holiday data & delivery cravings hitting harder at home",
+      "Emergency outings with zero budget"
+    ];
+
+    const CAMPUS_SITUATION_CHIPS = [
       "Received mixed signals in 4K HD",
+      "Became an unpaid detective with zero salary",
       "Paid emotional tax without receiving dividends",
       "Was someone's temporary peace of mind"
+    ];
+
+    const HOME_SITUATION_CHIPS = [
+      "Asked 'how school is going' in every room",
+      "Blamed for something I didn't even touch",
+      "Stealing peace in my room while everyone is loud",
+      "Promised rest at home, got a to-do list instead"
     ];
 
     let currentMode = "campus";
@@ -1203,7 +1256,9 @@
     let customCollegeMode = false;
     let customSchoolMode = false;
     let customHallMode = false;
-    let situationshipPicked = false;
+    let situationshipPicked = true;
+    let hasReachedCard = false;
+    let claimInFlight = false;
     let latestStats = {
       supported: true,
       hasPresetHalls: true,
@@ -1212,12 +1267,27 @@
       personas: {}
     };
 
+    function getPersonaPool() {
+      const type = document.getElementById("receiptType").value;
+      const modeGroup = PERSONAS[currentMode] || PERSONAS.campus;
+      return modeGroup[type] || modeGroup.personal;
+    }
+
+    function showSocialToast(msg) {
+      const el = document.getElementById("socialToast");
+      if (!el) return;
+      el.textContent = msg;
+      el.hidden = false;
+    }
+
     function focusGenerator() {
       document.getElementById("generatorPanel").scrollIntoView({ behavior: "smooth" });
     }
 
     function scrollToCard() {
+      hasReachedCard = true;
       document.getElementById("cardPreviewSection").scrollIntoView({ behavior: "smooth" });
+      claimNumberedIdOnce();
     }
 
     function scrollToHallWars() {
@@ -1247,6 +1317,9 @@
     }
 
     function buildReceiptHeaderStore(campus) {
+      if (currentMode === "home") {
+        return "2026 HOLIDAY & HOME DISPATCH";
+      }
       if (campus === ACHIEVERS_CAMPUS_VALUE || campus.includes("ACHIEVERS")) {
         return "ACHIEVERS STUDENT MART • OWO";
       }
@@ -1288,9 +1361,15 @@
     function updateHallFieldUI() {
       const hallInp = document.getElementById("hall");
       const chipsContainer = document.getElementById("hallChips");
-      const showAchieversChips = isAchieversCampus();
 
-      if (showAchieversChips) {
+      if (currentMode === "home") {
+        hallInp.placeholder = "Pick or type your home route / spot (optional)";
+        chipsContainer.hidden = false;
+        renderHomeRouteChips();
+        return;
+      }
+
+      if (isAchieversCampus()) {
         hallInp.placeholder = "Select or type your hall / hostel (optional)";
         chipsContainer.hidden = false;
         renderHallChips();
@@ -1308,32 +1387,74 @@
 
       const schoolLabel = document.getElementById("schoolLabel");
       const hallLabel = document.getElementById("hallLabel");
-      const bailoutInput = document.getElementById("bailout");
+      const highlightLabel = document.getElementById("highlightLabel");
+      const chargeLabel = document.getElementById("chargeLabel");
+      const situationLabel = document.getElementById("situationshipLabel");
+      const bailoutLabel = document.getElementById("bailoutLabel");
+      const row1Label = document.getElementById("row1Label");
+      const row2Label = document.getElementById("row2Label");
+      const row3Label = document.getElementById("row3Label");
+      const row4Label = document.getElementById("row4Label");
+      const row5Label = document.getElementById("row5Label");
+      const idMetaPlotLabel = document.getElementById("idMetaPlotLabel");
+
+      const nameInp = document.getElementById("nameInput");
+      const hallInp = document.getElementById("hall");
+      const highlightInp = document.getElementById("highlight");
+      const chargeInp = document.getElementById("charge");
+      const sitInp = document.getElementById("situationshipLine");
+      const bailoutInp = document.getElementById("bailout");
 
       if (mode === "home") {
-        schoolLabel.textContent = "ROUTE / HOMETOWN (E.G. OWO TO LAGOS / ABUJA / IBADAN)";
-        hallLabel.textContent = "HOME / SIBLING / AUNTY WATCH (OPTIONAL)";
-        if (document.getElementById("school").value.includes("ACHIEVERS")) {
-          document.getElementById("school").value = "OWO → LAGOS / IBADAN / ABUJA";
-          customSchoolMode = true;
-          syncSchoolChipHighlight();
-          clearIncompatibleHallIfNeeded();
-          updateHallFieldUI();
-        }
-        bailoutInput.value = "Arrived home: tired but spiritually glowing.";
+        schoolLabel.textContent = "CAMPUS BASE (FOR STATS) OR HOMETOWN";
+        hallLabel.textContent = "HOME ROUTE / SIBLING WATCH (OPTIONAL)";
+        highlightLabel.textContent = "BIGGEST HOME / HOLIDAY PLOT TWIST";
+        chargeLabel.textContent = "MOST EXPENSIVE HOME / TRAVEL MOMENT";
+        situationLabel.textContent = "SIBLING / AUNTY / HOLIDAY REALITY";
+        bailoutLabel.textContent = "HOME SURVIVAL MOTTO";
+
+        row1Label.textContent = "HOME TWIST";
+        row2Label.textContent = "TRAVEL / HOME TAX";
+        row3Label.textContent = "SIBLING / AUNTY CHECK";
+        row4Label.textContent = "HOME MOTTO";
+        row5Label.textContent = "ROUTE / SPOT";
+        idMetaPlotLabel.textContent = "HOME TWIST";
+
+        nameInp.value = PERSONAS.home.personal[0].name;
+        hallInp.value = HOME_ROUTE_CHIPS[0];
+        highlightInp.value = HOME_PLOT_CHIPS[0];
+        chargeInp.value = HOME_EXPENSE_CHIPS[0];
+        sitInp.value = HOME_SITUATION_CHIPS[0];
+        bailoutInp.value = "Arrived home: tired but spiritually glowing.";
       } else {
         schoolLabel.textContent = "SCHOOL / CAMPUS";
         hallLabel.textContent = "HOSTEL / HALL OF RESIDENCE (OPTIONAL)";
-        if (document.getElementById("school").value.includes("OWO →")) {
-          document.getElementById("school").value = ACHIEVERS_CAMPUS_VALUE;
-          customSchoolMode = false;
-          syncSchoolChipHighlight();
-          updateHallFieldUI();
+        highlightLabel.textContent = "BIGGEST 2026 PLOT TWIST";
+        chargeLabel.textContent = "YOUR MOST EXPENSIVE EXPERIENCE";
+        situationLabel.textContent = "HEARTBREAK / SITUATIONSHIP / CAMPUS REALITY";
+        bailoutLabel.textContent = "2026 BAILOUT / MOTTO REMIX";
+
+        row1Label.textContent = "2026 PLOT TWIST";
+        row2Label.textContent = "EXPENSIVE EXPERIENCE";
+        row3Label.textContent = "REALITY CHECK";
+        row4Label.textContent = "MOTTO / BAILOUT";
+        row5Label.textContent = "HALL / ROUTE";
+        idMetaPlotLabel.textContent = "PLOT TWIST";
+
+        nameInp.value = PERSONAS.campus.personal[0].name;
+        if (HOME_ROUTE_CHIPS.includes(hallInp.value.trim())) {
+          hallInp.value = HALL_CHIPS[0];
         }
-        bailoutInput.value = "Knowledge: loading. Integrity: attendance sheet.";
+        highlightInp.value = CAMPUS_PLOT_CHIPS[0];
+        chargeInp.value = CAMPUS_EXPENSE_CHIPS[0];
+        sitInp.value = CAMPUS_SITUATION_CHIPS[0];
+        bailoutInp.value = "Knowledge: loading. Integrity: attendance sheet.";
       }
 
+      renderPersonaChips();
+      updateHallFieldUI();
       renderPlotChips();
+      renderStaticChipGroups();
       fetchStatsAndRender();
       updatePreview();
     }
@@ -1342,9 +1463,9 @@
       const type = document.getElementById("receiptType").value;
       const label = document.getElementById("identityPromptLabel");
       if (type === "squad") {
-        label.textContent = "WHAT SHOULD WE CALL YOUR SQUAD?";
+        label.textContent = currentMode === "home" ? "WHAT SHOULD WE CALL YOUR SIBLING / HOME CREW?" : "WHAT SHOULD WE CALL YOUR SQUAD?";
       } else if (type === "situationship") {
-        label.textContent = "WHAT SHOULD WE CALL THIS CHAPTER?";
+        label.textContent = currentMode === "home" ? "WHAT SHOULD WE CALL THIS HOME CHAPTER?" : "WHAT SHOULD WE CALL THIS CHAPTER?";
         situationshipPicked = true;
       } else {
         label.textContent = "WHAT SHOULD WE CALL YOU?";
@@ -1359,8 +1480,7 @@
     }
 
     function renderPersonaChips() {
-      const type = document.getElementById("receiptType").value;
-      const list = PERSONAS[type] || PERSONAS.personal;
+      const list = getPersonaPool();
       const container = document.getElementById("personaChips");
       const currentVal = document.getElementById("nameInput").value.trim().toUpperCase();
       container.innerHTML = "";
@@ -1482,23 +1602,24 @@
       if (btn) btn.classList.add("active");
       const inp = document.getElementById("hall");
       inp.value = "";
-      inp.placeholder = "Type your hall / hostel (optional)";
+      inp.placeholder = currentMode === "home" ? "Type your route or home spot..." : "Type your hall / hostel (optional)";
       inp.focus();
       updatePreview();
     }
 
     function handleHallInput() {
       const val = document.getElementById("hall").value.trim().toLowerCase();
-      const matched = HALL_CHIPS.some((h) => h.toLowerCase() === val);
+      const activeChips = currentMode === "home" ? HOME_ROUTE_CHIPS : HALL_CHIPS;
+      const matched = activeChips.some((h) => h.toLowerCase() === val);
       customHallMode = !matched && val.length > 0;
-      renderHallChips();
+      updateHallFieldUI();
       renderHallWarsBoard();
       updatePreview();
     }
 
     function renderHallChips() {
       const container = document.getElementById("hallChips");
-      if (!container || !isAchieversCampus()) return;
+      if (!container || !isAchieversCampus() || currentMode !== "campus") return;
       const currentVal = document.getElementById("hall").value.trim().toLowerCase();
       container.innerHTML = "";
 
@@ -1521,6 +1642,34 @@
       customChip.type = "button";
       customChip.className = "chip custom-hall-chip" + (customHallMode ? " active" : "");
       customChip.textContent = "CUSTOM HALL";
+      customChip.onclick = () => focusHallInput(customChip);
+      container.appendChild(customChip);
+    }
+
+    function renderHomeRouteChips() {
+      const container = document.getElementById("hallChips");
+      if (!container || currentMode !== "home") return;
+      const currentVal = document.getElementById("hall").value.trim().toLowerCase();
+      container.innerHTML = "";
+
+      HOME_ROUTE_CHIPS.forEach((routeName) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (!customHallMode && currentVal === routeName.toLowerCase() ? " active" : "");
+        btn.textContent = routeName;
+        btn.onclick = () => {
+          customHallMode = false;
+          document.getElementById("hall").value = routeName;
+          renderHomeRouteChips();
+          updatePreview();
+        };
+        container.appendChild(btn);
+      });
+
+      const customChip = document.createElement("button");
+      customChip.type = "button";
+      customChip.className = "chip custom-hall-chip" + (customHallMode ? " active" : "");
+      customChip.textContent = "CUSTOM ROUTE";
       customChip.onclick = () => focusHallInput(customChip);
       container.appendChild(customChip);
     }
@@ -1550,8 +1699,9 @@
 
     function renderStaticChipGroups() {
       const expContainer = document.getElementById("expenseChips");
+      const expList = currentMode === "home" ? HOME_EXPENSE_CHIPS : CAMPUS_EXPENSE_CHIPS;
       expContainer.innerHTML = "";
-      EXPENSE_CHIPS.forEach((txt) => {
+      expList.forEach((txt) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "chip";
@@ -1564,8 +1714,9 @@
       });
 
       const sitContainer = document.getElementById("situationChips");
+      const sitList = currentMode === "home" ? HOME_SITUATION_CHIPS : CAMPUS_SITUATION_CHIPS;
       sitContainer.innerHTML = "";
-      SITUATION_CHIPS.forEach((txt) => {
+      sitList.forEach((txt) => {
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "chip";
@@ -1580,7 +1731,14 @@
     }
 
     function getPersonaBio(name) {
-      const all = [...PERSONAS.personal, ...PERSONAS.squad, ...PERSONAS.situationship];
+      const all = [
+        ...PERSONAS.campus.personal,
+        ...PERSONAS.campus.squad,
+        ...PERSONAS.campus.situationship,
+        ...PERSONAS.home.personal,
+        ...PERSONAS.home.squad,
+        ...PERSONAS.home.situationship
+      ];
       const match = all.find((p) => p.name.toLowerCase() === name.toLowerCase());
       return match ? match.bio : "Writing their own 2026 syllabus—no notes shared.";
     }
@@ -1630,9 +1788,28 @@
         title: chosen.title,
         body: chosen.body,
         sideNote: hasSituationship
-          ? `Side note: ${persona} also lost an argument with their feelings.`
+          ? `Side note: ${persona} also had a whole subplot unfold.`
           : ""
       };
+    }
+
+    function updateSocialPulse() {
+      const pulseEl = document.getElementById("socialPulseText");
+      if (!pulseEl) return;
+
+      const halls = Array.isArray(latestStats?.halls) ? latestStats.halls : [];
+      const total = latestStats?.totalReceipts || 0;
+      const leader = halls[0];
+      const runnerUp = halls[1];
+
+      if (isAchieversCampus() && total > 0 && leader && leader.count > 0) {
+        const gap = runnerUp ? Math.max(0, leader.count - runnerUp.count) : leader.count;
+        pulseEl.textContent = gap > 0
+          ? `${leader.name} leads by ${gap} receipt${gap === 1 ? "" : "s"} — drop yours to shift the table.`
+          : `${leader.name} is tied at the top — next receipt breaks the tie.`;
+      } else {
+        pulseEl.textContent = "Halls are tied at 0 — first hall to drop receipts sets the pace.";
+      }
     }
 
     function updateNumberedIdUI(campus, personaName) {
@@ -1650,9 +1827,11 @@
         idCardNumberTop.textContent = formattedLabel;
         earlySquadLine.textContent = `You're #${storedId} at ${shortCampus === "ACHIEVERS" ? "Achievers" : shortCampus}. Early squad.`;
       } else {
-        receiptMeta.textContent = "ID NO: 2026/001 • FREE EDITION";
-        idCardNumberTop.textContent = "ID NO: 2026/001";
-        earlySquadLine.textContent = "Tap Download PNG or Share to claim your official numbered ID.";
+        receiptMeta.textContent = "ID NO: PENDING • FREE EDITION";
+        idCardNumberTop.textContent = "ID NO: PENDING";
+        earlySquadLine.textContent = hasReachedCard
+          ? "Claiming your numbered ID..."
+          : "Tap See My Card, Download PNG, or Drop to Status to claim your numbered ID.";
       }
 
       const total = latestStats?.totalReceipts || 0;
@@ -1672,16 +1851,22 @@
       const rawHall = document.getElementById("hall").value.trim();
       const rawSituation = document.getElementById("situationshipLine").value.trim();
 
-      const name = (rawName || "CHIEF OF MANAGE AM").toUpperCase();
+      const name = (rawName || (currentMode === "home" ? "CHIEF OF HOME ERRANDS" : "CHIEF OF MANAGE AM")).toUpperCase();
       const college = (rawCollege || (customCollegeMode ? "CUSTOM COURSE" : "COMPUTER SCIENCES")).toUpperCase();
       const campus = getNormalizedCampus();
       const receiptStore = buildReceiptHeaderStore(campus);
-      const hall = (rawHall || (currentMode === "home" ? "HOME FRONT" : "CAMPUS / OFF-CAMPUS")).toUpperCase();
+      const hall = (rawHall || (currentMode === "home" ? "FAMILY HOUSE / HOME FRONT" : "CAMPUS / OFF-CAMPUS")).toUpperCase();
       const vibe = document.getElementById("vibe").value;
-      const highlight = document.getElementById("highlight").value.trim() || "Passed the course I'd already mourned";
-      const charge = document.getElementById("charge").value.trim() || "Cafeteria & late-night data swallowing my allowance whole";
-      const situation = rawSituation || "—";
-      const bailout = document.getElementById("bailout").value.trim() || "Knowledge: loading. Integrity: attendance sheet.";
+      const defaultPlot = currentMode === "home" ? HOME_PLOT_CHIPS[0] : CAMPUS_PLOT_CHIPS[0];
+      const defaultCharge = currentMode === "home" ? HOME_EXPENSE_CHIPS[0] : CAMPUS_EXPENSE_CHIPS[0];
+      const defaultSit = currentMode === "home" ? HOME_SITUATION_CHIPS[0] : CAMPUS_SITUATION_CHIPS[0];
+
+      const highlight = document.getElementById("highlight").value.trim() || defaultPlot;
+      const charge = document.getElementById("charge").value.trim() || defaultCharge;
+      const situation = rawSituation || defaultSit;
+      const bailout = document.getElementById("bailout").value.trim() || (currentMode === "home"
+        ? "Arrived home: tired but spiritually glowing."
+        : "Knowledge: loading. Integrity: attendance sheet.");
       const friendSide = document.getElementById("friendSideInput").value.trim();
       const type = document.getElementById("receiptType").value;
       const bio = getPersonaBio(name);
@@ -1733,6 +1918,7 @@
       document.getElementById("idCardVibe").textContent = vibe;
 
       updateNumberedIdUI(campus, name);
+      updateSocialPulse();
     }
 
     function renderHallWarsBoard() {
@@ -1745,7 +1931,8 @@
         listEl.hidden = true;
         shareBtn.hidden = true;
         comingSoonEl.hidden = false;
-        subEl.textContent = "Hall Wars leaderboard is active for campuses with preset halls.";
+        subEl.textContent = "Coming soon for your campus.";
+        updateSocialPulse();
         return;
       }
 
@@ -1758,9 +1945,35 @@
         : HALL_CHIPS.map((name) => ({ name, count: 0 }));
 
       const total = latestStats?.totalReceipts || halls.reduce((acc, h) => acc + h.count, 0);
-      const maxCount = Math.max(1, ...halls.map((h) => h.count));
       const selectedHall = document.getElementById("hall").value.trim().toLowerCase();
 
+      if (total === 0) {
+        subEl.textContent = "0 receipts: nobody's claimed this yet — push your hall up first.";
+        listEl.innerHTML = "";
+        halls.forEach((item) => {
+          const isMine = selectedHall && item.name.toLowerCase() === selectedHall;
+          const row = document.createElement("div");
+          row.className = "hw-row" + (isMine ? " mine" : "");
+          row.innerHTML = `
+            <div class="hw-row-top">
+              <div>
+                <span class="hw-rank-badge">TIED</span>
+                <span>${item.name}</span>
+                ${isMine ? '<span class="hw-you-tag">YOUR HALL</span>' : ""}
+              </div>
+              <span>0</span>
+            </div>
+            <div class="hw-bar-track">
+              <div class="hw-bar-fill" style="width: 0%"></div>
+            </div>
+          `;
+          listEl.appendChild(row);
+        });
+        updateSocialPulse();
+        return;
+      }
+
+      const maxCount = Math.max(1, ...halls.map((h) => h.count));
       if (total < 20) {
         subEl.textContent = `Hall Wars is warming up (${total} receipts logged so far) — push your hall up early.`;
       } else {
@@ -1770,7 +1983,7 @@
       listEl.innerHTML = "";
       halls.forEach((item, idx) => {
         const isMine = selectedHall && item.name.toLowerCase() === selectedHall;
-        const pct = item.count > 0 ? Math.max(8, Math.round((item.count / maxCount) * 100)) : 4;
+        const pct = item.count > 0 ? Math.max(8, Math.round((item.count / maxCount) * 100)) : 0;
 
         const row = document.createElement("div");
         row.className = "hw-row" + (isMine ? " mine" : "");
@@ -1789,6 +2002,8 @@
         `;
         listEl.appendChild(row);
       });
+
+      updateSocialPulse();
     }
 
     async function fetchStatsAndRender() {
@@ -1805,9 +2020,7 @@
         if (!res.ok) throw new Error("Stats fetch failed");
         const data = await res.json();
         latestStats = data;
-      } catch (_) {
-        // Offline / API fail-safe: keep graceful fallback values
-      }
+      } catch (_) {}
       renderHallWarsBoard();
       updatePreview();
     }
@@ -1818,7 +2031,9 @@
 
       const existing = getStoredIdForCampus(campus);
       if (existing) return existing;
+      if (claimInFlight) return null;
 
+      claimInFlight = true;
       const hallVal = document.getElementById("hall").value.trim();
       const personaVal = (document.getElementById("nameInput").value.trim() || "CHIEF OF MANAGE AM").toUpperCase();
       const vibeVal = document.getElementById("vibe").value;
@@ -1842,8 +2057,9 @@
           fetchStatsAndRender();
           return data.idNumber;
         }
-      } catch (_) {
-        // Offline / API fail-safe: silently fall back to 2026/001
+      } catch (_) {}
+      finally {
+        claimInFlight = false;
       }
       return null;
     }
@@ -1860,25 +2076,33 @@
       if (idx === -1) idx = 0;
 
       const chosen = halls[idx];
-      const rankNum = idx + 1;
+      const total = latestStats?.totalReceipts || 0;
       const headline = document.getElementById("hallShareText");
-      headline.innerHTML = `<span>${chosen.name.toUpperCase()}</span> IS #${rankNum} ON HALL WARS. PUSH US TO #1.`;
+
+      if (total === 0) {
+        headline.innerHTML = `<span>${chosen.name.toUpperCase()}</span> IS IN HALL WARS (TIED AT 0). BE THE FIRST TO DROP RECEIPTS.`;
+      } else {
+        headline.innerHTML = `<span>${chosen.name.toUpperCase()}</span> IS #${idx + 1} ON HALL WARS. PUSH US TO #1.`;
+      }
 
       const shareCard = document.getElementById("hallShareCard");
       const canvas = await html2canvas(shareCard, { scale: 2, backgroundColor: "#0E0E10" });
       const link = document.createElement("a");
-      link.download = `hall-wars-rank-${rankNum}.png`;
+      link.download = `hall-wars-rank-${idx + 1}.png`;
       link.href = canvas.toDataURL("image/png");
       link.click();
     }
 
     function setCardView(view) {
+      hasReachedCard = true;
       currentCardView = view;
       document.getElementById("viewReceiptBtn").classList.toggle("active", view === "receipt");
       document.getElementById("viewIdBtn").classList.toggle("active", view === "id");
       document.getElementById("receiptCard").hidden = view !== "receipt";
       document.getElementById("studentIdCard").hidden = view !== "id";
       document.getElementById("idPreviewModeTag").textContent = view === "id" ? "STUDENT ID PASS" : "DIGITAL STATUS ID";
+      updatePreview();
+      claimNumberedIdOnce();
     }
 
     function surpriseMe() {
@@ -1887,7 +2111,7 @@
       document.getElementById("receiptType").value = pickedType;
       handleReceiptTypeChange();
 
-      const pool = PERSONAS[pickedType];
+      const pool = getPersonaPool();
       const pickedPersona = pool[Math.floor(Math.random() * pool.length)];
       document.getElementById("nameInput").value = pickedPersona.name;
       renderPersonaChips();
@@ -1895,7 +2119,11 @@
       const vibes = ["STILL STANDING", "WE MOVE", "GOD DID", "NEVER AGAIN", "SOFT LIFE LOADING"];
       document.getElementById("vibe").value = vibes[Math.floor(Math.random() * vibes.length)];
 
-      if (isAchieversCampus()) {
+      if (currentMode === "home") {
+        customHallMode = false;
+        document.getElementById("hall").value = HOME_ROUTE_CHIPS[Math.floor(Math.random() * HOME_ROUTE_CHIPS.length)];
+        renderHomeRouteChips();
+      } else if (isAchieversCampus()) {
         customHallMode = false;
         const pickedHall = HALL_CHIPS[Math.floor(Math.random() * HALL_CHIPS.length)];
         document.getElementById("hall").value = pickedHall;
@@ -1904,13 +2132,13 @@
       }
 
       const plotPool = currentMode === "home" ? HOME_PLOT_CHIPS : CAMPUS_PLOT_CHIPS;
-      document.getElementById("highlight").value = plotPool[Math.floor(Math.random() * plotPool.length)];
-      document.getElementById("charge").value = EXPENSE_CHIPS[Math.floor(Math.random() * EXPENSE_CHIPS.length)];
+      const expPool = currentMode === "home" ? HOME_EXPENSE_CHIPS : CAMPUS_EXPENSE_CHIPS;
+      const sitPool = currentMode === "home" ? HOME_SITUATION_CHIPS : CAMPUS_SITUATION_CHIPS;
 
-      if (pickedType === "situationship") {
-        situationshipPicked = true;
-        document.getElementById("situationshipLine").value = SITUATION_CHIPS[Math.floor(Math.random() * SITUATION_CHIPS.length)];
-      }
+      document.getElementById("highlight").value = plotPool[Math.floor(Math.random() * plotPool.length)];
+      document.getElementById("charge").value = expPool[Math.floor(Math.random() * expPool.length)];
+      situationshipPicked = true;
+      document.getElementById("situationshipLine").value = sitPool[Math.floor(Math.random() * sitPool.length)];
 
       updatePreview();
     }
@@ -1919,29 +2147,21 @@
       customCollegeMode = false;
       customSchoolMode = false;
       customHallMode = false;
-      situationshipPicked = false;
-      setMode("campus");
+      situationshipPicked = true;
       document.getElementById("receiptType").value = "personal";
       document.getElementById("identityPromptLabel").textContent = "WHAT SHOULD WE CALL YOU?";
-      document.getElementById("nameInput").value = "CHIEF OF MANAGE AM";
       document.getElementById("collegeInput").value = "COMPUTER SCIENCES";
       document.getElementById("school").value = ACHIEVERS_CAMPUS_VALUE;
-      document.getElementById("hall").value = "Senator Bode Olajumoke Hall";
       document.getElementById("vibe").value = "STILL STANDING";
-      document.getElementById("highlight").value = "Passed the course I'd already mourned";
-      document.getElementById("charge").value = "Cafeteria & late-night data swallowing my allowance whole";
-      document.getElementById("situationshipLine").value = "";
-      document.getElementById("bailout").value = "Knowledge: loading. Integrity: attendance sheet.";
       document.getElementById("friendSideInput").value = "";
-      renderPersonaChips();
+      document.getElementById("socialToast").hidden = true;
       syncCollegeChipHighlight();
       syncSchoolChipHighlight();
-      updateHallFieldUI();
-      fetchStatsAndRender();
-      updatePreview();
+      setMode("campus");
     }
 
     async function downloadReceipt() {
+      hasReachedCard = true;
       await claimNumberedIdOnce();
       const target = currentCardView === "id"
         ? document.getElementById("studentIdCard")
@@ -1954,7 +2174,38 @@
       link.click();
     }
 
+    async function dropToStatus() {
+      await downloadReceipt();
+      const identity = document.getElementById("previewName").textContent;
+      const hall = document.getElementById("previewHall").textContent;
+      const vibe = document.getElementById("previewVibe").textContent;
+      const statusCaption = `2026 Audit: ${identity} (${vibe}) • ${hall}. Drop yours before your hall falls behind: ${BASE_URL}`;
+
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(statusCaption);
+          showSocialToast("PNG saved + status caption copied! Paste it right onto your WhatsApp/IG status.");
+          return;
+        } catch (_) {}
+      }
+      showSocialToast("PNG saved! Grab your link at achievers-life-receipt.vercel.app for your status.");
+    }
+
+    async function copyHallCallout() {
+      const hall = document.getElementById("hall").value.trim() || HALL_CHIPS[0];
+      const msg = `${hall} needs receipts on Hall Wars right now. Drop yours here: ${BASE_URL}`;
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(msg);
+          showSocialToast(`Copied callout for ${hall}—paste it straight in your group chat.`);
+          return;
+        } catch (_) {}
+      }
+      showSocialToast(msg);
+    }
+
     async function shareReceipt() {
+      hasReachedCard = true;
       await claimNumberedIdOnce();
       const text = `My 2026 Life Receipt (${document.getElementById("previewName").textContent}) just pulled up. Make yours: ${BASE_URL}`;
       if (navigator.share) {
@@ -1965,7 +2216,7 @@
       }
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(text);
-        alert("Link and caption copied!");
+        showSocialToast("Link and caption copied!");
       }
     }
 
@@ -1985,7 +2236,7 @@
       }
       if (navigator.clipboard) {
         await navigator.clipboard.writeText(text);
-        alert("Friend challenge link copied! Paste it in your DM or group chat.");
+        showSocialToast("Friend challenge link copied! Paste it in your DM or group chat.");
       }
     }
 
