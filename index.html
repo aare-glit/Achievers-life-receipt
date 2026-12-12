@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Achievers Life Receipt — 2026 Campus Audit, Hall Wars &amp; Tea Box</title>
-  <meta name="description" content="Expose what 2026 really cost you, claim your numbered Student ID, push your hall to #1 on Hall Wars, and drop anonymous 2026 campus confessions." />
+  <meta name="description" content="Expose what 2026 really cost you, claim your numbered Student ID, push your hall on Hall Wars, and drop anonymous 2026 confessions." />
   <meta name="theme-color" content="#0E0E10" />
   <meta property="og:title" content="Your 2026 Receipts Just Pulled Up. Which Hall Is Winning?" />
   <meta property="og:description" content="Claim your numbered 2026 Student ID, check Hall Wars rankings, and drop anonymous campus tea." />
@@ -29,9 +29,7 @@
       --border-dark: #0E0E10;
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     body {
       margin: 0;
@@ -44,14 +42,9 @@
       overflow-x: hidden;
     }
 
-    a {
-      color: inherit;
-    }
+    a { color: inherit; }
 
-    .app-wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-    }
+    .app-wrap { max-width: 1080px; margin: 0 auto; }
 
     .roast-banner {
       border: 2px solid var(--lime);
@@ -69,11 +62,7 @@
       margin-bottom: 4px;
     }
 
-    .roast-banner p {
-      margin: 0;
-      font-size: 16px;
-      color: var(--ink);
-    }
+    .roast-banner p { margin: 0; font-size: 16px; color: var(--ink); }
 
     .topbar {
       border: 2px solid var(--border);
@@ -99,22 +88,11 @@
       color: var(--ink);
     }
 
-    h1 .accent {
-      color: var(--lime);
-    }
+    h1 .accent { color: var(--lime); }
 
-    .sub {
-      margin: 0 0 14px;
-      color: var(--muted);
-      font-size: 16px;
-    }
+    .sub { margin: 0 0 14px; color: var(--muted); font-size: 16px; }
 
-    .cta-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
     .btn-primary {
       background: var(--lime);
@@ -128,10 +106,7 @@
       cursor: pointer;
     }
 
-    .btn-primary:hover {
-      background: #d6ff6b;
-      border-color: #d6ff6b;
-    }
+    .btn-primary:hover { background: #d6ff6b; border-color: #d6ff6b; }
 
     .btn-secondary {
       background: var(--surface-2);
@@ -149,21 +124,10 @@
       gap: 6px;
     }
 
-    .btn-secondary:hover {
-      border-color: var(--lime);
-      color: var(--lime);
-    }
+    .btn-secondary:hover { border-color: var(--lime); color: var(--lime); }
 
-    .btn-common-room {
-      border-color: var(--lime);
-      color: var(--lime);
-      background: #171D0E;
-    }
-
-    .btn-common-room:hover {
-      background: var(--lime);
-      color: var(--lime-ink);
-    }
+    .btn-common-room { border-color: var(--lime); color: var(--lime); background: #171D0E; }
+    .btn-common-room:hover { background: var(--lime); color: var(--lime-ink); }
 
     .social-pulse-bar {
       margin-top: 14px;
@@ -179,10 +143,7 @@
       color: var(--muted);
     }
 
-    .social-pulse-bar b {
-      color: var(--lime);
-      text-transform: uppercase;
-    }
+    .social-pulse-bar b { color: var(--lime); text-transform: uppercase; }
 
     .warning-banner {
       border: 2px solid var(--danger);
@@ -200,10 +161,7 @@
       margin-bottom: 4px;
     }
 
-    .warning-copy {
-      margin: 0;
-      font-size: 16px;
-    }
+    .warning-copy { margin: 0; font-size: 16px; }
 
     .safety-note {
       font-size: 14px;
@@ -213,9 +171,7 @@
       margin: 0 0 18px;
     }
 
-    .safety-note strong {
-      color: var(--ink);
-    }
+    .safety-note strong { color: var(--ink); }
 
     .grid {
       display: grid;
@@ -224,17 +180,9 @@
       align-items: start;
     }
 
-    @media (max-width: 880px) {
-      .grid {
-        grid-template-columns: 1fr;
-      }
-    }
+    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
 
-    .panel {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      padding: 18px;
-    }
+    .panel { background: var(--surface); border: 2px solid var(--border); padding: 18px; }
 
     .mode-switch {
       display: grid;
@@ -255,10 +203,7 @@
       cursor: pointer;
     }
 
-    .mode-btn.active {
-      background: var(--lime);
-      color: var(--lime-ink);
-    }
+    .mode-btn.active { background: var(--lime); color: var(--lime-ink); }
 
     .anon-bar {
       display: flex;
@@ -272,22 +217,11 @@
       font-size: 13px;
     }
 
-    .anon-bar.active {
-      border-color: var(--lime);
-      background: #171B10;
-    }
+    .anon-bar.active { border-color: var(--lime); background: #171B10; }
+    .anon-bar span { color: var(--muted); }
+    .anon-bar.active span { color: var(--ink); }
 
-    .anon-bar span {
-      color: var(--muted);
-    }
-
-    .anon-bar.active span {
-      color: var(--ink);
-    }
-
-    .field {
-      margin-bottom: 16px;
-    }
+    .field { margin-bottom: 16px; }
 
     label {
       display: block;
@@ -299,9 +233,7 @@
       color: var(--ink);
     }
 
-    input[type="text"],
-    textarea,
-    select {
+    input[type="text"], textarea, select {
       width: 100%;
       padding: 11px 12px;
       border: 2px solid var(--border);
@@ -313,25 +245,10 @@
       resize: vertical;
     }
 
-    input[type="text"]::placeholder,
-    textarea::placeholder {
-      color: var(--muted);
-      opacity: 0.85;
-    }
+    input[type="text"]::placeholder, textarea::placeholder { color: var(--muted); opacity: 0.85; }
+    input[type="text"]:focus, textarea:focus, select:focus { outline: none; border-color: var(--lime); }
 
-    input[type="text"]:focus,
-    textarea:focus,
-    select:focus {
-      outline: none;
-      border-color: var(--lime);
-    }
-
-    .chips {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 8px;
-    }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
 
     .chip {
       border: 1.5px solid var(--border);
@@ -346,15 +263,8 @@
       text-align: left;
     }
 
-    .chip:hover {
-      border-color: var(--lime);
-    }
-
-    .chip.active {
-      background: var(--lime);
-      color: var(--lime-ink);
-      border-color: var(--lime);
-    }
+    .chip:hover { border-color: var(--lime); }
+    .chip.active { background: var(--lime); color: var(--lime-ink); border-color: var(--lime); }
 
     .id-card-preview {
       margin-top: 10px;
@@ -377,42 +287,14 @@
       margin-bottom: 8px;
     }
 
-    .id-role {
-      font-size: 16px;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin-bottom: 4px;
-      color: var(--ink);
-    }
+    .id-role { font-size: 16px; font-weight: 800; text-transform: uppercase; margin-bottom: 4px; color: var(--ink); }
+    .id-bio { font-size: 14px; color: var(--muted); }
 
-    .id-bio {
-      font-size: 14px;
-      color: var(--muted);
-    }
+    .preview-shell { display: flex; flex-direction: column; gap: 14px; position: sticky; top: 14px; }
+    @media (max-width: 880px) { .preview-shell { position: static; } }
 
-    .preview-shell {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      position: sticky;
-      top: 14px;
-    }
-
-    @media (max-width: 880px) {
-      .preview-shell {
-        position: static;
-      }
-    }
-
-    .view-toggle-bar {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-
-    .view-toggle-bar .mode-btn {
-      border: 2px solid var(--border);
-    }
+    .view-toggle-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .view-toggle-bar .mode-btn { border: 2px solid var(--border); }
 
     .status-strip {
       border: 2px solid var(--lime);
@@ -423,16 +305,8 @@
       gap: 4px;
     }
 
-    .status-rank-line {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--lime);
-    }
-
-    .status-rarity-line {
-      font-size: 15px;
-      color: var(--ink);
-    }
+    .status-rank-line { font-size: 15px; font-weight: 800; color: var(--lime); }
+    .status-rarity-line { font-size: 14px; color: var(--ink); }
 
     .receipt {
       background: var(--paper);
@@ -449,28 +323,9 @@
       margin-bottom: 12px;
     }
 
-    .receipt-store {
-      display: block;
-      font-size: 17px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--ink-dark);
-    }
-
-    .receipt-meta {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted-dark);
-      margin-top: 2px;
-    }
-
-    .receipt-sub {
-      font-size: 14px;
-      margin-top: 8px;
-      text-transform: uppercase;
-      color: var(--ink-dark);
-    }
+    .receipt-store { display: block; font-size: 17px; font-weight: 800; text-transform: uppercase; color: var(--ink-dark); }
+    .receipt-meta { display: block; font-size: 13px; font-weight: 700; color: var(--muted-dark); margin-top: 2px; }
+    .receipt-sub { font-size: 14px; margin-top: 8px; text-transform: uppercase; color: var(--ink-dark); }
 
     .receipt-row {
       display: flex;
@@ -481,19 +336,8 @@
       font-size: 15px;
     }
 
-    .receipt-row span:first-child {
-      color: var(--muted-dark);
-      text-transform: uppercase;
-      font-size: 12px;
-      flex: 0 0 38%;
-    }
-
-    .receipt-row b {
-      text-align: right;
-      flex: 1;
-      color: var(--ink-dark);
-      word-break: break-word;
-    }
+    .receipt-row span:first-child { color: var(--muted-dark); text-transform: uppercase; font-size: 12px; flex: 0 0 38%; }
+    .receipt-row b { text-align: right; flex: 1; color: var(--ink-dark); word-break: break-word; }
 
     .collab-box {
       margin-top: 10px;
@@ -505,11 +349,7 @@
       color: var(--ink-dark);
     }
 
-    .collab-box strong {
-      display: block;
-      text-transform: uppercase;
-      margin-bottom: 3px;
-    }
+    .collab-box strong { display: block; text-transform: uppercase; margin-bottom: 3px; }
 
     .receipt-total {
       display: flex;
@@ -537,18 +377,8 @@
       letter-spacing: 0.06em;
     }
 
-    .verdict-box h4 {
-      margin: 4px 0 6px;
-      font-size: 16px;
-      text-transform: uppercase;
-      color: var(--ink-dark);
-    }
-
-    .verdict-box p {
-      margin: 0;
-      font-size: 15px;
-      color: var(--ink-dark);
-    }
+    .verdict-box h4 { margin: 4px 0 6px; font-size: 16px; text-transform: uppercase; color: var(--ink-dark); }
+    .verdict-box p { margin: 0; font-size: 15px; color: var(--ink-dark); }
 
     .verdict-side-note {
       margin-top: 8px !important;
@@ -566,15 +396,8 @@
       font-size: 14px;
     }
 
-    .prompt-box a {
-      color: var(--ink-dark);
-      font-weight: 800;
-    }
-
-    .prompt-box strong {
-      display: block;
-      margin-bottom: 4px;
-    }
+    .prompt-box a { color: var(--ink-dark); font-weight: 800; }
+    .prompt-box strong { display: block; margin-bottom: 4px; }
 
     .receipt-foot {
       text-align: center;
@@ -585,13 +408,7 @@
       padding-top: 10px;
     }
 
-    .card-domain-stamp {
-      display: block;
-      margin-top: 6px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      color: var(--ink-dark);
-    }
+    .card-domain-stamp { display: block; margin-top: 6px; font-weight: 800; letter-spacing: 0.04em; color: var(--ink-dark); }
 
     .student-id-card {
       background: #121215;
@@ -614,19 +431,8 @@
       margin-bottom: 14px;
     }
 
-    .id-badge-subrow {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .id-header-flex {
-      display: flex;
-      gap: 14px;
-      align-items: center;
-      margin-bottom: 14px;
-    }
+    .id-badge-subrow { display: flex; justify-content: space-between; color: var(--muted); font-size: 12px; }
+    .id-header-flex { display: flex; gap: 14px; align-items: center; margin-bottom: 14px; }
 
     .id-avatar-box {
       width: 60px;
@@ -643,19 +449,8 @@
       letter-spacing: 0.04em;
     }
 
-    .id-main-title {
-      font-size: 20px;
-      font-weight: 800;
-      text-transform: uppercase;
-      margin: 0 0 4px;
-      color: var(--ink);
-    }
-
-    .id-tagline {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 0;
-    }
+    .id-main-title { font-size: 20px; font-weight: 800; text-transform: uppercase; margin: 0 0 4px; color: var(--ink); }
+    .id-tagline { font-size: 14px; color: var(--muted); margin: 0; }
 
     .id-meta-grid {
       display: grid;
@@ -666,12 +461,7 @@
       padding-top: 12px;
     }
 
-    .id-meta-grid span {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      text-transform: uppercase;
-    }
+    .id-meta-grid span { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; }
 
     .id-barcode-strip {
       margin-top: 14px;
@@ -702,29 +492,11 @@
       );
     }
 
-    .id-domain-stamp {
-      color: var(--lime);
-      font-weight: 700;
-      letter-spacing: 0.03em;
-    }
+    .id-domain-stamp { color: var(--lime); font-weight: 700; letter-spacing: 0.03em; }
 
-    .export-panel {
-      background: var(--surface);
-      border: 2px solid var(--border);
-      padding: 14px;
-    }
-
-    .export-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .note {
-      font-size: 14px;
-      color: var(--muted);
-      margin: 10px 0 0;
-    }
+    .export-panel { background: var(--surface); border: 2px solid var(--border); padding: 14px; }
+    .export-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .note { font-size: 14px; color: var(--muted); margin: 10px 0 0; }
 
     .social-toast {
       margin-top: 10px;
@@ -735,9 +507,7 @@
       font-size: 13px;
     }
 
-    /* HALL WARS & TEA BOX SECTIONS */
-    .hall-wars-section,
-    .tea-box-section {
+    .hall-wars-section, .tea-box-section {
       margin-top: 24px;
       background: var(--surface);
       border: 2px solid var(--border);
@@ -753,37 +523,13 @@
       margin-bottom: 14px;
     }
 
-    .hw-title {
-      margin: 0 0 4px;
-      font-size: 22px;
-      font-weight: 800;
-      text-transform: uppercase;
-      color: var(--lime);
-    }
+    .hw-title { margin: 0 0 4px; font-size: 22px; font-weight: 800; text-transform: uppercase; color: var(--lime); }
+    .hw-sub { margin: 0; font-size: 15px; color: var(--muted); }
 
-    .hw-sub {
-      margin: 0;
-      font-size: 16px;
-      color: var(--muted);
-    }
+    .hw-list { display: flex; flex-direction: column; gap: 12px; margin: 16px 0; }
 
-    .hw-list {
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      margin: 16px 0;
-    }
-
-    .hw-row {
-      border: 1.5px solid var(--border);
-      background: var(--bg);
-      padding: 12px 14px;
-    }
-
-    .hw-row.mine {
-      border-color: var(--lime);
-      background: #171B10;
-    }
+    .hw-row { border: 1.5px solid var(--border); background: var(--bg); padding: 12px 14px; }
+    .hw-row.mine { border-color: var(--lime); background: #171B10; }
 
     .hw-row-top {
       display: flex;
@@ -795,10 +541,7 @@
       font-weight: 800;
     }
 
-    .hw-rank-badge {
-      color: var(--lime);
-      margin-right: 6px;
-    }
+    .hw-rank-badge { color: var(--lime); margin-right: 6px; }
 
     .hw-you-tag {
       display: inline-block;
@@ -818,36 +561,24 @@
       overflow: hidden;
     }
 
-    .hw-bar-fill {
-      height: 100%;
-      background: var(--lime);
-      width: 0%;
-      transition: width 0.6s ease;
+    .hw-bar-fill { height: 100%; background: var(--lime); width: 0%; transition: width 0.6s ease; }
+
+    .ref-box {
+      margin-top: 16px;
+      padding: 12px 14px;
+      border: 1.5px dashed var(--border);
+      background: var(--bg);
+      font-size: 14px;
     }
 
-    .tea-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 18px;
-    }
+    .ref-list { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .ref-pill { border: 1px solid var(--border); padding: 4px 8px; font-size: 12px; color: var(--lime); }
 
-    .tea-controls {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
+    .tea-form { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+    .tea-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .tea-controls select { flex: 1 1 200px; }
 
-    .tea-controls select {
-      flex: 1 1 200px;
-    }
-
-    .tea-feed {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 12px;
-    }
+    .tea-feed { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
 
     .tea-card {
       border: 1.5px solid var(--border);
@@ -869,17 +600,31 @@
       text-transform: uppercase;
     }
 
-    .tea-card-text {
-      margin: 0;
-      font-size: 15px;
-      color: var(--ink);
+    .tea-card-text { margin: 0; font-size: 15px; color: var(--ink); }
+    .tea-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: space-between; align-items: center; }
+
+    .report-link {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11px;
+      text-transform: uppercase;
+      cursor: pointer;
+      padding: 4px;
     }
 
-    @media (prefers-reduced-motion: reduce) {
-      .hw-bar-fill {
-        transition: none;
-      }
+    .report-link:hover { color: var(--danger); }
+
+    .site-footer {
+      margin-top: 28px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
     }
+
+    @media (prefers-reduced-motion: reduce) { .hw-bar-fill { transition: none; } }
 
     .hall-share-card {
       position: fixed;
@@ -911,9 +656,7 @@
       color: #F6F1E7;
     }
 
-    .hall-share-headline span {
-      color: #C6FF3D;
-    }
+    .hall-share-headline span { color: #C6FF3D; }
 
     .hall-share-foot {
       border-top: 2px dashed #2B2B32;
@@ -932,14 +675,14 @@
     </div>
 
     <header class="topbar">
-      <div class="eyebrow">2026 Year-End Audit • After-Class &amp; Campus Underground</div>
+      <div class="eyebrow">2026 Year-End Audit • After-Class &amp; Campus Underground • Built by Aare</div>
       <h1>Your 2026 Receipts Just Pulled Up. <span class="accent">What Did It Cost You?</span></h1>
       <p class="sub">
-        Less boring forms, more campus identity. Claim your numbered ID, push your hall on Hall Wars, and drop anonymous 2026 confessions.
+        Claim your numbered ID, push your hall on Hall Wars, check your 70–75% exam attendance vibes, and drop anonymous 2026 confessions.
       </p>
       <div class="cta-row">
         <button type="button" class="btn-primary" onclick="focusGenerator()">Expose My 2026 Receipt</button>
-        <button type="button" class="btn-secondary" onclick="scrollToCard()">See My Card ↓</button>
+        <button type="button" class="btn-secondary" onclick="scrollToCard()">See Card Preview ↓</button>
         <button type="button" class="btn-secondary" onclick="scrollToHallWars()">See Hall Wars ↓</button>
         <button type="button" class="btn-secondary" onclick="scrollToTeaBox()">Anonymous Tea Box ↓</button>
         <a class="btn-secondary btn-common-room" href="https://whatsapp.com/channel/0029VbE14hl90x2sZAIVCb3k" target="_blank" rel="noopener noreferrer">
@@ -948,20 +691,20 @@
       </div>
 
       <div class="social-pulse-bar" id="socialPulseBar">
-        <span><b>LIVE FEED:</b> <span id="socialPulseText">Halls are tied at 0 — first hall to drop receipts sets the pace.</span></span>
-        <button type="button" class="chip" onclick="copyHallCallout()">COPY HALL CALLOUT</button>
+        <span><b>LIVE FEED:</b> <span id="socialPulseText">Waiting for submitted receipts to unlock Hall Wars.</span></span>
+        <button type="button" class="chip" onclick="copyHallChallenge()">CHALLENGE MY HALL</button>
       </div>
     </header>
 
     <div class="warning-banner" role="alert">
       <div class="warning-title">Warning: Financial, Academic &amp; Situationship Receipts May Be Exposed</div>
       <p class="warning-copy">
-        Your 70% attendance luck, smuggled indomie, park fare negotiations, and mixed-signal archives are about to be audited.
+        Your 70–75% exam attendance luck, cafeteria bills, late-night data, and mixed-signal archives are about to be audited.
       </p>
     </div>
 
     <p class="safety-note">
-      <strong>Keep it fun, keep it kind—no real names or lecturer roasting.</strong> Keep the banter on campus life, halls, vibes, and your own receipts.
+      <strong>Rules:</strong> Keep it fun and kind—no real names, no lecturer roasting, no chapel jokes, and no real-money payouts. Confessions auto-delete after 7 days.
     </p>
 
     <main class="grid">
@@ -1001,32 +744,40 @@
         </div>
 
         <div class="field" id="collegeField">
-          <label id="collegeLabel" for="collegeInput">COLLEGE / COURSE</label>
+          <label id="collegeLabel" for="collegeInput">DEPARTMENT / COURSE</label>
           <input type="text" id="collegeInput" maxlength="36" value="COMPUTER SCIENCES" placeholder="Type your course or department..." oninput="handleCollegeInput()" />
-          <div class="chips" id="collegeChips">
-            <button type="button" class="chip active" data-val="COMPUTER SCIENCES" onclick="setCollege('COMPUTER SCIENCES', this)">COMPUTER SCIENCES</button>
-            <button type="button" class="chip" data-val="ENGINEERING" onclick="setCollege('ENGINEERING', this)">ENGINEERING</button>
-            <button type="button" class="chip" data-val="MBBS" onclick="setCollege('MBBS', this)">MBBS (WHITE COAT)</button>
-            <button type="button" class="chip" data-val="NURSING SCIENCE" onclick="setCollege('NURSING SCIENCE', this)">NURSING SCIENCE</button>
-            <button type="button" class="chip" data-val="SOCIAL SCIENCES" onclick="setCollege('SOCIAL SCIENCES', this)">SOCIAL SCIENCES</button>
-            <button type="button" class="chip" data-custom="true" onclick="focusCollegeInput(this)">CUSTOM COURSE</button>
-          </div>
+          <div class="chips" id="collegeChips"></div>
         </div>
 
         <div class="field" id="schoolField">
           <label id="schoolLabel" for="school">SCHOOL / CAMPUS</label>
           <input type="text" id="school" maxlength="40" value="ACHIEVERS UNIVERSITY • OWO" placeholder="Type custom university / school..." oninput="handleSchoolInput()" />
-          <div class="chips" id="schoolChips">
-            <button type="button" class="chip active" data-val="ACHIEVERS UNIVERSITY • OWO" onclick="setSchoolPreset('ACHIEVERS UNIVERSITY • OWO', this)">ACHIEVERS UNI</button>
-            <button type="button" class="chip" data-val="AAUA • AKUNGBA" onclick="setSchoolPreset('AAUA • AKUNGBA', this)">AAUA</button>
-            <button type="button" class="chip" data-custom="true" onclick="focusSchoolInput(this)">CUSTOM SCHOOL</button>
-          </div>
+          <div class="chips" id="schoolChips"></div>
         </div>
 
         <div class="field" id="hallField">
-          <label id="hallLabel" for="hall">HOSTEL / HALL OF RESIDENCE (STILL COUNTS FOR HALL WARS)</label>
+          <label id="hallLabel" for="hall">HALL OF RESIDENCE (COUNTS FOR HALL WARS)</label>
           <input type="text" id="hall" maxlength="40" value="Senator Bode Olajumoke Hall" placeholder="Type your hall / hostel (optional)" oninput="handleHallInput()" />
           <div class="chips" id="hallChips"></div>
+        </div>
+
+        <div class="field">
+          <label for="attendanceSelect">ATTENDANCE HUMOR (70–75% EXAM RULE)</label>
+          <select id="attendanceSelect" onchange="updatePreview()">
+            <option value="SAFE" selected>78%+ — SAFE (Actually showed up to sign)</option>
+            <option value="BORDERLINE">71–74% — BORDERLINE (Hovering right around 70–75%)</option>
+            <option value="DANGER">Below 70% — DANGER (Negotiating with destiny &amp; flashcards)</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="archetypeSelect">2026 ARCHETYPE</label>
+          <select id="archetypeSelect" onchange="updatePreview()">
+            <option value="THE 70% ATTENDANCE SPECIALIST" selected>THE 70% ATTENDANCE SPECIALIST</option>
+            <option value="THE GROUP PROJECT CARRIER">THE GROUP PROJECT CARRIER</option>
+            <option value="THE CAFETERIA & DATA STRATEGIST">THE CAFETERIA &amp; DATA STRATEGIST</option>
+            <option value="THE CALM SURVIVOR">THE CALM SURVIVOR</option>
+          </select>
         </div>
 
         <div class="field">
@@ -1060,11 +811,11 @@
 
         <div class="field" id="bailoutField">
           <label id="bailoutLabel" for="bailout">2026 BAILOUT / MOTTO REMIX</label>
-          <textarea id="bailout" rows="2" maxlength="80" oninput="updatePreview()">Knowledge: loading. Integrity: attendance sheet.</textarea>
+          <textarea id="bailout" rows="2" maxlength="80" oninput="updatePreview()">70–75% attendance target: prayed for, tracked, barely negotiated.</textarea>
         </div>
 
         <div class="field" id="friendSideField">
-          <label for="friendSideInput">FRIEND / SIBLING / COLLAB SIDE (OPTIONAL FOR SQUAD OR ROAST)</label>
+          <label for="friendSideInput">FRIEND / SIBLING / COLLAB SIDE (OPTIONAL)</label>
           <textarea id="friendSideInput" rows="2" maxlength="90" placeholder="Add a friend's reply, sibling clapback, or your side of a challenge..." oninput="updatePreview()"></textarea>
         </div>
       </section>
@@ -1076,20 +827,28 @@
         </div>
 
         <div class="status-strip" id="statusStrip">
-          <div class="status-rank-line" id="earlySquadLine">Viewing your card claims your numbered ID when connected.</div>
-          <div class="status-rarity-line" id="personaRarityLine">Be one of the first</div>
+          <div class="status-rank-line" id="earlySquadLine">Submit your receipt below to claim a numbered ID &amp; count toward Hall Wars.</div>
+          <div class="status-rarity-line" id="personaRarityLine">Free Mode active • Unique submissions only</div>
         </div>
 
         <article class="receipt" id="receiptCard">
           <div class="receipt-head">
             <span class="receipt-store" id="receiptStore">ACHIEVERS STUDENT MART • OWO</span>
-            <span class="receipt-meta" id="receiptMeta">ID NO: PENDING • FREE EDITION</span>
+            <span class="receipt-meta" id="receiptMeta">ID NO: UNSUBMITTED • FREE MODE</span>
             <div class="receipt-sub">
               IDENTITY: <b id="previewName">CHIEF OF MANAGE AM</b><br />
               CAMPUS: <span id="previewSchool">ACHIEVERS UNIVERSITY • OWO</span>
             </div>
           </div>
 
+          <div class="receipt-row">
+            <span>ARCHETYPE</span>
+            <b id="previewArchetype">THE 70% ATTENDANCE SPECIALIST</b>
+          </div>
+          <div class="receipt-row">
+            <span>EXAM ELIGIBILITY</span>
+            <b id="previewEligibility">SAFE (78%+ ATTENDANCE)</b>
+          </div>
           <div class="receipt-row">
             <span id="row1Label">2026 PLOT TWIST</span>
             <b id="previewHighlight">Passed the course I'd already mourned</b>
@@ -1104,7 +863,7 @@
           </div>
           <div class="receipt-row">
             <span id="row4Label">MOTTO / BAILOUT</span>
-            <b id="previewBailout">Knowledge: loading. Integrity: attendance sheet.</b>
+            <b id="previewBailout">70–75% attendance target: prayed for, tracked, barely negotiated.</b>
           </div>
           <div class="receipt-row">
             <span id="row5Label">HALL / ROUTE</span>
@@ -1125,7 +884,7 @@
             <div class="verdict-label">* THE AUDIT COMMITTEE HAS SPOKEN</div>
             <h4 id="verdictTitle">THE SURVIVOR WITH RECEIPTS.</h4>
             <p id="verdictBody">
-              CHIEF OF MANAGE AM took a few hits, but still managed to make it through. The committee approves cautious celebration and a serious look at that spending.
+              CHIEF OF MANAGE AM took a few hits, but still managed to make it through.
             </p>
             <p class="verdict-side-note" id="verdictSideNote" hidden></p>
           </div>
@@ -1136,15 +895,14 @@
           </div>
 
           <div class="receipt-foot">
-            Ignorance is not an excuse—keep your receipts anyway.<br />
-            ACHIEVERS LIFE RECEIPT • NO LECTURER ROASTING
+            BUILT BY AARE • NO LECTURER ROASTING • NO CHAPEL JOKES
             <span class="card-domain-stamp">make yours: achievers-life-receipt.vercel.app</span>
           </div>
         </article>
 
         <article class="student-id-card" id="studentIdCard" hidden>
           <div class="id-badge-top">
-            <span id="idCardNumberTop">ID NO: PENDING</span>
+            <span id="idCardNumberTop">ID NO: UNSUBMITTED</span>
             <div class="id-badge-subrow">
               <span id="idAuditTier">AUDIT LVL: SURVIVOR</span>
               <span id="idCardVibe">STILL STANDING</span>
@@ -1161,20 +919,20 @@
 
           <div class="id-meta-grid">
             <div>
-              <span id="idMetaCampusLabel">CAMPUS</span>
+              <span>CAMPUS</span>
               <strong id="idCardSchool">ACHIEVERS UNIVERSITY • OWO</strong>
             </div>
             <div>
-              <span id="idMetaCollegeLabel">COLLEGE / COURSE</span>
-              <strong id="idCardCollege">COMPUTER SCIENCES</strong>
+              <span>ARCHETYPE</span>
+              <strong id="idCardArchetype">THE 70% ATTENDANCE SPECIALIST</strong>
             </div>
             <div>
-              <span id="idMetaPlotLabel">PLOT TWIST</span>
-              <strong id="idCardPlot">Passed the course I'd already mourned</strong>
+              <span>EXAM ELIGIBILITY</span>
+              <strong id="idCardEligibility">SAFE</strong>
             </div>
             <div>
-              <span>VALID UNTIL</span>
-              <strong>NEXT SEMESTER</strong>
+              <span>CREDIT</span>
+              <strong>BUILT BY AARE</strong>
             </div>
           </div>
 
@@ -1186,36 +944,44 @@
 
         <div class="export-panel">
           <div class="export-row">
-            <button type="button" class="btn-primary" onclick="downloadReceipt()">DOWNLOAD PNG ↓</button>
-            <button type="button" class="btn-secondary" onclick="dropToStatus()">DROP TO STATUS + CAPTION</button>
-            <button type="button" class="btn-secondary" onclick="shareRoastInvite()">INVITE FRIEND TO FILL THEIRS</button>
+            <button type="button" class="btn-primary" id="submitReceiptBtn" onclick="submitReceipt()">LOCK &amp; CLAIM RECEIPT</button>
+            <button type="button" class="btn-secondary" onclick="downloadReceipt()">DOWNLOAD PNG ↓</button>
+            <button type="button" class="btn-secondary" onclick="shareWordleReceipt()">EMOJI SHARE + HALL CHALLENGE</button>
+            <button type="button" class="btn-secondary" onclick="shareRoastInvite()">INVITE FRIEND</button>
             <button type="button" class="btn-secondary" onclick="surpriseMe()">SURPRISE ME</button>
-            <button type="button" class="btn-secondary" onclick="shareReceipt()">SHARE LINK</button>
             <button type="button" class="btn-secondary" onclick="resetForm()">RESET</button>
           </div>
           <p class="note">
-            Your numbered ID claims automatically when you view or export your card. Screenshotters and downloaders both get counted.
+            Only submitted receipts count toward Hall Wars, numbered IDs, and rep links. Downloading PNGs does not inflate counts.
           </p>
           <div class="social-toast" id="socialToast" hidden></div>
         </div>
       </aside>
     </main>
 
-    <!-- HALL WARS BOARD -->
+    <!-- HALL WARS & TOP RECRUITERS -->
     <section class="hall-wars-section" id="hallWarsSection">
       <div class="hw-header">
         <div>
-          <h2 class="hw-title">HALL WARS • LIVE STANDINGS</h2>
-          <p class="hw-sub" id="hwSubtitle">0 receipts: nobody's claimed this yet — push your hall up first.</p>
+          <h2 class="hw-title">HALL WARS &amp; HALL OF THE WEEK</h2>
+          <p class="hw-sub" id="hwSubtitle">10 receipts needed to unlock rankings.</p>
         </div>
-        <button type="button" class="btn-primary" id="shareHallRankBtn" onclick="downloadHallRankCard()">SHARE MY HALL'S RANK ↓</button>
+        <button type="button" class="btn-primary" id="shareHallRankBtn" onclick="downloadHallRankCard()">SHARE HALL RANK PNG ↓</button>
       </div>
 
       <div id="hallWarsComingSoon" hidden>
-        <p class="note">Coming soon for your campus.</p>
+        <p class="note">Config-ready for future school rollouts.</p>
       </div>
 
       <div class="hw-list" id="hallWarsList"></div>
+
+      <div class="ref-box" id="topRecruitersBox">
+        <strong>TOP RECRUITERS (?ref= LINKS)</strong>
+        <p class="note" id="repLinkHelper">Share with ?ref=atiku or your rep tag to track referrals.</p>
+        <div class="ref-list" id="topRecruitersList">
+          <span class="ref-pill">No referrals logged yet — share ?ref=atiku</span>
+        </div>
+      </div>
     </section>
 
     <!-- ANONYMOUS 2026 TEA BOX -->
@@ -1223,18 +989,18 @@
       <div class="hw-header">
         <div>
           <h2 class="hw-title">ANONYMOUS 2026 TEA BOX</h2>
-          <p class="hw-sub">Drop an anonymous 2026 confession, campus survival story, or hall take. No real names or lecturer roasting.</p>
+          <p class="hw-sub">No real names, no lecturer roasting, no chapel jokes. Posts auto-delete after 7 days.</p>
         </div>
       </div>
 
       <form class="tea-form" onsubmit="submitConfession(event)">
-        <textarea id="teaInput" rows="2" maxlength="180" placeholder="Confess your funniest 2026 campus moment anonymously (10–180 chars)..."></textarea>
+        <textarea id="teaInput" rows="2" maxlength="180" placeholder="Drop an anonymous 2026 campus confession (10–180 chars)..."></textarea>
         <div class="tea-controls">
           <select id="teaTagSelect">
             <option value="2026 CONFESSION">TAG: 2026 CONFESSION</option>
+            <option value="70–75% ATTENDANCE">TAG: 70–75% ATTENDANCE</option>
             <option value="HALL BANTER">TAG: HALL BANTER</option>
             <option value="SURVIVAL STORY">TAG: SURVIVAL STORY</option>
-            <option value="SITUATIONSHIP TEA">TAG: SITUATIONSHIP TEA</option>
           </select>
           <button type="submit" class="btn-primary">DROP ANONYMOUSLY</button>
         </div>
@@ -1243,83 +1009,89 @@
 
       <div class="tea-feed" id="teaFeed"></div>
     </section>
+
+    <footer class="site-footer">
+      BUILT BY AARE • ACHIEVERS LIFE RECEIPT 2026 • FREE MODE ACTIVE
+    </footer>
   </div>
 
-  <!-- Offscreen card rendered when user taps "SHARE MY HALL'S RANK" -->
   <div class="hall-share-card" id="hallShareCard" aria-hidden="true">
-    <div class="hall-share-eyebrow">ACHIEVERS HALL WARS • 2026 LIVE BOARD</div>
+    <div class="hall-share-eyebrow">HALL WARS • 2026 BOARD • BUILT BY AARE</div>
     <p class="hall-share-headline" id="hallShareText">
-      <span>SENATOR BODE OLAJUMOKE HALL</span> IS #1 ON HALL WARS. PUSH US TO #1.
+      <span>SENATOR BODE OLAJUMOKE HALL</span> IS LEADING HALL WARS.
     </p>
     <div class="hall-share-foot">make yours: achievers-life-receipt.vercel.app</div>
   </div>
 
   <script>
-    const BASE_URL = "https://achievers-life-receipt.vercel.app";
-    const ACHIEVERS_CAMPUS_VALUE = "ACHIEVERS UNIVERSITY • OWO";
-    const AAUA_CAMPUS_VALUE = "AAUA • AKUNGBA";
-    const STORAGE_KEY_PREFIX = "alr_numbered_id_v1_";
+    // CONFIG-DRIVEN DATA (EDIT HERE WITHOUT CHANGING APP LOGIC)
+    const CAMPUS_CONFIG = {
+      baseUrl: "https://achievers-life-receipt.vercel.app",
+      defaultCampus: "ACHIEVERS UNIVERSITY • OWO",
+      secondaryCampus: "AAUA • AKUNGBA",
+      hallWarsUnlockThreshold: 10,
+      halls: [
+        "Senator Bode Olajumoke Hall",
+        "Lady Babade Adelami Hall",
+        "Olutoyin Olakunrin Hall",
+        "Atiku Hall"
+      ],
+      departments: [
+        "COMPUTER SCIENCES",
+        "ENGINEERING",
+        "MBBS",
+        "NURSING SCIENCE",
+        "SOCIAL SCIENCES"
+      ],
+      homeRoutes: [
+        "Owo → Lagos",
+        "Owo → Abuja",
+        "Owo → Ibadan",
+        "Family House / Home Front"
+      ]
+    };
+
+    const STORAGE_KEY_PREFIX = "alr_submitted_id_v2_";
 
     const PERSONAS = {
       campus: {
         personal: [
           { name: "CHIEF OF MANAGE AM", bio: "Somehow survived everything life and school threw at them." },
-          { name: "CAMPUS CRUISE MINISTER", bio: "Gist plug, social butterfly, and unofficial campus celebrity." },
-          { name: "PROFESSOR OF SOMEHOW", bio: "Doesn't even know how things are working anymore, yet somehow keeps moving." },
-          { name: "GOD ABEG", bio: "Carried strictly by vibes, grace, and last-minute miracles." },
-          { name: "WHITE COAT SURVIVOR", bio: "Powered by midnight reading, practicals, and pure resilience." }
+          { name: "CAMPUS CRUISE MINISTER", bio: "Gist plug, social butterfly, and campus banter regular." },
+          { name: "PROFESSOR OF SOMEHOW", bio: "Keeps moving through the semester one class at a time." },
+          { name: "70% ATTENDANCE VETERAN", bio: "Always checking the attendance sheet right before exam week." }
         ],
         squad: [
-          { name: "6-MAN ROOM SURVIVORS", bio: "Shared bed space, shared indomie, zero personal privacy." },
-          { name: "MENACE COMMITTEE", bio: "High entertainment value, questionable financial decisions." },
-          { name: "NO SLEEP SYNDICATE", bio: "Running on caffeine, vibes, and 2am group chat emergencies." },
-          { name: "GROUP PROJECT GHOSTS", bio: "Appeared right before submission to ask 'how far?'" }
+          { name: "6-MAN ROOM SURVIVORS", bio: "Shared room energy, shared snacks, zero dull moments." },
+          { name: "MENACE COMMITTEE", bio: "High entertainment value, questionable budget choices." },
+          { name: "GROUP PROJECT CARRIERS", bio: "Doing 80% of the slides at 1am before submission." }
         ],
         situationship: [
-          { name: "UNPAID DETECTIVE", bio: "Investigating online activity with zero salary and full stress." },
+          { name: "UNPAID DETECTIVE", bio: "Investigating online activity with zero salary." },
           { name: "HD MIXED SIGNALS", bio: "Crystal clear confusion from January to December." },
-          { name: "EMOTIONAL TAXPAYER", bio: "Paid in full with zero dividends returned." },
           { name: "SOFT LIFE IN PROGRESS", bio: "Retired from stress—accepting peace only." }
         ]
       },
       home: {
         personal: [
-          { name: "CHIEF OF HOME ERRANDS", bio: "Dispatched to buy three things before even dropping the travel bag." },
-          { name: "OLDER SIBLING ON DUTY", bio: "Default babysitter, peacekeeper, and blamed for everything." },
-          { name: "PARCEL & GIST COURIER", bio: "Arrived with half a suitcase of snacks and full gist." },
-          { name: "HOLIDAY SURVIVOR", bio: "Trading lecture halls for home chores and loud living rooms." }
+          { name: "CHIEF OF HOME ERRANDS", bio: "Dispatched on errands right after dropping the travel bag." },
+          { name: "OLDER SIBLING ON DUTY", bio: "Default peacekeeper and snack negotiator." },
+          { name: "HOLIDAY SURVIVOR", bio: "Trading lecture halls for home chores and family gist." }
         ],
         squad: [
-          { name: "SIBLING WAR COUNCIL", bio: "Negotiating remote control rights and kitchen duty daily." },
-          { name: "COUSIN REUNION CREW", bio: "Zero serious plans, maximum noise until midnight." },
-          { name: "PARCEL DELIVERY SQUAD", bio: "Every relative asked 'did you bring anything for me?'" }
+          { name: "SIBLING WAR COUNCIL", bio: "Negotiating remote control and chore schedules daily." },
+          { name: "COUSIN REUNION CREW", bio: "Zero serious plans, maximum noise." }
         ],
         situationship: [
-          { name: "AUNTY INTERROGATION VICTIM", bio: "Answering 'when are you coming back?' from every angle." },
-          { name: "CHORE TAXPAYER", bio: "Paying rent in dishes, sweeping, and errands." },
-          { name: "WIFI & FOOD NEGOTIATOR", bio: "Surviving strictly on leftovers and hotspot begging." }
+          { name: "AUNTY INTERROGATION VICTIM", bio: "Answering 'how is school going?' in every room." },
+          { name: "CHORE TAXPAYER", bio: "Paying rent in dishes and sweeping." }
         ]
       }
     };
 
-    const HALL_CHIPS = [
-      "Senator Bode Olajumoke Hall",
-      "Lady Babade Adelami Hall",
-      "Olutoyin Olakunrin Hall",
-      "Atiku Hall"
-    ];
-
-    const HOME_ROUTE_CHIPS = [
-      "Owo → Lagos",
-      "Owo → Abuja",
-      "Owo → Ibadan",
-      "Family House / Home Front"
-    ];
-
     const CAMPUS_PLOT_CHIPS = [
       "Passed the course I'd already mourned",
       "Became class rep by pure accident",
-      "Fell for someone in the cafeteria queue",
       "Survived a surprise test with zero warning",
       "Switched hostels mid-semester for peace"
     ];
@@ -1333,7 +1105,6 @@
 
     const CAMPUS_EXPENSE_CHIPS = [
       "Cafeteria & late-night data swallowing my allowance whole",
-      "Detty December plans vs. actual account balance",
       "Exam clearance stress & last-minute printing",
       "Emergency transport & sudden handout fees"
     ];
@@ -1341,21 +1112,18 @@
     const HOME_EXPENSE_CHIPS = [
       "Travel fare + snacks disappearing before arrival",
       "Buying treats for siblings who still complain",
-      "Holiday data & delivery cravings hitting harder at home",
-      "Emergency outings with zero budget"
+      "Holiday data & delivery cravings hitting harder at home"
     ];
 
     const CAMPUS_SITUATION_CHIPS = [
       "Received mixed signals in 4K HD",
       "Became an unpaid detective with zero salary",
-      "Paid emotional tax without receiving dividends",
-      "Was someone's temporary peace of mind"
+      "Paid emotional tax without receiving dividends"
     ];
 
     const HOME_SITUATION_CHIPS = [
       "Asked 'how school is going' in every room",
       "Blamed for something I didn't even touch",
-      "Stealing peace in my room while everyone is loud",
       "Promised rest at home, got a to-do list instead"
     ];
 
@@ -1365,18 +1133,34 @@
     let customCollegeMode = false;
     let customSchoolMode = false;
     let customHallMode = false;
-    let situationshipPicked = true;
-    let hasReachedCard = false;
-    let claimInFlight = false;
-    let pulseIndex = 0;
+    let activeRefCode = "";
+    let submitInFlight = false;
     let latestStats = {
       supported: true,
       hasPresetHalls: true,
       totalReceipts: 0,
-      halls: HALL_CHIPS.map((name) => ({ name, count: 0 })),
+      halls: CAMPUS_CONFIG.halls.map((name) => ({ name, count: 0 })),
+      weeklyHalls: CAMPUS_CONFIG.halls.map((name) => ({ name, count: 0 })),
+      hallOfTheWeek: null,
+      topRecruiters: [],
       personas: {},
       recent: []
     };
+
+    function getRefFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+      const raw = String(params.get("ref") || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 24);
+      if (raw) {
+        activeRefCode = raw;
+        try { localStorage.setItem("alr_active_ref", raw); } catch (_) {}
+      } else {
+        try { activeRefCode = localStorage.getItem("alr_active_ref") || ""; } catch (_) {}
+      }
+      const helper = document.getElementById("repLinkHelper");
+      if (helper && activeRefCode) {
+        helper.textContent = `Active rep link detected: ?ref=${activeRefCode} (credited when you submit your receipt).`;
+      }
+    }
 
     function getPersonaPool() {
       const type = document.getElementById("receiptType").value;
@@ -1401,114 +1185,189 @@
       btn.classList.toggle("active", anonymousMode);
       btn.textContent = anonymousMode ? "ANONYMOUS ON" : "GO ANONYMOUS";
       text.textContent = anonymousMode
-        ? "Anonymous ON: hides your course & hall on the PNG while still counting your hall on Hall Wars."
-        : "Standard mode: shows your course & hall on the PNG.";
+        ? "Anonymous ON: hides your department & hall on the card while still counting your hall on Hall Wars."
+        : "Standard mode: shows your department & hall on the card.";
 
       updatePreview();
     }
 
-    function focusGenerator() {
-      document.getElementById("generatorPanel").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function scrollToCard() {
-      hasReachedCard = true;
-      document.getElementById("cardPreviewSection").scrollIntoView({ behavior: "smooth" });
-      claimNumberedIdOnce();
-    }
-
-    function scrollToHallWars() {
-      document.getElementById("hallWarsSection").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function scrollToTeaBox() {
-      document.getElementById("teaBoxSection").scrollIntoView({ behavior: "smooth" });
-    }
+    function focusGenerator() { document.getElementById("generatorPanel").scrollIntoView({ behavior: "smooth" }); }
+    function scrollToCard() { document.getElementById("cardPreviewSection").scrollIntoView({ behavior: "smooth" }); }
+    function scrollToHallWars() { document.getElementById("hallWarsSection").scrollIntoView({ behavior: "smooth" }); }
+    function scrollToTeaBox() { document.getElementById("teaBoxSection").scrollIntoView({ behavior: "smooth" }); }
 
     function getNormalizedCampus() {
       const rawSchool = document.getElementById("school").value.trim();
       if (rawSchool) return rawSchool.toUpperCase();
-      return customSchoolMode ? "CUSTOM SCHOOL" : ACHIEVERS_CAMPUS_VALUE;
+      return customSchoolMode ? "CUSTOM SCHOOL" : CAMPUS_CONFIG.defaultCampus;
     }
 
     function getCampusShortName(campus) {
-      if (campus === ACHIEVERS_CAMPUS_VALUE || campus.includes("ACHIEVERS")) return "ACHIEVERS";
-      if (campus === AAUA_CAMPUS_VALUE || campus.includes("AAUA")) return "AAUA";
+      if (campus.includes("ACHIEVERS")) return "ACHIEVERS";
+      if (campus.includes("AAUA")) return "AAUA";
       return campus;
     }
 
     function isAchieversCampus() {
       const campus = getNormalizedCampus();
-      return !customSchoolMode && (campus === ACHIEVERS_CAMPUS_VALUE || campus.includes("ACHIEVERS"));
+      return !customSchoolMode && campus.includes("ACHIEVERS");
     }
 
     function isSupportedStatsCampus() {
       const campus = getNormalizedCampus();
-      return !customSchoolMode && (campus === ACHIEVERS_CAMPUS_VALUE || campus === AAUA_CAMPUS_VALUE);
-    }
-
-    function buildReceiptHeaderStore(campus) {
-      if (currentMode === "home") {
-        return "2026 HOLIDAY & HOME DISPATCH";
-      }
-      if (campus === ACHIEVERS_CAMPUS_VALUE || campus.includes("ACHIEVERS")) {
-        return "ACHIEVERS STUDENT MART • OWO";
-      }
-      if (campus === AAUA_CAMPUS_VALUE || campus.includes("AAUA")) {
-        return "AAUA STUDENT MART • AKUNGBA";
-      }
-      return `${campus} STUDENT MART`;
+      return !customSchoolMode && (campus === CAMPUS_CONFIG.defaultCampus || campus === CAMPUS_CONFIG.secondaryCampus);
     }
 
     function getStoredIdForCampus(campus) {
       try {
         const val = localStorage.getItem(STORAGE_KEY_PREFIX + campus);
         return val ? Number(val) : null;
-      } catch (_) {
-        return null;
-      }
+      } catch (_) { return null; }
     }
 
     function setStoredIdForCampus(campus, num) {
-      try {
-        localStorage.setItem(STORAGE_KEY_PREFIX + campus, String(num));
-      } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY_PREFIX + campus, String(num)); } catch (_) {}
     }
 
-    function clearIncompatibleHallIfNeeded() {
-      const hallInp = document.getElementById("hall");
-      const currentHall = hallInp.value.trim();
-      if (!currentHall) return;
+    function renderCollegeChips() {
+      const container = document.getElementById("collegeChips");
+      const val = document.getElementById("collegeInput").value.trim().toUpperCase();
+      container.innerHTML = "";
+      CAMPUS_CONFIG.departments.forEach((dept) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (!customCollegeMode && val === dept ? " active" : "");
+        btn.textContent = dept;
+        btn.onclick = () => {
+          customCollegeMode = false;
+          document.getElementById("collegeInput").value = dept;
+          renderCollegeChips();
+          updatePreview();
+        };
+        container.appendChild(btn);
+      });
+      const customBtn = document.createElement("button");
+      customBtn.type = "button";
+      customBtn.className = "chip" + (customCollegeMode ? " active" : "");
+      customBtn.textContent = "CUSTOM DEPT";
+      customBtn.onclick = () => {
+        customCollegeMode = true;
+        renderCollegeChips();
+        const inp = document.getElementById("collegeInput");
+        inp.value = "";
+        inp.focus();
+        updatePreview();
+      };
+      container.appendChild(customBtn);
+    }
 
-      if (!isAchieversCampus()) {
-        const isAchieversHall = HALL_CHIPS.some((h) => h.toLowerCase() === currentHall.toLowerCase());
-        if (isAchieversHall || !customHallMode) {
-          hallInp.value = "";
-          customHallMode = false;
-        }
-      }
+    function renderSchoolChips() {
+      const container = document.getElementById("schoolChips");
+      const val = document.getElementById("school").value.trim().toUpperCase();
+      container.innerHTML = "";
+      [
+        { label: "ACHIEVERS UNI", value: CAMPUS_CONFIG.defaultCampus },
+        { label: "AAUA", value: CAMPUS_CONFIG.secondaryCampus }
+      ].forEach((s) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (!customSchoolMode && val === s.value ? " active" : "");
+        btn.textContent = s.label;
+        btn.onclick = () => {
+          customSchoolMode = false;
+          document.getElementById("school").value = s.value;
+          renderSchoolChips();
+          updateHallFieldUI();
+          fetchStatsAndRender();
+          updatePreview();
+        };
+        container.appendChild(btn);
+      });
+      const customBtn = document.createElement("button");
+      customBtn.type = "button";
+      customBtn.className = "chip" + (customSchoolMode ? " active" : "");
+      customBtn.textContent = "CUSTOM SCHOOL";
+      customBtn.onclick = () => {
+        customSchoolMode = true;
+        renderSchoolChips();
+        const inp = document.getElementById("school");
+        inp.value = "";
+        inp.focus();
+        updateHallFieldUI();
+        fetchStatsAndRender();
+        updatePreview();
+      };
+      container.appendChild(customBtn);
     }
 
     function updateHallFieldUI() {
-      const hallInp = document.getElementById("hall");
-      const chipsContainer = document.getElementById("hallChips");
+      const container = document.getElementById("hallChips");
+      const currentVal = document.getElementById("hall").value.trim().toLowerCase();
+      container.innerHTML = "";
 
       if (currentMode === "home") {
-        hallInp.placeholder = "Pick or type your home route / spot (optional)";
-        chipsContainer.hidden = false;
-        renderHomeRouteChips();
+        container.hidden = false;
+        CAMPUS_CONFIG.homeRoutes.forEach((route) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "chip" + (!customHallMode && currentVal === route.toLowerCase() ? " active" : "");
+          btn.textContent = route;
+          btn.onclick = () => {
+            customHallMode = false;
+            document.getElementById("hall").value = route;
+            updateHallFieldUI();
+            updatePreview();
+          };
+          container.appendChild(btn);
+        });
         return;
       }
 
-      if (isAchieversCampus()) {
-        hallInp.placeholder = "Select or type your hall / hostel (optional)";
-        chipsContainer.hidden = false;
-        renderHallChips();
-      } else {
-        hallInp.placeholder = "Type your hall / hostel (optional)";
-        chipsContainer.hidden = true;
-        chipsContainer.innerHTML = "";
+      if (!isAchieversCampus()) {
+        container.hidden = true;
+        return;
       }
+
+      container.hidden = false;
+      CAMPUS_CONFIG.halls.forEach((hallName) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "chip" + (!customHallMode && currentVal === hallName.toLowerCase() ? " active" : "");
+        btn.textContent = hallName;
+        btn.onclick = () => {
+          customHallMode = false;
+          document.getElementById("hall").value = hallName;
+          updateHallFieldUI();
+          renderHallWarsBoard();
+          updatePreview();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function handleCollegeInput() {
+      const val = document.getElementById("collegeInput").value.trim().toUpperCase();
+      customCollegeMode = !CAMPUS_CONFIG.departments.includes(val);
+      renderCollegeChips();
+      updatePreview();
+    }
+
+    function handleSchoolInput() {
+      const val = document.getElementById("school").value.trim().toUpperCase();
+      customSchoolMode = ![CAMPUS_CONFIG.defaultCampus, CAMPUS_CONFIG.secondaryCampus].includes(val);
+      renderSchoolChips();
+      updateHallFieldUI();
+      fetchStatsAndRender();
+      updatePreview();
+    }
+
+    function handleHallInput() {
+      const val = document.getElementById("hall").value.trim().toLowerCase();
+      const pool = currentMode === "home" ? CAMPUS_CONFIG.homeRoutes : CAMPUS_CONFIG.halls;
+      customHallMode = val.length > 0 && !pool.some((h) => h.toLowerCase() === val);
+      updateHallFieldUI();
+      renderHallWarsBoard();
+      updatePreview();
     }
 
     function setMode(mode) {
@@ -1516,91 +1375,28 @@
       document.getElementById("modeCampusBtn").classList.toggle("active", mode === "campus");
       document.getElementById("modeHomeBtn").classList.toggle("active", mode === "home");
 
-      const schoolLabel = document.getElementById("schoolLabel");
-      const hallLabel = document.getElementById("hallLabel");
-      const highlightLabel = document.getElementById("highlightLabel");
-      const chargeLabel = document.getElementById("chargeLabel");
-      const situationLabel = document.getElementById("situationshipLabel");
-      const bailoutLabel = document.getElementById("bailoutLabel");
-      const row1Label = document.getElementById("row1Label");
-      const row2Label = document.getElementById("row2Label");
-      const row3Label = document.getElementById("row3Label");
-      const row4Label = document.getElementById("row4Label");
-      const row5Label = document.getElementById("row5Label");
-      const idMetaPlotLabel = document.getElementById("idMetaPlotLabel");
-
-      const nameInp = document.getElementById("nameInput");
-      const hallInp = document.getElementById("hall");
-      const highlightInp = document.getElementById("highlight");
-      const chargeInp = document.getElementById("charge");
-      const sitInp = document.getElementById("situationshipLine");
-      const bailoutInp = document.getElementById("bailout");
-
       if (mode === "home") {
-        schoolLabel.textContent = "CAMPUS BASE (FOR STATS) OR HOMETOWN";
-        hallLabel.textContent = "HOME ROUTE / SIBLING WATCH (OPTIONAL)";
-        highlightLabel.textContent = "BIGGEST HOME / HOLIDAY PLOT TWIST";
-        chargeLabel.textContent = "MOST EXPENSIVE HOME / TRAVEL MOMENT";
-        situationLabel.textContent = "SIBLING / AUNTY / HOLIDAY REALITY";
-        bailoutLabel.textContent = "HOME SURVIVAL MOTTO";
-
-        row1Label.textContent = "HOME TWIST";
-        row2Label.textContent = "TRAVEL / HOME TAX";
-        row3Label.textContent = "SIBLING / AUNTY CHECK";
-        row4Label.textContent = "HOME MOTTO";
-        row5Label.textContent = "ROUTE / SPOT";
-        idMetaPlotLabel.textContent = "HOME TWIST";
-
-        nameInp.value = PERSONAS.home.personal[0].name;
-        hallInp.value = HOME_ROUTE_CHIPS[0];
-        highlightInp.value = HOME_PLOT_CHIPS[0];
-        chargeInp.value = HOME_EXPENSE_CHIPS[0];
-        sitInp.value = HOME_SITUATION_CHIPS[0];
-        bailoutInp.value = "Arrived home: tired but spiritually glowing.";
+        document.getElementById("nameInput").value = PERSONAS.home.personal[0].name;
+        document.getElementById("hall").value = CAMPUS_CONFIG.homeRoutes[0];
+        document.getElementById("highlight").value = HOME_PLOT_CHIPS[0];
+        document.getElementById("charge").value = HOME_EXPENSE_CHIPS[0];
+        document.getElementById("situationshipLine").value = HOME_SITUATION_CHIPS[0];
       } else {
-        schoolLabel.textContent = "SCHOOL / CAMPUS";
-        hallLabel.textContent = "HOSTEL / HALL OF RESIDENCE (STILL COUNTS FOR HALL WARS)";
-        highlightLabel.textContent = "BIGGEST 2026 PLOT TWIST";
-        chargeLabel.textContent = "YOUR MOST EXPENSIVE EXPERIENCE";
-        situationLabel.textContent = "HEARTBREAK / SITUATIONSHIP / CAMPUS REALITY";
-        bailoutLabel.textContent = "2026 BAILOUT / MOTTO REMIX";
-
-        row1Label.textContent = "2026 PLOT TWIST";
-        row2Label.textContent = "EXPENSIVE EXPERIENCE";
-        row3Label.textContent = "REALITY CHECK";
-        row4Label.textContent = "MOTTO / BAILOUT";
-        row5Label.textContent = "HALL / ROUTE";
-        idMetaPlotLabel.textContent = "PLOT TWIST";
-
-        nameInp.value = PERSONAS.campus.personal[0].name;
-        if (HOME_ROUTE_CHIPS.includes(hallInp.value.trim())) {
-          hallInp.value = HALL_CHIPS[0];
-        }
-        highlightInp.value = CAMPUS_PLOT_CHIPS[0];
-        chargeInp.value = CAMPUS_EXPENSE_CHIPS[0];
-        sitInp.value = CAMPUS_SITUATION_CHIPS[0];
-        bailoutInp.value = "Knowledge: loading. Integrity: attendance sheet.";
+        document.getElementById("nameInput").value = PERSONAS.campus.personal[0].name;
+        document.getElementById("hall").value = CAMPUS_CONFIG.halls[0];
+        document.getElementById("highlight").value = CAMPUS_PLOT_CHIPS[0];
+        document.getElementById("charge").value = CAMPUS_EXPENSE_CHIPS[0];
+        document.getElementById("situationshipLine").value = CAMPUS_SITUATION_CHIPS[0];
       }
 
       renderPersonaChips();
       updateHallFieldUI();
       renderPlotChips();
       renderStaticChipGroups();
-      fetchStatsAndRender();
       updatePreview();
     }
 
     function handleReceiptTypeChange() {
-      const type = document.getElementById("receiptType").value;
-      const label = document.getElementById("identityPromptLabel");
-      if (type === "squad") {
-        label.textContent = currentMode === "home" ? "WHAT SHOULD WE CALL YOUR SIBLING / HOME CREW?" : "WHAT SHOULD WE CALL YOUR SQUAD?";
-      } else if (type === "situationship") {
-        label.textContent = currentMode === "home" ? "WHAT SHOULD WE CALL THIS HOME CHAPTER?" : "WHAT SHOULD WE CALL THIS CHAPTER?";
-        situationshipPicked = true;
-      } else {
-        label.textContent = "WHAT SHOULD WE CALL YOU?";
-      }
       renderPersonaChips();
       updatePreview();
     }
@@ -1615,7 +1411,6 @@
       const container = document.getElementById("personaChips");
       const currentVal = document.getElementById("nameInput").value.trim().toUpperCase();
       container.innerHTML = "";
-
       list.forEach((item) => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -1630,181 +1425,6 @@
       });
     }
 
-    function syncCollegeChipHighlight() {
-      const val = document.getElementById("collegeInput").value.trim().toUpperCase();
-      let matchedPreset = false;
-      document.querySelectorAll("#collegeChips .chip").forEach((c) => {
-        if (c.dataset.custom === "true") {
-          c.classList.remove("active");
-          return;
-        }
-        const isMatch = c.dataset.val === val;
-        c.classList.toggle("active", isMatch);
-        if (isMatch) matchedPreset = true;
-      });
-      if (!matchedPreset && customCollegeMode) {
-        const customBtn = document.querySelector('#collegeChips .chip[data-custom="true"]');
-        if (customBtn) customBtn.classList.add("active");
-      }
-    }
-
-    function setCollege(college, btn) {
-      customCollegeMode = false;
-      document.getElementById("collegeInput").value = college;
-      syncCollegeChipHighlight();
-      updatePreview();
-    }
-
-    function focusCollegeInput(btn) {
-      customCollegeMode = true;
-      document.querySelectorAll("#collegeChips .chip").forEach((c) => c.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const inp = document.getElementById("collegeInput");
-      inp.value = "";
-      inp.placeholder = "Type your course / department...";
-      inp.focus();
-      updatePreview();
-    }
-
-    function handleCollegeInput() {
-      const val = document.getElementById("collegeInput").value.trim().toUpperCase();
-      const presets = ["COMPUTER SCIENCES", "ENGINEERING", "MBBS", "NURSING SCIENCE", "SOCIAL SCIENCES"];
-      customCollegeMode = !presets.includes(val);
-      syncCollegeChipHighlight();
-      updatePreview();
-    }
-
-    function syncSchoolChipHighlight() {
-      const val = document.getElementById("school").value.trim().toUpperCase();
-      let matchedPreset = false;
-      document.querySelectorAll("#schoolChips .chip").forEach((c) => {
-        if (c.dataset.custom === "true") {
-          c.classList.remove("active");
-          return;
-        }
-        const isMatch = c.dataset.val === val;
-        c.classList.toggle("active", isMatch);
-        if (isMatch) matchedPreset = true;
-      });
-      if (!matchedPreset && customSchoolMode) {
-        const customBtn = document.querySelector('#schoolChips .chip[data-custom="true"]');
-        if (customBtn) customBtn.classList.add("active");
-      }
-    }
-
-    function setSchoolPreset(val, btn) {
-      customSchoolMode = false;
-      document.getElementById("school").value = val;
-      syncSchoolChipHighlight();
-      clearIncompatibleHallIfNeeded();
-      updateHallFieldUI();
-      fetchStatsAndRender();
-      updatePreview();
-    }
-
-    function focusSchoolInput(btn) {
-      customSchoolMode = true;
-      document.querySelectorAll("#schoolChips .chip").forEach((c) => c.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const inp = document.getElementById("school");
-      inp.value = "";
-      inp.placeholder = "Type custom university / school...";
-      inp.focus();
-      clearIncompatibleHallIfNeeded();
-      updateHallFieldUI();
-      fetchStatsAndRender();
-      updatePreview();
-    }
-
-    function handleSchoolInput() {
-      const val = document.getElementById("school").value.trim().toUpperCase();
-      const presets = [ACHIEVERS_CAMPUS_VALUE, AAUA_CAMPUS_VALUE];
-      customSchoolMode = !presets.includes(val);
-      syncSchoolChipHighlight();
-      clearIncompatibleHallIfNeeded();
-      updateHallFieldUI();
-      fetchStatsAndRender();
-      updatePreview();
-    }
-
-    function focusHallInput(btn) {
-      customHallMode = true;
-      document.querySelectorAll("#hallChips .chip").forEach((c) => c.classList.remove("active"));
-      if (btn) btn.classList.add("active");
-      const inp = document.getElementById("hall");
-      inp.value = "";
-      inp.placeholder = currentMode === "home" ? "Type your route or home spot..." : "Type your hall / hostel (optional)";
-      inp.focus();
-      updatePreview();
-    }
-
-    function handleHallInput() {
-      const val = document.getElementById("hall").value.trim().toLowerCase();
-      const activeChips = currentMode === "home" ? HOME_ROUTE_CHIPS : HALL_CHIPS;
-      const matched = activeChips.some((h) => h.toLowerCase() === val);
-      customHallMode = !matched && val.length > 0;
-      updateHallFieldUI();
-      renderHallWarsBoard();
-      updatePreview();
-    }
-
-    function renderHallChips() {
-      const container = document.getElementById("hallChips");
-      if (!container || !isAchieversCampus() || currentMode !== "campus") return;
-      const currentVal = document.getElementById("hall").value.trim().toLowerCase();
-      container.innerHTML = "";
-
-      HALL_CHIPS.forEach((hallName) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip" + (!customHallMode && currentVal === hallName.toLowerCase() ? " active" : "");
-        btn.textContent = hallName;
-        btn.onclick = () => {
-          customHallMode = false;
-          document.getElementById("hall").value = hallName;
-          renderHallChips();
-          renderHallWarsBoard();
-          updatePreview();
-        };
-        container.appendChild(btn);
-      });
-
-      const customChip = document.createElement("button");
-      customChip.type = "button";
-      customChip.className = "chip custom-hall-chip" + (customHallMode ? " active" : "");
-      customChip.textContent = "CUSTOM HALL";
-      customChip.onclick = () => focusHallInput(customChip);
-      container.appendChild(customChip);
-    }
-
-    function renderHomeRouteChips() {
-      const container = document.getElementById("hallChips");
-      if (!container || currentMode !== "home") return;
-      const currentVal = document.getElementById("hall").value.trim().toLowerCase();
-      container.innerHTML = "";
-
-      HOME_ROUTE_CHIPS.forEach((routeName) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "chip" + (!customHallMode && currentVal === routeName.toLowerCase() ? " active" : "");
-        btn.textContent = routeName;
-        btn.onclick = () => {
-          customHallMode = false;
-          document.getElementById("hall").value = routeName;
-          renderHomeRouteChips();
-          updatePreview();
-        };
-        container.appendChild(btn);
-      });
-
-      const customChip = document.createElement("button");
-      customChip.type = "button";
-      customChip.className = "chip custom-hall-chip" + (customHallMode ? " active" : "");
-      customChip.textContent = "CUSTOM ROUTE";
-      customChip.onclick = () => focusHallInput(customChip);
-      container.appendChild(customChip);
-    }
-
     function renderPlotChips() {
       const container = document.getElementById("plotChips");
       const items = currentMode === "home" ? HOME_PLOT_CHIPS : CAMPUS_PLOT_CHIPS;
@@ -1814,19 +1434,12 @@
         btn.type = "button";
         btn.className = "chip";
         btn.textContent = txt;
-        btn.onclick = () => {
-          document.getElementById("highlight").value = txt;
-          updatePreview();
-        };
+        btn.onclick = () => { document.getElementById("highlight").value = txt; updatePreview(); };
         container.appendChild(btn);
       });
     }
 
-    function handleSituationshipInput() {
-      const val = document.getElementById("situationshipLine").value.trim();
-      if (val) situationshipPicked = true;
-      updatePreview();
-    }
+    function handleSituationshipInput() { updatePreview(); }
 
     function renderStaticChipGroups() {
       const expContainer = document.getElementById("expenseChips");
@@ -1837,10 +1450,7 @@
         btn.type = "button";
         btn.className = "chip";
         btn.textContent = txt;
-        btn.onclick = () => {
-          document.getElementById("charge").value = txt;
-          updatePreview();
-        };
+        btn.onclick = () => { document.getElementById("charge").value = txt; updatePreview(); };
         expContainer.appendChild(btn);
       });
 
@@ -1852,26 +1462,18 @@
         btn.type = "button";
         btn.className = "chip";
         btn.textContent = txt;
-        btn.onclick = () => {
-          situationshipPicked = true;
-          document.getElementById("situationshipLine").value = txt;
-          updatePreview();
-        };
+        btn.onclick = () => { document.getElementById("situationshipLine").value = txt; updatePreview(); };
         sitContainer.appendChild(btn);
       });
     }
 
     function getPersonaBio(name) {
       const all = [
-        ...PERSONAS.campus.personal,
-        ...PERSONAS.campus.squad,
-        ...PERSONAS.campus.situationship,
-        ...PERSONAS.home.personal,
-        ...PERSONAS.home.squad,
-        ...PERSONAS.home.situationship
+        ...PERSONAS.campus.personal, ...PERSONAS.campus.squad, ...PERSONAS.campus.situationship,
+        ...PERSONAS.home.personal, ...PERSONAS.home.squad, ...PERSONAS.home.situationship
       ];
       const match = all.find((p) => p.name.toLowerCase() === name.toLowerCase());
-      return match ? match.bio : "Writing their own 2026 syllabus—no notes shared.";
+      return match ? match.bio : "Writing their own 2026 campus story—no notes shared.";
     }
 
     function getInitials(name) {
@@ -1880,146 +1482,36 @@
       return (words[0][0] + words[1][0]).toUpperCase();
     }
 
-    function getAuditTier(vibe, type) {
-      if (vibe === "GOD DID") return "AUDIT LVL: BLESSED";
-      if (vibe === "NEVER AGAIN") return "AUDIT LVL: BOUNDARY";
-      if (vibe === "SOFT LIFE LOADING") return "AUDIT LVL: BUFFERING";
-      if (type === "squad") return "AUDIT LVL: SQUAD";
-      return "AUDIT LVL: SURVIVOR";
-    }
-
-    function buildDynamicVerdict(personaName, vibe, hasSituationship) {
-      const persona = personaName || "CHIEF OF MANAGE AM";
-
-      const lookup = {
-        "STILL STANDING": {
-          title: "THE SURVIVOR WITH RECEIPTS.",
-          body: `${persona} took a few hits, but still managed to make it through. The committee approves cautious celebration and a serious look at that spending.`
-        },
-        "WE MOVE": {
-          title: "THE UNSTOPPABLE ONE.",
-          body: `${persona} kept moving while everybody else was still planning. The committee approves this energy and asks for one day of rest.`
-        },
-        "GOD DID": {
-          title: "THE MIRACLE FILE.",
-          body: `${persona} should not be here by the numbers, but grace and vibes showed up. The committee closes the case and recommends gratitude.`
-        },
-        "NEVER AGAIN": {
-          title: "THE REPEAT-OFFENDER WARNING.",
-          body: `${persona} has sworn off 2026's mistakes. The committee notes the promise and will check back next semester.`
-        },
-        "SOFT LIFE LOADING": {
-          title: "THE SOFT LIFE APPLICANT.",
-          body: `${persona} is still buffering, but the vision is clear. The committee approves the plan, pending funds.`
-        }
-      };
-
-      const chosen = lookup[vibe] || lookup["STILL STANDING"];
-      return {
-        title: chosen.title,
-        body: chosen.body,
-        sideNote: hasSituationship
-          ? `Side note: ${persona} also had a whole subplot unfold.`
-          : ""
-      };
-    }
-
-    function updateSocialPulse() {
-      const pulseEl = document.getElementById("socialPulseText");
-      if (!pulseEl) return;
-
-      const recent = Array.isArray(latestStats?.recent) ? latestStats.recent : [];
-      if (recent.length > 0) {
-        const item = recent[pulseIndex % recent.length];
-        const padded = String(item.idNumber || 1).padStart(4, "0");
-        pulseEl.textContent = `ID #${padded} (${item.persona}) just checked in from ${item.hall} — ${item.vibe}.`;
-        return;
-      }
-
-      const halls = Array.isArray(latestStats?.halls) ? latestStats.halls : [];
-      const total = latestStats?.totalReceipts || 0;
-      const leader = halls[0];
-      const runnerUp = halls[1];
-
-      if (isAchieversCampus() && total > 0 && leader && leader.count > 0) {
-        const gap = runnerUp ? Math.max(0, leader.count - runnerUp.count) : leader.count;
-        pulseEl.textContent = gap > 0
-          ? `${leader.name} leads by ${gap} receipt${gap === 1 ? "" : "s"} — drop yours to shift the table.`
-          : `${leader.name} is tied at the top — next receipt breaks the tie.`;
-      } else {
-        pulseEl.textContent = "Halls are tied at 0 — first hall to drop receipts sets the pace.";
-      }
-    }
-
-    function updateNumberedIdUI(campus, personaName) {
-      const storedId = getStoredIdForCampus(campus);
-      const shortCampus = getCampusShortName(campus);
-      const receiptMeta = document.getElementById("receiptMeta");
-      const idCardNumberTop = document.getElementById("idCardNumberTop");
-      const earlySquadLine = document.getElementById("earlySquadLine");
-      const rarityLine = document.getElementById("personaRarityLine");
-
-      if (storedId) {
-        const padded = String(storedId).padStart(4, "0");
-        const formattedLabel = `ID NO: 2026/${padded} • #${storedId} AT ${shortCampus}`;
-        receiptMeta.textContent = formattedLabel;
-        idCardNumberTop.textContent = formattedLabel;
-        earlySquadLine.textContent = `You're #${storedId} at ${shortCampus === "ACHIEVERS" ? "Achievers" : shortCampus}. Early squad.`;
-      } else {
-        receiptMeta.textContent = "ID NO: PENDING • FREE EDITION";
-        idCardNumberTop.textContent = "ID NO: PENDING";
-        earlySquadLine.textContent = hasReachedCard
-          ? "Claiming your numbered ID..."
-          : "Tap See My Card, Download PNG, or Drop to Status to claim your numbered ID.";
-      }
-
-      const total = latestStats?.totalReceipts || 0;
-      const personaCount = latestStats?.personas?.[personaName] || 0;
-      if (isSupportedStatsCampus() && total >= 30 && personaCount > 0) {
-        const pct = Math.max(1, Math.round((personaCount / total) * 100));
-        const campusDisplay = shortCampus === "ACHIEVERS" ? "Achievers" : shortCampus;
-        rarityLine.textContent = `Only ${pct}% of ${campusDisplay} students got ${personaName}`;
-      } else {
-        rarityLine.textContent = "Be one of the first";
-      }
+    function getEligibilityDisplay() {
+      const val = document.getElementById("attendanceSelect").value;
+      if (val === "BORDERLINE") return "BORDERLINE (71–74% • WATCH 70–75% RULE)";
+      if (val === "DANGER") return "DANGER (UNDER 70% • 70–75% NEEDED)";
+      return "SAFE (78%+ • ABOVE 70–75% RULE)";
     }
 
     function updatePreview() {
       const rawName = document.getElementById("nameInput").value.trim();
       const rawCollege = document.getElementById("collegeInput").value.trim();
       const rawHall = document.getElementById("hall").value.trim();
-      const rawSituation = document.getElementById("situationshipLine").value.trim();
-
-      const baseName = (rawName || (currentMode === "home" ? "CHIEF OF HOME ERRANDS" : "CHIEF OF MANAGE AM")).toUpperCase();
+      const baseName = (rawName || "CHIEF OF MANAGE AM").toUpperCase();
       const name = anonymousMode ? "ANONYMOUS RESIDENT" : baseName;
-      const college = anonymousMode
-        ? "ANONYMOUS DEPT"
-        : (rawCollege || (customCollegeMode ? "CUSTOM COURSE" : "COMPUTER SCIENCES")).toUpperCase();
+      const college = anonymousMode ? "ANONYMOUS DEPT" : (rawCollege || "COMPUTER SCIENCES").toUpperCase();
       const campus = getNormalizedCampus();
-      const receiptStore = buildReceiptHeaderStore(campus);
-      const hall = anonymousMode
-        ? "ANONYMOUS HALL / ROUTE"
-        : (rawHall || (currentMode === "home" ? "FAMILY HOUSE / HOME FRONT" : "CAMPUS / OFF-CAMPUS")).toUpperCase();
+      const hall = anonymousMode ? "ANONYMOUS HALL" : (rawHall || "CAMPUS RESIDENT").toUpperCase();
+      const archetype = document.getElementById("archetypeSelect").value;
+      const eligibility = getEligibilityDisplay();
       const vibe = document.getElementById("vibe").value;
-      const defaultPlot = currentMode === "home" ? HOME_PLOT_CHIPS[0] : CAMPUS_PLOT_CHIPS[0];
-      const defaultCharge = currentMode === "home" ? HOME_EXPENSE_CHIPS[0] : CAMPUS_EXPENSE_CHIPS[0];
-      const defaultSit = currentMode === "home" ? HOME_SITUATION_CHIPS[0] : CAMPUS_SITUATION_CHIPS[0];
-
-      const highlight = document.getElementById("highlight").value.trim() || defaultPlot;
-      const charge = document.getElementById("charge").value.trim() || defaultCharge;
-      const situation = rawSituation || defaultSit;
-      const bailout = document.getElementById("bailout").value.trim() || (currentMode === "home"
-        ? "Arrived home: tired but spiritually glowing."
-        : "Knowledge: loading. Integrity: attendance sheet.");
+      const highlight = document.getElementById("highlight").value.trim() || CAMPUS_PLOT_CHIPS[0];
+      const charge = document.getElementById("charge").value.trim() || CAMPUS_EXPENSE_CHIPS[0];
+      const situation = document.getElementById("situationshipLine").value.trim() || CAMPUS_SITUATION_CHIPS[0];
+      const bailout = document.getElementById("bailout").value.trim() || "70–75% attendance target: prayed for, tracked, barely negotiated.";
       const friendSide = document.getElementById("friendSideInput").value.trim();
-      const type = document.getElementById("receiptType").value;
-      const bio = anonymousMode
-        ? "Identity masked — receipts still 100% real."
-        : getPersonaBio(baseName);
 
-      document.getElementById("receiptStore").textContent = receiptStore;
+      document.getElementById("receiptStore").textContent = `${getCampusShortName(campus)} AUDIT • 2026`;
       document.getElementById("previewName").textContent = name;
       document.getElementById("previewSchool").textContent = campus;
+      document.getElementById("previewArchetype").textContent = archetype;
+      document.getElementById("previewEligibility").textContent = eligibility;
       document.getElementById("previewHighlight").textContent = highlight;
       document.getElementById("previewCharge").textContent = charge;
       document.getElementById("previewSituation").textContent = situation;
@@ -2028,43 +1520,53 @@
       document.getElementById("previewVibe").textContent = vibe;
 
       const collabBox = document.getElementById("receiptCollabBox");
-      const collabText = document.getElementById("receiptCollabText");
       if (friendSide) {
-        collabText.textContent = friendSide;
+        document.getElementById("receiptCollabText").textContent = friendSide;
         collabBox.hidden = false;
       } else {
         collabBox.hidden = true;
       }
 
-      const hasSituationship = situationshipPicked || rawSituation.length > 0 || type === "situationship";
-      const verdict = buildDynamicVerdict(name, vibe, hasSituationship);
-      document.getElementById("verdictTitle").textContent = verdict.title;
-      document.getElementById("verdictBody").textContent = verdict.body;
+      document.getElementById("verdictTitle").textContent = `${archetype} — ${vibe}`;
+      document.getElementById("verdictBody").textContent = `${name} logged a ${vibe} run with status: ${eligibility}.`;
 
-      const sideNoteEl = document.getElementById("verdictSideNote");
-      if (verdict.sideNote) {
-        sideNoteEl.textContent = verdict.sideNote;
-        sideNoteEl.hidden = false;
-      } else {
-        sideNoteEl.textContent = "";
-        sideNoteEl.hidden = true;
-      }
-
+      const bio = anonymousMode ? "Identity masked — submitted receipts stay real." : getPersonaBio(baseName);
       document.getElementById("idPreviewRole").textContent = name;
       document.getElementById("idPreviewBio").textContent = bio;
       document.getElementById("idPreviewCollegeTag").textContent = `${college} • ${campus}`;
-
       document.getElementById("idAvatarInitials").textContent = getInitials(name);
-      document.getElementById("idAuditTier").textContent = getAuditTier(vibe, type);
       document.getElementById("idCardName").textContent = name;
       document.getElementById("idCardBio").textContent = bio;
       document.getElementById("idCardSchool").textContent = campus;
-      document.getElementById("idCardCollege").textContent = college;
-      document.getElementById("idCardPlot").textContent = highlight;
+      document.getElementById("idCardArchetype").textContent = archetype;
+      document.getElementById("idCardEligibility").textContent = eligibility.split(" ")[0];
       document.getElementById("idCardVibe").textContent = vibe;
 
-      updateNumberedIdUI(campus, baseName);
-      updateSocialPulse();
+      const storedId = getStoredIdForCampus(campus);
+      if (storedId) {
+        const label = `ID NO: 2026/${String(storedId).padStart(4, "0")} • #${storedId}`;
+        document.getElementById("receiptMeta").textContent = `${label} • FREE MODE`;
+        document.getElementById("idCardNumberTop").textContent = label;
+        document.getElementById("earlySquadLine").textContent = `Submitted & locked: You are #${storedId} at ${getCampusShortName(campus)}.`;
+      } else {
+        document.getElementById("receiptMeta").textContent = "ID NO: UNSUBMITTED • FREE MODE";
+        document.getElementById("idCardNumberTop").textContent = "ID NO: UNSUBMITTED";
+        document.getElementById("earlySquadLine").textContent = "Tap LOCK & CLAIM RECEIPT to submit your receipt for counting.";
+      }
+
+      const pulseEl = document.getElementById("socialPulseText");
+      const total = latestStats?.totalReceipts || 0;
+      const threshold = CAMPUS_CONFIG.hallWarsUnlockThreshold;
+      if (!isAchieversCampus()) {
+        pulseEl.textContent = `${campus} selected.`;
+      } else if (total < threshold) {
+        pulseEl.textContent = `${Math.max(0, threshold - total)} receipts needed to unlock rankings.`;
+      } else {
+        const wLeader = latestStats?.hallOfTheWeek;
+        pulseEl.textContent = wLeader
+          ? `Hall of the Week: ${wLeader.name} (${wLeader.count} this week) • ${total} total receipts.`
+          : `${total} receipts submitted across halls.`;
+      }
     }
 
     function renderHallWarsBoard() {
@@ -2077,8 +1579,7 @@
         listEl.hidden = true;
         shareBtn.hidden = true;
         comingSoonEl.hidden = false;
-        subEl.textContent = "Coming soon for your campus.";
-        updateSocialPulse();
+        subEl.textContent = "Rankings currently active for Achievers University.";
         return;
       }
 
@@ -2086,15 +1587,17 @@
       shareBtn.hidden = false;
       comingSoonEl.hidden = true;
 
-      const halls = (latestStats && Array.isArray(latestStats.halls) && latestStats.halls.length)
+      const halls = Array.isArray(latestStats?.halls) && latestStats.halls.length
         ? latestStats.halls
-        : HALL_CHIPS.map((name) => ({ name, count: 0 }));
-
-      const total = latestStats?.totalReceipts || halls.reduce((acc, h) => acc + h.count, 0);
+        : CAMPUS_CONFIG.halls.map((name) => ({ name, count: 0 }));
+      const total = Number(latestStats?.totalReceipts || 0);
+      const threshold = CAMPUS_CONFIG.hallWarsUnlockThreshold;
       const selectedHall = document.getElementById("hall").value.trim().toLowerCase();
+      const weekWinner = latestStats?.hallOfTheWeek;
 
-      if (total === 0) {
-        subEl.textContent = "0 receipts: nobody's claimed this yet — push your hall up first.";
+      if (total < threshold) {
+        const needed = Math.max(1, threshold - total);
+        subEl.textContent = `${needed} receipts needed to unlock rankings (${total}/${threshold} submitted so far).`;
         listEl.innerHTML = "";
         halls.forEach((item) => {
           const isMine = selectedHall && item.name.toLowerCase() === selectedHall;
@@ -2103,59 +1606,61 @@
           row.innerHTML = `
             <div class="hw-row-top">
               <div>
-                <span class="hw-rank-badge">TIED</span>
+                <span class="hw-rank-badge">LOCKED</span>
                 <span>${item.name}</span>
                 ${isMine ? '<span class="hw-you-tag">YOUR HALL</span>' : ""}
               </div>
-              <span>0</span>
+              <span>${item.count}</span>
             </div>
-            <div class="hw-bar-track">
-              <div class="hw-bar-fill" style="width: 0%"></div>
-            </div>
+            <div class="hw-bar-track"><div class="hw-bar-fill" style="width: 0%"></div></div>
           `;
           listEl.appendChild(row);
         });
-        updateSocialPulse();
-        return;
-      }
-
-      const maxCount = Math.max(1, ...halls.map((h) => h.count));
-      if (total < 20) {
-        subEl.textContent = `Hall Wars is warming up (${total} receipts logged so far) — push your hall up early.`;
       } else {
-        subEl.textContent = `${total} Achievers receipts counted live. Push your hostel to #1.`;
+        subEl.textContent = weekWinner
+          ? `Hall of the Week: ${weekWinner.name} (${weekWinner.count} weekly receipts) • ${total} total submitted.`
+          : `${total} submitted receipts counted live.`;
+        const maxCount = Math.max(1, ...halls.map((h) => h.count));
+        listEl.innerHTML = "";
+        halls.forEach((item, idx) => {
+          const isMine = selectedHall && item.name.toLowerCase() === selectedHall;
+          const isWeekTop = weekWinner && weekWinner.name === item.name;
+          const pct = item.count > 0 ? Math.max(8, Math.round((item.count / maxCount) * 100)) : 0;
+          const row = document.createElement("div");
+          row.className = "hw-row" + (isMine ? " mine" : "");
+          row.innerHTML = `
+            <div class="hw-row-top">
+              <div>
+                <span class="hw-rank-badge">#${idx + 1}</span>
+                <span>${item.name}</span>
+                ${isWeekTop ? '<span class="hw-you-tag">HALL OF THE WEEK</span>' : ""}
+                ${isMine ? '<span class="hw-you-tag">YOUR HALL</span>' : ""}
+              </div>
+              <span>${item.count}</span>
+            </div>
+            <div class="hw-bar-track"><div class="hw-bar-fill" style="width: ${pct}%"></div></div>
+          `;
+          listEl.appendChild(row);
+        });
       }
 
-      listEl.innerHTML = "";
-      halls.forEach((item, idx) => {
-        const isMine = selectedHall && item.name.toLowerCase() === selectedHall;
-        const pct = item.count > 0 ? Math.max(8, Math.round((item.count / maxCount) * 100)) : 0;
-
-        const row = document.createElement("div");
-        row.className = "hw-row" + (isMine ? " mine" : "");
-        row.innerHTML = `
-          <div class="hw-row-top">
-            <div>
-              <span class="hw-rank-badge">#${idx + 1}</span>
-              <span>${item.name}</span>
-              ${isMine ? '<span class="hw-you-tag">YOUR HALL</span>' : ""}
-            </div>
-            <span>${item.count}</span>
-          </div>
-          <div class="hw-bar-track">
-            <div class="hw-bar-fill" style="width: ${pct}%"></div>
-          </div>
-        `;
-        listEl.appendChild(row);
-      });
-
-      updateSocialPulse();
+      const refListEl = document.getElementById("topRecruitersList");
+      const recruiters = Array.isArray(latestStats?.topRecruiters) ? latestStats.topRecruiters : [];
+      if (recruiters.length > 0) {
+        refListEl.innerHTML = "";
+        recruiters.forEach((r, i) => {
+          const pill = document.createElement("span");
+          pill.className = "ref-pill";
+          pill.textContent = `#${i + 1} ?ref=${r.code} (${r.count})`;
+          refListEl.appendChild(pill);
+        });
+      }
     }
 
     async function fetchStatsAndRender() {
       const campus = getNormalizedCampus();
       if (!isSupportedStatsCampus()) {
-        latestStats = { supported: false, totalReceipts: 0, halls: [], personas: {}, recent: [] };
+        latestStats = { supported: false, totalReceipts: 0, halls: [], weeklyHalls: [], hallOfTheWeek: null, topRecruiters: [], personas: {}, recent: [] };
         renderHallWarsBoard();
         updatePreview();
         return;
@@ -2163,26 +1668,29 @@
 
       try {
         const res = await fetch(`/api/stats?campus=${encodeURIComponent(campus)}`);
-        if (!res.ok) throw new Error("Stats fetch failed");
-        const data = await res.json();
-        latestStats = data;
+        if (res.ok) {
+          latestStats = await res.json();
+        }
       } catch (_) {}
       renderHallWarsBoard();
       updatePreview();
     }
 
-    async function claimNumberedIdOnce() {
+    async function submitReceipt() {
       const campus = getNormalizedCampus();
-      if (!isSupportedStatsCampus()) return null;
+      if (!isSupportedStatsCampus()) {
+        showToast("socialToast", "Receipt preview updated. Stats currently track Achievers University and AAUA.");
+        return;
+      }
 
       const existing = getStoredIdForCampus(campus);
-      if (existing) return existing;
-      if (claimInFlight) return null;
+      if (existing) {
+        showToast("socialToast", `Already counted as #${existing} for ${getCampusShortName(campus)} (unique submissions only).`);
+        return;
+      }
 
-      claimInFlight = true;
-      const hallVal = document.getElementById("hall").value.trim();
-      const personaVal = (document.getElementById("nameInput").value.trim() || "CHIEF OF MANAGE AM").toUpperCase();
-      const vibeVal = document.getElementById("vibe").value;
+      if (submitInFlight) return;
+      submitInFlight = true;
 
       try {
         const res = await fetch("/api/count", {
@@ -2190,31 +1698,158 @@
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
             campus,
-            hall: hallVal,
-            persona: personaVal,
-            vibe: vibeVal
+            hall: document.getElementById("hall").value.trim(),
+            persona: (document.getElementById("nameInput").value.trim() || "CHIEF OF MANAGE AM").toUpperCase(),
+            archetype: document.getElementById("archetypeSelect").value,
+            vibe: document.getElementById("vibe").value,
+            ref: activeRefCode
           })
         });
-        if (!res.ok) return null;
         const data = await res.json();
-        if (data && data.idNumber) {
+        if (res.ok && data?.idNumber) {
           setStoredIdForCampus(campus, data.idNumber);
-          updatePreview();
-          fetchStatsAndRender();
-          return data.idNumber;
+          await fetchStatsAndRender();
+          showToast("socialToast", `Receipt submitted! You claimed #${data.idNumber}.`);
+        } else {
+          showToast("socialToast", data.error || "Could not submit receipt right now.");
         }
-      } catch (_) {}
-      finally {
-        claimInFlight = false;
+      } catch (_) {
+        showToast("socialToast", "Network error while submitting receipt.");
+      } finally {
+        submitInFlight = false;
       }
-      return null;
+    }
+
+    async function shareWordleReceipt() {
+      const hall = document.getElementById("hall").value.trim() || CAMPUS_CONFIG.halls[0];
+      const slug = encodeURIComponent(hall.toLowerCase().split(" ")[0] || "hall");
+      const challengeUrl = `${CAMPUS_CONFIG.baseUrl}/?ref=${slug}`;
+      const eligCode = document.getElementById("attendanceSelect").value;
+      const grid = eligCode === "SAFE" ? "🟩🟩🟨" : (eligCode === "BORDERLINE" ? "🟨🟨⬜" : "🟥🟨⬜");
+      const archetype = document.getElementById("archetypeSelect").value;
+      const vibe = document.getElementById("vibe").value;
+
+      const text = [
+        `2026 RECEIPT • ${hall.toUpperCase()}`,
+        `${grid} • ${archetype}`,
+        `Vibe: ${vibe} • Built by Aare`,
+        `Challenge your hall: ${challengeUrl}`
+      ].join("\n");
+
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast("socialToast", "Wordle-style emoji share + hall challenge link copied!");
+          return;
+        } catch (_) {}
+      }
+      showToast("socialToast", text);
+    }
+
+    async function copyHallChallenge() {
+      const hall = document.getElementById("hall").value.trim() || CAMPUS_CONFIG.halls[0];
+      const slug = encodeURIComponent(hall.toLowerCase().split(" ")[0] || "hall");
+      const msg = `Challenge: ${hall} is calling out other halls on Hall Wars. Drop your receipt: ${CAMPUS_CONFIG.baseUrl}/?ref=${slug}`;
+      if (navigator.clipboard) {
+        try {
+          await navigator.clipboard.writeText(msg);
+          showToast("socialToast", "Hall challenge link copied!");
+          return;
+        } catch (_) {}
+      }
+      showToast("socialToast", msg);
+    }
+
+    async function shareRoastInvite() {
+      const params = new URLSearchParams({
+        from: document.getElementById("previewName").textContent,
+        vibe: document.getElementById("previewVibe").textContent,
+        twist: document.getElementById("previewHighlight").textContent
+      });
+      if (activeRefCode) params.set("ref", activeRefCode);
+      const inviteUrl = `${CAMPUS_CONFIG.baseUrl}/?${params.toString()}`;
+      const text = `${document.getElementById("previewName").textContent} challenged you to drop your 2026 receipt: ${inviteUrl}`;
+      if (navigator.clipboard) {
+        try { await navigator.clipboard.writeText(text); } catch (_) {}
+      }
+      showToast("socialToast", "Friend challenge link copied!");
+    }
+
+    async function downloadReceipt() {
+      const target = currentCardView === "id"
+        ? document.getElementById("studentIdCard")
+        : document.getElementById("receiptCard");
+      if (!target || typeof html2canvas !== "function") return;
+      const canvas = await html2canvas(target, { scale: 2, backgroundColor: null });
+      const link = document.createElement("a");
+      link.download = `achievers-life-receipt-${currentCardView}.png`;
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    async function downloadHallRankCard() {
+      if (!isAchieversCampus() || typeof html2canvas !== "function") return;
+      const halls = latestStats?.halls || [];
+      const leader = halls[0] || { name: CAMPUS_CONFIG.halls[0], count: 0 };
+      document.getElementById("hallShareText").innerHTML =
+        `<span>${leader.name.toUpperCase()}</span> • ${leader.count} SUBMITTED RECEIPTS.`;
+      const canvas = await html2canvas(document.getElementById("hallShareCard"), { scale: 2, backgroundColor: "#0E0E10" });
+      const link = document.createElement("a");
+      link.download = "hall-wars-standings.png";
+      link.href = canvas.toDataURL("image/png");
+      link.click();
+    }
+
+    function setCardView(view) {
+      currentCardView = view;
+      document.getElementById("viewReceiptBtn").classList.toggle("active", view === "receipt");
+      document.getElementById("viewIdBtn").classList.toggle("active", view === "id");
+      document.getElementById("receiptCard").hidden = view !== "receipt";
+      document.getElementById("studentIdCard").hidden = view !== "id";
+      updatePreview();
+    }
+
+    function surpriseMe() {
+      const pool = getPersonaPool();
+      document.getElementById("nameInput").value = pool[Math.floor(Math.random() * pool.length)].name;
+      const archetypes = [
+        "THE 70% ATTENDANCE SPECIALIST",
+        "THE GROUP PROJECT CARRIER",
+        "THE CAFETERIA & DATA STRATEGIST",
+        "THE CALM SURVIVOR"
+      ];
+      document.getElementById("archetypeSelect").value = archetypes[Math.floor(Math.random() * archetypes.length)];
+      const vibes = ["STILL STANDING", "WE MOVE", "GOD DID", "NEVER AGAIN", "SOFT LIFE LOADING"];
+      document.getElementById("vibe").value = vibes[Math.floor(Math.random() * vibes.length)];
+      renderPersonaChips();
+      updatePreview();
+    }
+
+    function resetForm() {
+      anonymousMode = false;
+      customCollegeMode = false;
+      customSchoolMode = false;
+      customHallMode = false;
+      document.getElementById("anonBar").classList.remove("active");
+      document.getElementById("anonToggleBtn").classList.remove("active");
+      document.getElementById("anonToggleBtn").textContent = "GO ANONYMOUS";
+      document.getElementById("collegeInput").value = CAMPUS_CONFIG.departments[0];
+      document.getElementById("school").value = CAMPUS_CONFIG.defaultCampus;
+      document.getElementById("attendanceSelect").value = "SAFE";
+      document.getElementById("archetypeSelect").value = "THE 70% ATTENDANCE SPECIALIST";
+      document.getElementById("vibe").value = "STILL STANDING";
+      document.getElementById("friendSideInput").value = "";
+      document.getElementById("socialToast").hidden = true;
+      renderCollegeChips();
+      renderSchoolChips();
+      setMode("campus");
     }
 
     function renderConfessions(items) {
       const feed = document.getElementById("teaFeed");
       if (!feed) return;
       if (!items || !items.length) {
-        feed.innerHTML = `<p class="note">No confessions dropped yet — be the first to drop anonymous 2026 tea above.</p>`;
+        feed.innerHTML = `<p class="note">No active confessions yet — posts auto-delete after 7 days.</p>`;
         return;
       }
 
@@ -2231,21 +1866,44 @@
         text.className = "tea-card-text";
         text.textContent = item.text;
 
+        const actions = document.createElement("div");
+        actions.className = "tea-actions";
+
         const copyBtn = document.createElement("button");
         copyBtn.type = "button";
         copyBtn.className = "chip";
-        copyBtn.textContent = "COPY FOR STATUS / CHANNEL";
+        copyBtn.textContent = "COPY TEA";
         copyBtn.onclick = async () => {
-          const shareText = `Anonymous Campus Tea (${item.hall}): "${item.text}" — Drop yours: ${BASE_URL}`;
+          const shareText = `Anonymous Campus Tea (${item.hall}): "${item.text}" — ${CAMPUS_CONFIG.baseUrl}`;
           if (navigator.clipboard) {
             await navigator.clipboard.writeText(shareText);
-            showToast("teaToast", "Copied confession for your status or COMMON ROOM!");
+            showToast("teaToast", "Copied confession!");
           }
         };
 
+        const reportBtn = document.createElement("button");
+        reportBtn.type = "button";
+        reportBtn.className = "report-link";
+        reportBtn.textContent = "REPORT";
+        reportBtn.onclick = async () => {
+          try {
+            const res = await fetch("/api/confess", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ action: "report", id: item.id })
+            });
+            if (res.ok) {
+              showToast("teaToast", "Reported for review.");
+              fetchConfessions();
+            }
+          } catch (_) {}
+        };
+
+        actions.appendChild(copyBtn);
+        actions.appendChild(reportBtn);
         card.appendChild(meta);
         card.appendChild(text);
-        card.appendChild(copyBtn);
+        card.appendChild(actions);
         feed.appendChild(card);
       });
     }
@@ -2253,12 +1911,13 @@
     async function fetchConfessions() {
       try {
         const res = await fetch("/api/confess");
-        if (!res.ok) throw new Error("Confessions fetch failed");
-        const data = await res.json();
-        renderConfessions(data.confessions || []);
-      } catch (_) {
-        renderConfessions([]);
-      }
+        if (res.ok) {
+          const data = await res.json();
+          renderConfessions(data.confessions || []);
+          return;
+        }
+      } catch (_) {}
+      renderConfessions([]);
     }
 
     async function submitConfession(e) {
@@ -2269,7 +1928,7 @@
       const text = inp.value.trim();
 
       if (text.length < 10) {
-        showToast("teaToast", "Write at least 10 characters so it's worth reading!");
+        showToast("teaToast", "Write at least 10 characters.");
         return;
       }
 
@@ -2281,196 +1940,14 @@
         });
         const data = await res.json();
         if (!res.ok) {
-          showToast("teaToast", data.error || "Could not drop confession.");
+          showToast("teaToast", data.error || "Could not post confession.");
           return;
         }
         inp.value = "";
-        showToast("teaToast", "Dropped anonymously! Refreshing the feed...");
+        showToast("teaToast", "Posted anonymously (auto-deletes after 7 days).");
         fetchConfessions();
       } catch (_) {
-        showToast("teaToast", "Network error — try again in a second.");
-      }
-    }
-
-    async function downloadHallRankCard() {
-      if (!isAchieversCampus() || typeof html2canvas !== "function") return;
-
-      const halls = (latestStats && Array.isArray(latestStats.halls) && latestStats.halls.length)
-        ? latestStats.halls
-        : HALL_CHIPS.map((name) => ({ name, count: 0 }));
-
-      const currentHall = document.getElementById("hall").value.trim();
-      let idx = halls.findIndex((h) => h.name.toLowerCase() === currentHall.toLowerCase());
-      if (idx === -1) idx = 0;
-
-      const chosen = halls[idx];
-      const total = latestStats?.totalReceipts || 0;
-      const headline = document.getElementById("hallShareText");
-
-      if (total === 0) {
-        headline.innerHTML = `<span>${chosen.name.toUpperCase()}</span> IS IN HALL WARS (TIED AT 0). BE THE FIRST TO DROP RECEIPTS.`;
-      } else {
-        headline.innerHTML = `<span>${chosen.name.toUpperCase()}</span> IS #${idx + 1} ON HALL WARS. PUSH US TO #1.`;
-      }
-
-      const shareCard = document.getElementById("hallShareCard");
-      const canvas = await html2canvas(shareCard, { scale: 2, backgroundColor: "#0E0E10" });
-      const link = document.createElement("a");
-      link.download = `hall-wars-rank-${idx + 1}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    }
-
-    function setCardView(view) {
-      hasReachedCard = true;
-      currentCardView = view;
-      document.getElementById("viewReceiptBtn").classList.toggle("active", view === "receipt");
-      document.getElementById("viewIdBtn").classList.toggle("active", view === "id");
-      document.getElementById("receiptCard").hidden = view !== "receipt";
-      document.getElementById("studentIdCard").hidden = view !== "id";
-      document.getElementById("idPreviewModeTag").textContent = view === "id" ? "STUDENT ID PASS" : "DIGITAL STATUS ID";
-      updatePreview();
-      claimNumberedIdOnce();
-    }
-
-    function surpriseMe() {
-      const types = ["personal", "squad", "situationship"];
-      const pickedType = types[Math.floor(Math.random() * types.length)];
-      document.getElementById("receiptType").value = pickedType;
-      handleReceiptTypeChange();
-
-      const pool = getPersonaPool();
-      const pickedPersona = pool[Math.floor(Math.random() * pool.length)];
-      document.getElementById("nameInput").value = pickedPersona.name;
-      renderPersonaChips();
-
-      const vibes = ["STILL STANDING", "WE MOVE", "GOD DID", "NEVER AGAIN", "SOFT LIFE LOADING"];
-      document.getElementById("vibe").value = vibes[Math.floor(Math.random() * vibes.length)];
-
-      if (currentMode === "home") {
-        customHallMode = false;
-        document.getElementById("hall").value = HOME_ROUTE_CHIPS[Math.floor(Math.random() * HOME_ROUTE_CHIPS.length)];
-        renderHomeRouteChips();
-      } else if (isAchieversCampus()) {
-        customHallMode = false;
-        const pickedHall = HALL_CHIPS[Math.floor(Math.random() * HALL_CHIPS.length)];
-        document.getElementById("hall").value = pickedHall;
-        renderHallChips();
-        renderHallWarsBoard();
-      }
-
-      const plotPool = currentMode === "home" ? HOME_PLOT_CHIPS : CAMPUS_PLOT_CHIPS;
-      const expPool = currentMode === "home" ? HOME_EXPENSE_CHIPS : CAMPUS_EXPENSE_CHIPS;
-      const sitPool = currentMode === "home" ? HOME_SITUATION_CHIPS : CAMPUS_SITUATION_CHIPS;
-
-      document.getElementById("highlight").value = plotPool[Math.floor(Math.random() * plotPool.length)];
-      document.getElementById("charge").value = expPool[Math.floor(Math.random() * expPool.length)];
-      situationshipPicked = true;
-      document.getElementById("situationshipLine").value = sitPool[Math.floor(Math.random() * sitPool.length)];
-
-      updatePreview();
-    }
-
-    function resetForm() {
-      anonymousMode = false;
-      document.getElementById("anonBar").classList.remove("active");
-      document.getElementById("anonToggleBtn").classList.remove("active");
-      document.getElementById("anonToggleBtn").textContent = "GO ANONYMOUS";
-      document.getElementById("anonStatusText").textContent = "Standard mode: shows your course & hall on the PNG.";
-
-      customCollegeMode = false;
-      customSchoolMode = false;
-      customHallMode = false;
-      situationshipPicked = true;
-      document.getElementById("receiptType").value = "personal";
-      document.getElementById("identityPromptLabel").textContent = "WHAT SHOULD WE CALL YOU?";
-      document.getElementById("collegeInput").value = "COMPUTER SCIENCES";
-      document.getElementById("school").value = ACHIEVERS_CAMPUS_VALUE;
-      document.getElementById("vibe").value = "STILL STANDING";
-      document.getElementById("friendSideInput").value = "";
-      document.getElementById("socialToast").hidden = true;
-      syncCollegeChipHighlight();
-      syncSchoolChipHighlight();
-      setMode("campus");
-    }
-
-    async function downloadReceipt() {
-      hasReachedCard = true;
-      await claimNumberedIdOnce();
-      const target = currentCardView === "id"
-        ? document.getElementById("studentIdCard")
-        : document.getElementById("receiptCard");
-      if (!target || typeof html2canvas !== "function") return;
-      const canvas = await html2canvas(target, { scale: 2, backgroundColor: null });
-      const link = document.createElement("a");
-      link.download = `achievers-life-receipt-${currentCardView}.png`;
-      link.href = canvas.toDataURL("image/png");
-      link.click();
-    }
-
-    async function dropToStatus() {
-      await downloadReceipt();
-      const identity = document.getElementById("previewName").textContent;
-      const hall = document.getElementById("previewHall").textContent;
-      const vibe = document.getElementById("previewVibe").textContent;
-      const statusCaption = `2026 Audit: ${identity} (${vibe}) • ${hall}. Drop yours before your hall falls behind: ${BASE_URL}`;
-
-      if (navigator.clipboard) {
-        try {
-          await navigator.clipboard.writeText(statusCaption);
-          showToast("socialToast", "PNG saved + status caption copied! Paste it right onto your WhatsApp/IG status.");
-          return;
-        } catch (_) {}
-      }
-      showToast("socialToast", "PNG saved! Grab your link at achievers-life-receipt.vercel.app for your status.");
-    }
-
-    async function copyHallCallout() {
-      const hall = document.getElementById("hall").value.trim() || HALL_CHIPS[0];
-      const msg = `${hall} needs receipts on Hall Wars right now. Drop yours here: ${BASE_URL}`;
-      if (navigator.clipboard) {
-        try {
-          await navigator.clipboard.writeText(msg);
-          showToast("socialToast", `Copied callout for ${hall}—paste it straight in your group chat.`);
-          return;
-        } catch (_) {}
-      }
-      showToast("socialToast", msg);
-    }
-
-    async function shareReceipt() {
-      hasReachedCard = true;
-      await claimNumberedIdOnce();
-      const text = `My 2026 Life Receipt (${document.getElementById("previewName").textContent}) just pulled up. Make yours: ${BASE_URL}`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Achievers Life Receipt — 2026 Audit", text, url: BASE_URL });
-          return;
-        } catch (_) {}
-      }
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(text);
-        showToast("socialToast", "Link and caption copied!");
-      }
-    }
-
-    async function shareRoastInvite() {
-      const params = new URLSearchParams({
-        from: document.getElementById("previewName").textContent,
-        vibe: document.getElementById("previewVibe").textContent,
-        twist: document.getElementById("previewHighlight").textContent
-      });
-      const inviteUrl = `${BASE_URL}/?${params.toString()}`;
-      const text = `${document.getElementById("previewName").textContent} dropped their 2026 Life Receipt ("${document.getElementById("previewHighlight").textContent}") and challenged you to expose yours: ${inviteUrl}`;
-      if (navigator.share) {
-        try {
-          await navigator.share({ title: "Expose Your 2026 Receipt", text, url: inviteUrl });
-          return;
-        } catch (_) {}
-      }
-      if (navigator.clipboard) {
-        await navigator.clipboard.writeText(text);
-        showToast("socialToast", "Friend challenge link copied! Paste it in your DM or group chat.");
+        showToast("teaToast", "Network error.");
       }
     }
 
@@ -2480,28 +1957,17 @@
       const twist = params.get("twist");
       const vibe = params.get("vibe");
       if (from && twist) {
-        const banner = document.getElementById("roastBanner");
-        const copy = document.getElementById("roastBannerCopy");
-        copy.textContent = `${from.toUpperCase()} (${(vibe || "STILL STANDING").toUpperCase()}) already exposed their 2026 receipt: "${twist}" — fill in your side below and send yours back.`;
-        banner.hidden = false;
-        const friendInp = document.getElementById("friendSideInput");
-        if (friendInp && !friendInp.value) {
-          friendInp.value = `Replying to ${from.toUpperCase()}: my twist was...`;
-        }
+        document.getElementById("roastBannerCopy").textContent =
+          `${from.toUpperCase()} (${(vibe || "STILL STANDING").toUpperCase()}) shared: "${twist}" — add your side below.`;
+        document.getElementById("roastBanner").hidden = false;
       }
     }
 
-    setInterval(() => {
-      if (latestStats?.recent?.length > 1) {
-        pulseIndex += 1;
-        updateSocialPulse();
-      }
-    }, 5000);
-
+    getRefFromUrl();
     checkIncomingRoast();
     renderPersonaChips();
-    syncCollegeChipHighlight();
-    syncSchoolChipHighlight();
+    renderCollegeChips();
+    renderSchoolChips();
     updateHallFieldUI();
     renderPlotChips();
     renderStaticChipGroups();
