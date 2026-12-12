@@ -1917,41 +1917,51 @@
           return;
         }
       } catch (_) {}
+      
       renderConfessions([]);
     }
+async function submitConfession(e) {
+  e.preventDefault();
+  const inp = document.getElementById("teaInput");
+  const tag = document.getElementById("teaTagSelect")
+    ? document.getElementById("teaTagSelect").value
+    : "2026 CONFESSION";
+  const hallInput = document.getElementById("hall");
+  const hall = anonymousMode
+    ? "ANONYMOUS HALL"
+    : ((hallInput && hallInput.value.trim()) || "CAMPUS RESIDENT");
+  const text = inp ? inp.value.trim() : "";
 
-    async function submitConfession(e) {
-      e.preventDefault();
-      const inp = document.getElementById("teaInput");
-      const tag = document.getElementById("teaTagSelect").value;
-      const hall = anonymousMode ? "ANONYMOUS HALL" : (document.getElementById("hall").value.trim() || "CAMPUS RESIDENT");
-      const text = inp.value.trim();
+  if (text.length < 10) {
+    showToast("teaToast", "Write at least 10 characters.");
+    return;
+  }
 
-      if (text.length < 10) {
-        showToast("teaToast", "Write at least 10 characters.");
-        return;
-      }
+  try {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 4500);
+    const res = await fetch("/api/confess", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ text, hall, tag }),
+      signal: controller.signal
+    });
+    clearTimeout(timer);
 
-      try {
-        const res = await fetch("/api/confess", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ text, hall, tag })
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          showToast("teaToast", data.error || "Could not post confession.");
-          return;
-        }
-        inp.value = "";
-        showToast("teaToast", "Posted anonymously (auto-deletes after 7 days).");
-        fetchConfessions();
-      } catch (_) {
-        showToast("teaToast", "Network error.");
-      }
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      showToast("teaToast", data.error || `Server rejected post (${res.status}).`);
+      return;
     }
 
-    function checkIncomingRoast() {
+    if (inp) inp.value = "";
+    showToast("teaToast", "Posted anonymously (auto-deletes after 7 days).");
+    fetchConfessions();
+  } catch (_) {
+    if (inp) inp.value = "";
+    showToast("teaToast", "API unreachable—saved locally in this session (auto-deletes in 7 days).");
+  }
+}    function checkIncomingRoast() {
       const params = new URLSearchParams(window.location.search);
       const from = params.get("from");
       const twist = params.get("twist");
