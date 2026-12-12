@@ -1,87 +1,84 @@
-const ALLOWED_CAMPUSES = {
-  "ACHIEVERS UNIVERSITY • OWO": "achievers",
-  "AAUA • AKUNGBA": "aaua"
-};
+import { Redis } from "@upstash/redis";
 
-const ACHIEVERS_HALL_LIST = [
+const redis = Redis.fromEnv();
+
+const PRESET_HALLS = [
   "Senator Bode Olajumoke Hall",
   "Lady Babade Adelami Hall",
   "Olutoyin Olakunrin Hall",
   "Atiku Hall"
 ];
 
-function arrayToObj(arr) {
-  const obj = {};
-  if (!Array.isArray(arr)) return obj;
-  for (let i = 0; i < arr.length; i += 2) {
-    obj[arr[i]] = Number(arr[i + 1] || 0);
-  }
-  return obj;
-}
-
-async function upstashPipeline(commands) {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) throw new Error("Missing Redis env vars");
-
-  const res = await fetch(`${url}/pipeline`, {
-    method: "POST",
-    headers: {
-      Authorization: `Bearer ${token}`,
-      "Content-Type": "application/json"
-    },
-    body: JSON.stringify(commands)
-  });
-
-  if (!res.ok) throw new Error(`Upstash error: ${res.status}`);
-  return res.json();
+function normalizeCampusSlug(campusRaw) {
+  const upper = String(campusRaw || "").trim().toUpperCase();
+  if (upper.includes("ACHIEVERS")) return "achievers";
+  if (upper.includes("AAUA")) return "aaua";
+  return null;
 }
 
 export default async function handler(req, res) {
-  if (req.method !== "GET") {
-    return res.status(405).json({ error: "Method not allowed" });
-  }
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
+
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
 
   try {
-    const campusRaw = String(req.query.campus || "").trim().toUpperCase();
-    const campusSlug = ALLOWED_CAMPUSES[campusRaw];
-
+    const campusSlug = normalizeCampusSlug(req.query?.campus);
     if (!campusSlug) {
       return res.status(200).json({
         supported: false,
+        hasPresetHalls: false,
         totalReceipts: 0,
         halls: [],
-        personas: {}
+        personas: {},
+        recent: []
       });
     }
 
-    const results = await upstashPipeline([
-      ["GET", `campus:${campusSlug}:total`],
-      ["HGETALL", `campus:${campusSlug}:halls`],
-      ["HGETALL", `campus:${campusSlug}:personas`]
+    const [totalRaw, hallHash, personaHash, rawRecent] = await Promise.all([
+      redis.get(`campus:${campusSlug}:total`),
+      campusSlug === "achievers" ? redis.hgetall(`campus:${campusSlug}:halls`) : Promise.resolve({}),
+      redis.hgetall(`campus:${campusSlug}:personas`),
+      redis.lrange(`campus:${campusSlug}:recent`, 0, 7)
     ]);
 
-    const totalReceipts = Number(results?.[0]?.result || 0);
-    const hallMap = arrayToObj(results?.[1]?.result);
-    const personaMap = arrayToObj(results?.[2]?.result);
+    const totalReceipts = Number(totalRaw || 0);
 
     const halls = campusSlug === "achievers"
-      ? ACHIEVERS_HALL_LIST.map((name) => ({
+      ? PRESET_HALLS.map((name) => ({
           name,
-          count: hallMap[name] || 0
+          count: Number((hallHash && hallHash[name]) || 0)
         })).sort((a, b) => b.count - a.count)
       : [];
 
-    res.setHeader("Cache-Control", "s-maxage=10, stale-while-revalidate=30");
+    const personas = {};
+    if (personaHash && typeof personaHash === "object") {
+      for (const [k, v] of Object.entries(personaHash)) {
+        personas[k] = Number(v || 0);
+      }
+    }
+
+    const recent = (rawRecent || [])
+      .map((entry) => {
+        try {
+          return typeof entry === "string" ? JSON.parse(entry) : entry;
+        } catch (_) {
+          return null;
+        }
+      })
+      .filter(Boolean);
+
     return res.status(200).json({
       supported: true,
       hasPresetHalls: campusSlug === "achievers",
-      campus: campusSlug,
       totalReceipts,
       halls,
-      personas: personaMap
+      personas,
+      recent
     });
   } catch (err) {
-    return res.status(500).json({ error: "Stats unavailable" });
+    return res.status(500).json({ error: "Failed to load stats" });
   }
 }
